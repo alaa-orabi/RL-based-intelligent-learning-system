@@ -1,0 +1,14 @@
+{
+  "prerequisite_map": {
+    "variables_types": [],
+    "conditionals": [
+      "variables_types"
+    ],
+    "loops": [
+      "variables_types",
+      "conditionals"
+    ]
+  },
+  "status": "explicit curriculum assumption pending educator/team confirmation",
+  "note": "Do not treat as final until confirmed by the Project Owner, team, or educator."
+}

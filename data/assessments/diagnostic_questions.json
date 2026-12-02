@@ -1,0 +1,178 @@
+{
+  "assessment_id": "DIAG001",
+  "assessment_type": "diagnostic",
+  "questions": [
+    {
+      "question_id": "DG001",
+      "assessment_type": "diagnostic",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 1,
+      "question_type": "mcq",
+      "question_text": "What is the data type of the variable name in the following code?",
+      "correct_answer": "String",
+      "points": 1,
+      "explanation": "'Nada' is text in quotes, so it is a string.",
+      "tags": [
+        "variables",
+        "data types"
+      ],
+      "code": "name = 'Nada'",
+      "options": [
+        "String",
+        "Integer",
+        "Float",
+        "Boolean"
+      ]
+    },
+    {
+      "question_id": "DG002",
+      "assessment_type": "diagnostic",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 1,
+      "question_type": "numeric",
+      "question_text": "What is the value of result in the following code?",
+      "correct_answer": "8",
+      "points": 1,
+      "explanation": "4 * 2 = 8.",
+      "tags": [
+        "variables",
+        "expressions"
+      ],
+      "code": "a = 4\nb = 2\nresult = a * b"
+    },
+    {
+      "question_id": "DG003",
+      "assessment_type": "diagnostic",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 1,
+      "question_type": "mcq",
+      "question_text": "Which of the following is a valid Python variable name?",
+      "correct_answer": "my_name",
+      "points": 1,
+      "explanation": "my_name uses letters and an underscore. 2name starts with a digit, my-name contains a hyphen, and class is a reserved keyword.",
+      "tags": [
+        "variables",
+        "naming"
+      ],
+      "options": [
+        "2name",
+        "my_name",
+        "my-name",
+        "class"
+      ]
+    },
+    {
+      "question_id": "DG004",
+      "assessment_type": "diagnostic",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 1,
+      "question_type": "mcq",
+      "question_text": "What is the value of the expression 5 > 3 and 2 < 4?",
+      "correct_answer": "True",
+      "points": 1,
+      "explanation": "5 > 3 is True and 2 < 4 is True, so True and True is True.",
+      "tags": [
+        "conditionals",
+        "boolean logic"
+      ],
+      "options": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "question_id": "DG005",
+      "assessment_type": "diagnostic",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 1,
+      "question_type": "numeric",
+      "question_text": "What is the value of y in the following code?",
+      "correct_answer": "10",
+      "points": 1,
+      "explanation": "x is 8, which is greater than 5, so y is 10.",
+      "tags": [
+        "conditionals",
+        "if else"
+      ],
+      "code": "x = 8\nif x > 5:\n    y = 10\nelse:\n    y = 0"
+    },
+    {
+      "question_id": "DG006",
+      "assessment_type": "diagnostic",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 2,
+      "question_type": "code_trace",
+      "question_text": "What is the value of label in the following code?",
+      "correct_answer": "warm",
+      "points": 2,
+      "explanation": "temp is 20, which is not greater than 25 but is greater than 15, so label is 'warm'.",
+      "tags": [
+        "conditionals",
+        "elif"
+      ],
+      "code": "temp = 20\nif temp > 25:\n    label = 'hot'\nelif temp > 15:\n    label = 'warm'\nelse:\n    label = 'cold'"
+    },
+    {
+      "question_id": "DG007",
+      "assessment_type": "diagnostic",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 1,
+      "question_type": "mcq",
+      "question_text": "Which list does range(3) produce?",
+      "correct_answer": "[0, 1, 2]",
+      "points": 1,
+      "explanation": "range(3) starts at 0 and stops before 3, giving 0, 1, 2.",
+      "tags": [
+        "loops",
+        "range"
+      ],
+      "options": [
+        "[0, 1, 2]",
+        "[1, 2, 3]",
+        "[0, 1, 2, 3]",
+        "[3]"
+      ]
+    },
+    {
+      "question_id": "DG008",
+      "assessment_type": "diagnostic",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 1,
+      "question_type": "numeric",
+      "question_text": "What is the final value of total in the following code?",
+      "correct_answer": "4",
+      "points": 1,
+      "explanation": "The loop adds 1 four times, for i = 0, 1, 2, 3, so total is 4.",
+      "tags": [
+        "loops",
+        "for loop"
+      ],
+      "code": "total = 0\nfor i in range(4):\n    total += 1"
+    },
+    {
+      "question_id": "DG009",
+      "assessment_type": "diagnostic",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 2,
+      "question_type": "code_trace",
+      "question_text": "What is the final value of result in the following code?",
+      "correct_answer": "2",
+      "points": 2,
+      "explanation": "The while loop runs while i < 2: i becomes 1, then 2, then the condition is False, so result is 2.",
+      "tags": [
+        "loops",
+        "while loop"
+      ],
+      "code": "i = 0\nwhile i < 2:\n    i += 1\nresult = i"
+    }
+  ]
+}

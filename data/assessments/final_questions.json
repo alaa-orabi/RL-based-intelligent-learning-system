@@ -1,0 +1,231 @@
+{
+  "assessment_id": "FINAL001",
+  "assessment_type": "final",
+  "questions": [
+    {
+      "question_id": "FN001",
+      "assessment_type": "final",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 1,
+      "question_type": "mcq",
+      "question_text": "What is the data type of x in the following code?",
+      "correct_answer": "Float",
+      "points": 1,
+      "explanation": "2.5 has a decimal point, so it is a float.",
+      "tags": [
+        "variables",
+        "data types"
+      ],
+      "code": "x = 2.5",
+      "options": [
+        "Integer",
+        "String",
+        "Float",
+        "Boolean"
+      ]
+    },
+    {
+      "question_id": "FN002",
+      "assessment_type": "final",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 2,
+      "question_type": "numeric",
+      "question_text": "What is the value of result in the following code?",
+      "correct_answer": "2.5",
+      "points": 2,
+      "explanation": "5 / 2 is 2.5 in Python.",
+      "tags": [
+        "variables",
+        "expressions"
+      ],
+      "code": "a = 5\nb = 2\nresult = a / b"
+    },
+    {
+      "question_id": "FN003",
+      "assessment_type": "final",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 2,
+      "question_type": "code_trace",
+      "question_text": "What is the value of result in the following code?",
+      "correct_answer": "pypypy",
+      "points": 2,
+      "explanation": "'py' * 3 repeats the string three times: 'py' + 'py' + 'py' is 'pypypy'.",
+      "tags": [
+        "variables",
+        "strings"
+      ],
+      "code": "s = 'py'\nn = 3\nresult = s * n"
+    },
+    {
+      "question_id": "FN004",
+      "assessment_type": "final",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 1,
+      "question_type": "mcq",
+      "question_text": "What is the value of int(3.9) in Python?",
+      "correct_answer": "3",
+      "points": 1,
+      "explanation": "int() truncates toward zero, so int(3.9) is 3.",
+      "tags": [
+        "variables",
+        "type conversion"
+      ],
+      "options": [
+        "3",
+        "4",
+        "3.9",
+        "Error"
+      ]
+    },
+    {
+      "question_id": "FN005",
+      "assessment_type": "final",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 1,
+      "question_type": "mcq",
+      "question_text": "What is the value of not (5 > 3) in Python?",
+      "correct_answer": "False",
+      "points": 1,
+      "explanation": "5 > 3 is True, so not True is False.",
+      "tags": [
+        "conditionals",
+        "boolean logic"
+      ],
+      "options": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "question_id": "FN006",
+      "assessment_type": "final",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 2,
+      "question_type": "numeric",
+      "question_text": "What is the value of y in the following code?",
+      "correct_answer": "1",
+      "points": 2,
+      "explanation": "12 is divisible by both 3 and 4, so the first branch runs and y is 1.",
+      "tags": [
+        "conditionals",
+        "elif"
+      ],
+      "code": "x = 12\nif x % 3 == 0 and x % 4 == 0:\n    y = 1\nelif x % 3 == 0:\n    y = 2\nelse:\n    y = 3"
+    },
+    {
+      "question_id": "FN007",
+      "assessment_type": "final",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 2,
+      "question_type": "code_trace",
+      "question_text": "What is the value of grade in the following code?",
+      "correct_answer": "B",
+      "points": 2,
+      "explanation": "grade 72 is not >= 90 but is >= 70, so grade is 'B'.",
+      "tags": [
+        "conditionals",
+        "elif"
+      ],
+      "code": "grade_value = 72\nif grade_value >= 90:\n    grade = 'A'\nelif grade_value >= 70:\n    grade = 'B'\nelif grade_value >= 60:\n    grade = 'C'\nelse:\n    grade = 'D'"
+    },
+    {
+      "question_id": "FN008",
+      "assessment_type": "final",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 2,
+      "question_type": "numeric",
+      "question_text": "What is the value of result in the following code?",
+      "correct_answer": "7",
+      "points": 2,
+      "explanation": "a > b (10 > 3) is True, so result is a - b = 7.",
+      "tags": [
+        "conditionals",
+        "if else"
+      ],
+      "code": "a = 10\nb = 3\nif a > b:\n    result = a - b\nelse:\n    result = b - a"
+    },
+    {
+      "question_id": "FN009",
+      "assessment_type": "final",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 3,
+      "question_type": "code_trace",
+      "question_text": "What is the final value of total in the following code?",
+      "correct_answer": "6",
+      "points": 3,
+      "explanation": "The even values in range(1, 5) are 2 and 4, so total is 2 + 4 = 6.",
+      "tags": [
+        "loops",
+        "for loop",
+        "conditionals"
+      ],
+      "code": "total = 0\nfor i in range(1, 5):\n    if i % 2 == 0:\n        total += i"
+    },
+    {
+      "question_id": "FN010",
+      "assessment_type": "final",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 2,
+      "question_type": "numeric",
+      "question_text": "What is the final value of total in the following code?",
+      "correct_answer": "10",
+      "points": 2,
+      "explanation": "i takes 1, 2, 3, 4, so total is 1 + 2 + 3 + 4 = 10.",
+      "tags": [
+        "loops",
+        "while loop"
+      ],
+      "code": "total = 0\ni = 1\nwhile i <= 4:\n    total += i\n    i += 1"
+    },
+    {
+      "question_id": "FN011",
+      "assessment_type": "final",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 2,
+      "question_type": "mcq",
+      "question_text": "How many values does range(2, 8, 2) produce?",
+      "correct_answer": "3",
+      "points": 2,
+      "explanation": "The values are 2, 4, 6 — three values.",
+      "tags": [
+        "loops",
+        "range"
+      ],
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "question_id": "FN012",
+      "assessment_type": "final",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 3,
+      "question_type": "code_trace",
+      "question_text": "What is the final value of total in the following code?",
+      "correct_answer": "4",
+      "points": 3,
+      "explanation": "i = 2 is skipped by continue, so total is 1 + 3 = 4.",
+      "tags": [
+        "loops",
+        "for loop",
+        "continue"
+      ],
+      "code": "total = 0\nfor i in range(1, 4):\n    if i == 2:\n        continue\n    total += i"
+    }
+  ]
+}

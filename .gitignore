@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+*.log
+.DS_Store
+data/learners/*_state.json
+outputs/*
+!outputs/.gitkeep
+test_outputs/
+.runtime/

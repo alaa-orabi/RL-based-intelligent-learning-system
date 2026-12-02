@@ -1,0 +1,48 @@
+{
+  "topics": [
+    {
+      "topic_id": "TOP01",
+      "name": "Variables and Data Types",
+      "skill_id": "variables_types",
+      "description": "Understanding variables, assignment, and Python data types.",
+      "difficulty": 1,
+      "prerequisites": [],
+      "learning_objectives": [
+        "Define and assign variables",
+        "Identify basic Python data types",
+        "Perform basic type conversions"
+      ]
+    },
+    {
+      "topic_id": "TOP02",
+      "name": "Conditional Statements",
+      "skill_id": "conditionals",
+      "description": "Using Boolean expressions and conditional statements.",
+      "difficulty": 2,
+      "prerequisites": [
+        "variables_types"
+      ],
+      "learning_objectives": [
+        "Evaluate Boolean expressions",
+        "Use if, elif, and else",
+        "Construct nested conditions"
+      ]
+    },
+    {
+      "topic_id": "TOP03",
+      "name": "Loops",
+      "skill_id": "loops",
+      "description": "Repeating operations using for and while loops.",
+      "difficulty": 3,
+      "prerequisites": [
+        "variables_types",
+        "conditionals"
+      ],
+      "learning_objectives": [
+        "Use for and while loops",
+        "Apply range()",
+        "Combine loops with conditional statements"
+      ]
+    }
+  ]
+}

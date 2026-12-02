@@ -1,0 +1,165 @@
+{
+  "learners": [
+    {
+      "schema_version": "1.2.0",
+      "learner_id": "STU001",
+      "curriculum_id": "PYTHON001",
+      "skills": {
+        "variables_types": {
+          "alpha": 1.0,
+          "beta": 1.0,
+          "mastery": 0.5,
+          "evidence_count": 0,
+          "has_evidence": false,
+          "mastery_status": null
+        },
+        "conditionals": {
+          "alpha": 1.0,
+          "beta": 1.0,
+          "mastery": 0.5,
+          "evidence_count": 0,
+          "has_evidence": false,
+          "mastery_status": null
+        },
+        "loops": {
+          "alpha": 1.0,
+          "beta": 1.0,
+          "mastery": 0.5,
+          "evidence_count": 0,
+          "has_evidence": false,
+          "mastery_status": null
+        }
+      },
+      "completed_lessons": [],
+      "completed_activities": [],
+      "activity_history": [],
+      "attempt_history": [],
+      "learning_attempt_count": 0,
+      "learning_status": "active",
+      "termination_reason": null,
+      "terminated_at": null,
+      "final_assessment": null,
+      "last_activity_at": null,
+      "note": "Zero-evidence sample learner. mastery 0.5 is the Beta prior mean only, not demonstrated mastery; display 'Not yet assessed'.",
+      "completed_exercises": [],
+      "completed_practice_assessments": [],
+      "assessment_attempts": {},
+      "submission_records": [],
+      "course_completed": false,
+      "persistence": {
+        "schema_version": "1.2.0",
+        "persisted": false
+      }
+    },
+    {
+      "schema_version": "1.2.0",
+      "learner_id": "STU002",
+      "curriculum_id": "PYTHON001",
+      "skills": {
+        "variables_types": {
+          "alpha": 1.5,
+          "beta": 3.5,
+          "mastery": 0.3,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Weak"
+        },
+        "conditionals": {
+          "alpha": 1.0,
+          "beta": 4.0,
+          "mastery": 0.2,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Weak"
+        },
+        "loops": {
+          "alpha": 1.0,
+          "beta": 9.0,
+          "mastery": 0.1,
+          "evidence_count": 8,
+          "has_evidence": true,
+          "mastery_status": "Weak"
+        }
+      },
+      "completed_lessons": [
+        "LES001",
+        "LES002"
+      ],
+      "completed_activities": [
+        "LES001",
+        "LES002",
+        "EX003"
+      ],
+      "activity_history": [
+        {
+          "activity_id": "LES001",
+          "activity_type": "lesson",
+          "assessment_id": null,
+          "completion_attempt_id": "ATT-STU002-0001"
+        },
+        {
+          "activity_id": "LES002",
+          "activity_type": "lesson",
+          "assessment_id": null,
+          "completion_attempt_id": "ATT-STU002-0002"
+        },
+        {
+          "activity_id": "EX003",
+          "activity_type": "practice",
+          "assessment_id": "PRAC005",
+          "completion_attempt_id": "ATT-STU002-0003"
+        }
+      ],
+      "attempt_history": [
+        {
+          "attempt_id": "ATT-STU002-0001",
+          "activity_id": "LES001",
+          "activity_type": "lesson",
+          "assessment_id": null,
+          "learner_id": "STU002",
+          "status": "submitted"
+        },
+        {
+          "attempt_id": "ATT-STU002-0002",
+          "activity_id": "LES002",
+          "activity_type": "lesson",
+          "assessment_id": null,
+          "learner_id": "STU002",
+          "status": "submitted"
+        },
+        {
+          "attempt_id": "ATT-STU002-0003",
+          "activity_id": "EX003",
+          "activity_type": "practice",
+          "assessment_id": "PRAC005",
+          "learner_id": "STU002",
+          "status": "submitted"
+        }
+      ],
+      "learning_attempt_count": 3,
+      "learning_status": "active",
+      "termination_reason": null,
+      "terminated_at": null,
+      "final_assessment": null,
+      "last_activity_at": null,
+      "note": "Weak sample learner for the v1.2.0 weak-learner scenario (30% / 20% / 10% mastery). Mastery values are computed as alpha/(alpha+beta); evidence_count = alpha+beta-2. Sample activity history is aligned to the single-question exercise EX003/PRAC005; mastery values represent preloaded evidence for the weak-learner integration scenario.",
+      "completed_exercises": [
+        "EX003"
+      ],
+      "completed_practice_assessments": [
+        "PRAC005"
+      ],
+      "assessment_attempts": {
+        "PRAC005": [
+          "ATT-STU002-0003"
+        ]
+      },
+      "submission_records": [],
+      "course_completed": false,
+      "persistence": {
+        "schema_version": "1.2.0",
+        "persisted": false
+      }
+    }
+  ]
+}

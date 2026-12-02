@@ -1,0 +1,274 @@
+{
+  "exercises": [
+    {
+      "exercise_id": "EX001",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "lesson_id": "LES001",
+      "title": "Identify the Data Type",
+      "description": "Determine the data type of the given variable.",
+      "difficulty": 1,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR001",
+        "PR002"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "variables",
+        "data types"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0)."
+      }
+    },
+    {
+      "exercise_id": "EX002",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "lesson_id": "LES002",
+      "title": "Convert Between Types",
+      "description": "Convert values between int and float.",
+      "difficulty": 1,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR003",
+        "PR004"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "variables",
+        "type conversion"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0)."
+      }
+    },
+    {
+      "exercise_id": "EX003",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "lesson_id": "LES002",
+      "title": "Boolean Values",
+      "description": "Recognise Boolean values produced by expressions.",
+      "difficulty": 1,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR005"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "variables",
+        "booleans"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0). NOTE: EX003 is assigned to LES002 in the approved mapping, so LES002 has two exercises (EX002 and EX003). Flagged in the Phase 0-2 completion report."
+      }
+    },
+    {
+      "exercise_id": "EX004",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "lesson_id": "LES003",
+      "title": "Type Conversion Practice",
+      "description": "Predict the result of type conversions.",
+      "difficulty": 2,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR006"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "variables",
+        "type conversion"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0)."
+      }
+    },
+    {
+      "exercise_id": "EX005",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "lesson_id": "LES004",
+      "title": "Evaluate Boolean Expressions",
+      "description": "Evaluate comparison and logical expressions.",
+      "difficulty": 1,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR007",
+        "PR008"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "conditionals",
+        "boolean logic"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0)."
+      }
+    },
+    {
+      "exercise_id": "EX006",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "lesson_id": "LES005",
+      "title": "Choose the Branch",
+      "description": "Predict which if/elif/else branch runs.",
+      "difficulty": 2,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR009",
+        "PR010"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "conditionals",
+        "if elif else"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0)."
+      }
+    },
+    {
+      "exercise_id": "EX007",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "lesson_id": "LES005",
+      "title": "Compare and Choose",
+      "description": "Trace a two-way comparison and choose the result.",
+      "difficulty": 2,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR011"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "conditionals",
+        "comparison"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0)."
+      }
+    },
+    {
+      "exercise_id": "EX008",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "lesson_id": "LES006",
+      "title": "Nested Condition Trace",
+      "description": "Trace nested conditions step by step.",
+      "difficulty": 3,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR012"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "conditionals",
+        "nested conditions"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0)."
+      }
+    },
+    {
+      "exercise_id": "EX009",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "lesson_id": "LES007",
+      "title": "Trace a for Loop",
+      "description": "Trace a for loop and predict its total.",
+      "difficulty": 2,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR013",
+        "PR014"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "loops",
+        "for loop"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0)."
+      }
+    },
+    {
+      "exercise_id": "EX010",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "lesson_id": "LES008",
+      "title": "Trace a while Loop",
+      "description": "Trace a while loop and predict its total.",
+      "difficulty": 2,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR015",
+        "PR016"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "loops",
+        "while loop"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0)."
+      }
+    },
+    {
+      "exercise_id": "EX011",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "lesson_id": "LES008",
+      "title": "Count Loop Iterations",
+      "description": "Count how many times a loop runs.",
+      "difficulty": 1,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR017"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "loops",
+        "iterations"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0)."
+      }
+    },
+    {
+      "exercise_id": "EX012",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "lesson_id": "LES009",
+      "title": "Loop with a Break",
+      "description": "Trace a loop that stops early with break.",
+      "difficulty": 3,
+      "activity_type": "practice",
+      "question_ids": [
+        "PR018"
+      ],
+      "estimated_minutes": 5,
+      "tags": [
+        "loops",
+        "break"
+      ],
+      "completion_criteria": {
+        "minimum_score": null,
+        "note": "Completion counts on submission; no minimum score is required for completion (contract v1.2.0)."
+      }
+    }
+  ]
+}

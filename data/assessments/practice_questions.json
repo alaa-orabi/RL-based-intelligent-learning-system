@@ -1,0 +1,360 @@
+{
+  "assessment_type": "practice",
+  "questions": [
+    {
+      "question_id": "PR001",
+      "assessment_type": "practice",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 1,
+      "question_type": "mcq",
+      "question_text": "What is the data type of x in the following code?",
+      "correct_answer": "Integer",
+      "points": 1,
+      "explanation": "10 is a whole number, so it is an integer.",
+      "tags": [
+        "variables",
+        "data types"
+      ],
+      "code": "x = 10",
+      "options": [
+        "String",
+        "Integer",
+        "Float",
+        "Boolean"
+      ]
+    },
+    {
+      "question_id": "PR002",
+      "assessment_type": "practice",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 1,
+      "question_type": "code_trace",
+      "question_text": "What is the value of y in the following code?",
+      "correct_answer": "53",
+      "points": 1,
+      "explanation": "Both values are strings, so + joins them: '5' + '3' is '53'.",
+      "tags": [
+        "variables",
+        "strings"
+      ],
+      "code": "y = \"5\" + \"3\""
+    },
+    {
+      "question_id": "PR003",
+      "assessment_type": "practice",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 1,
+      "question_type": "numeric",
+      "question_text": "What is the value of result in the following code?",
+      "correct_answer": "3",
+      "points": 1,
+      "explanation": "int(3.5) drops the decimal part, giving 3.",
+      "tags": [
+        "variables",
+        "type conversion"
+      ],
+      "code": "x = 3.5\nresult = int(x)"
+    },
+    {
+      "question_id": "PR004",
+      "assessment_type": "practice",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 2,
+      "question_type": "numeric",
+      "question_text": "What is the value of result in the following code?",
+      "correct_answer": "8",
+      "points": 2,
+      "explanation": "Multiplication is done before addition: b * 2 is 6, and 2 + 6 is 8.",
+      "tags": [
+        "variables",
+        "expressions"
+      ],
+      "code": "a = 2\nb = 3\nresult = a + b * 2"
+    },
+    {
+      "question_id": "PR005",
+      "assessment_type": "practice",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 1,
+      "question_type": "mcq",
+      "question_text": "What is the value of bool(0) in Python?",
+      "correct_answer": "False",
+      "points": 1,
+      "explanation": "0 is falsy in Python, so bool(0) is False.",
+      "tags": [
+        "variables",
+        "booleans"
+      ],
+      "options": [
+        "True",
+        "False",
+        "0",
+        "Error"
+      ]
+    },
+    {
+      "question_id": "PR006",
+      "assessment_type": "practice",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "difficulty": 2,
+      "question_type": "numeric",
+      "question_text": "What is the value of result in the following code?",
+      "correct_answer": "3.5",
+      "points": 2,
+      "explanation": "float('2.5') is 2.5, and 2.5 + 1 is 3.5.",
+      "tags": [
+        "variables",
+        "type conversion"
+      ],
+      "code": "result = float('2.5') + 1"
+    },
+    {
+      "question_id": "PR007",
+      "assessment_type": "practice",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 1,
+      "question_type": "mcq",
+      "question_text": "What is the value of the expression x > 3 when x is 5?",
+      "correct_answer": "True",
+      "points": 1,
+      "explanation": "5 is greater than 3, so the expression is True.",
+      "tags": [
+        "conditionals",
+        "comparison"
+      ],
+      "code": "x = 5",
+      "options": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "question_id": "PR008",
+      "assessment_type": "practice",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 1,
+      "question_type": "code_trace",
+      "question_text": "What is the value of label in the following code?",
+      "correct_answer": "minor",
+      "points": 1,
+      "explanation": "age is 17, which is not >= 18, so label is 'minor'.",
+      "tags": [
+        "conditionals",
+        "if else"
+      ],
+      "code": "age = 17\nif age >= 18:\n    label = 'adult'\nelse:\n    label = 'minor'"
+    },
+    {
+      "question_id": "PR009",
+      "assessment_type": "practice",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 2,
+      "question_type": "code_trace",
+      "question_text": "What is the value of result in the following code?",
+      "correct_answer": "even",
+      "points": 2,
+      "explanation": "x is 10, and 10 % 2 is 0, so result is 'even'.",
+      "tags": [
+        "conditionals",
+        "if else"
+      ],
+      "code": "x = 10\nif x % 2 == 0:\n    result = 'even'\nelse:\n    result = 'odd'"
+    },
+    {
+      "question_id": "PR010",
+      "assessment_type": "practice",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 2,
+      "question_type": "mcq",
+      "question_text": "What grade is assigned when score is 85 in the following code?",
+      "correct_answer": "B",
+      "points": 2,
+      "explanation": "85 is not >= 90 but is >= 80, so grade is 'B'.",
+      "tags": [
+        "conditionals",
+        "elif"
+      ],
+      "code": "score = 85\nif score >= 90:\n    grade = 'A'\nelif score >= 80:\n    grade = 'B'\nelse:\n    grade = 'C'",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "question_id": "PR011",
+      "assessment_type": "practice",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 2,
+      "question_type": "code_trace",
+      "question_text": "What is the value of result in the following code?",
+      "correct_answer": "second",
+      "points": 2,
+      "explanation": "a > b is False (4 > 7), but b > 5 is True (7 > 5), so result is 'second'.",
+      "tags": [
+        "conditionals",
+        "elif"
+      ],
+      "code": "a = 4\nb = 7\nif a > b:\n    result = 'first'\nelif b > 5:\n    result = 'second'\nelse:\n    result = 'third'"
+    },
+    {
+      "question_id": "PR012",
+      "assessment_type": "practice",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "difficulty": 3,
+      "question_type": "code_trace",
+      "question_text": "What is the value of result in the following code?",
+      "correct_answer": "small positive",
+      "points": 3,
+      "explanation": "x is 3, so x > 0 is True and x < 5 is True, so result is 'small positive'.",
+      "tags": [
+        "conditionals",
+        "nested conditions"
+      ],
+      "code": "x = 3\nif x > 0:\n    if x < 5:\n        result = 'small positive'\n    else:\n        result = 'large'\nelse:\n    result = 'non-positive'"
+    },
+    {
+      "question_id": "PR013",
+      "assessment_type": "practice",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 2,
+      "question_type": "numeric",
+      "question_text": "What is the final value of total in the following code?",
+      "correct_answer": "3",
+      "points": 2,
+      "explanation": "i takes 0, 1, 2, so total is 0 + 1 + 2 = 3.",
+      "tags": [
+        "loops",
+        "for loop"
+      ],
+      "code": "total = 0\nfor i in range(3):\n    total += i"
+    },
+    {
+      "question_id": "PR014",
+      "assessment_type": "practice",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 2,
+      "question_type": "numeric",
+      "question_text": "What is the final value of total in the following code?",
+      "correct_answer": "4",
+      "points": 2,
+      "explanation": "The odd values in range(1, 5) are 1 and 3, so total is 1 + 3 = 4.",
+      "tags": [
+        "loops",
+        "for loop",
+        "conditionals"
+      ],
+      "code": "total = 0\nfor i in range(1, 5):\n    if i % 2 == 1:\n        total += i"
+    },
+    {
+      "question_id": "PR015",
+      "assessment_type": "practice",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 2,
+      "question_type": "numeric",
+      "question_text": "What is the final value of count in the following code?",
+      "correct_answer": "6",
+      "points": 2,
+      "explanation": "n becomes 1, 2, 3, so count is 1 + 2 + 3 = 6.",
+      "tags": [
+        "loops",
+        "while loop"
+      ],
+      "code": "count = 0\nn = 0\nwhile n < 3:\n    n += 1\n    count += n"
+    },
+    {
+      "question_id": "PR016",
+      "assessment_type": "practice",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 2,
+      "question_type": "numeric",
+      "question_text": "What is the final value of total in the following code?",
+      "correct_answer": "12",
+      "points": 2,
+      "explanation": "i takes 0, 1, 2, 3, so total is 0 + 2 + 4 + 6 = 12.",
+      "tags": [
+        "loops",
+        "for loop"
+      ],
+      "code": "total = 0\nfor i in range(4):\n    total += 2 * i"
+    },
+    {
+      "question_id": "PR017",
+      "assessment_type": "practice",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 1,
+      "question_type": "mcq",
+      "question_text": "How many times does the loop body run in the following code?",
+      "correct_answer": "5",
+      "points": 1,
+      "explanation": "range(5) gives 0, 1, 2, 3, 4 — five values, so the body runs five times.",
+      "tags": [
+        "loops",
+        "iterations"
+      ],
+      "code": "for i in range(5):\n    print(i)",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "0"
+      ]
+    },
+    {
+      "question_id": "PR018",
+      "assessment_type": "practice",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "difficulty": 3,
+      "question_type": "numeric",
+      "question_text": "What is the final value of total in the following code?",
+      "correct_answer": "3",
+      "points": 3,
+      "explanation": "The loop stops when i is 3, so only 0, 1, 2 are added: 0 + 1 + 2 = 3.",
+      "tags": [
+        "loops",
+        "break"
+      ],
+      "code": "total = 0\nfor i in range(10):\n    if i == 3:\n        break\n    total += i"
+    }
+  ],
+  "assessment_ids": [
+    "PRAC001",
+    "PRAC002",
+    "PRAC003",
+    "PRAC004",
+    "PRAC005",
+    "PRAC006",
+    "PRAC007",
+    "PRAC008",
+    "PRAC009",
+    "PRAC010",
+    "PRAC011",
+    "PRAC012",
+    "PRAC013",
+    "PRAC014",
+    "PRAC015",
+    "PRAC016",
+    "PRAC017",
+    "PRAC018"
+  ],
+  "note": "Each practice question PRxxx belongs to exactly one practice assessment PRACxxx (PRAC001=PR001, ..., PRAC018=PR018). Each PRAC contains exactly one PR question."
+}

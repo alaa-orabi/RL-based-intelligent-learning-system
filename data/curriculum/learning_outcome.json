@@ -1,0 +1,40 @@
+{
+  "learning_outcome_id": "LO-01",
+  "curriculum_id": "PYTHON001",
+  "domain": "Python Fundamentals",
+  "statement": "By the end of the learning experience, the learner will be able to identify Python variables and data types, interpret conditional statements, trace loops, and predict the results of small, structured Python programs.",
+  "observable_behaviours": [
+    "Identify variable names, values, and data types in small Python examples.",
+    "Predict the result of a conditional statement for given input values.",
+    "Predict the result of a loop, including the number of iterations and final variable values.",
+    "Trace a short program combining variables, conditional statements, and loops and predict its final output.",
+    "Identify errors in variable assignment or conditional/loop logic in a short program fragment."
+  ],
+  "measurement": {
+    "instrument": "final assessment",
+    "assessment_id": "FINAL001",
+    "questions_total": 12,
+    "distribution": {
+      "variables_types": 4,
+      "conditionals": 4,
+      "loops": 4
+    },
+    "question_types": {
+      "mcq": 4,
+      "numeric": 4,
+      "code_trace": 4
+    },
+    "pass_threshold_normalized": 0.7,
+    "pass_threshold_display_percent": 70,
+    "reporting": [
+      "total earned points",
+      "total possible points",
+      "overall percentage",
+      "per-skill score",
+      "completion status",
+      "pass/fail status"
+    ],
+    "note": "The final assessment measures LO-01 independently from the learner's previous mastery estimate. It does not measure code construction; LO-01 was rewritten to match MCQ, numeric, and code-trace assessment (contract v1.2.0, option a)."
+  },
+  "prerequisite_map_status": "explicit assumption pending educator/team confirmation"
+}

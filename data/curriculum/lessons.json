@@ -1,0 +1,238 @@
+{
+  "lessons": [
+    {
+      "lesson_id": "LES001",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "title": "Introduction to Variables",
+      "difficulty": 1,
+      "estimated_minutes": 10,
+      "learning_objectives": [
+        "Define and assign variables",
+        "Read a variable's value"
+      ],
+      "content": "A variable is a named location used to store a value. You create one with an assignment, for example age = 22. The name on the left stores the value on the right, and you can use the name later instead of the value.",
+      "examples": [
+        {
+          "code": "age = 22",
+          "explanation": "The variable age stores the integer value 22."
+        },
+        {
+          "code": "name = 'Nada'",
+          "explanation": "The variable name stores the string 'Nada'."
+        }
+      ],
+      "related_exercises": [
+        "EX001"
+      ]
+    },
+    {
+      "lesson_id": "LES002",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "title": "Data Types",
+      "difficulty": 1,
+      "estimated_minutes": 10,
+      "learning_objectives": [
+        "Identify basic Python data types",
+        "Distinguish int, float, str, and bool"
+      ],
+      "content": "Every value in Python has a data type. int is a whole number, float has a decimal point, str is text in quotes, and bool is True or False. Use type() to check a value's type.",
+      "examples": [
+        {
+          "code": "x = 10\ntype(x)",
+          "explanation": "x is an int, so type(x) is <class 'int'>."
+        },
+        {
+          "code": "price = 2.5\ntype(price)",
+          "explanation": "price is a float because it has a decimal point."
+        }
+      ],
+      "related_exercises": [
+        "EX002",
+        "EX003"
+      ]
+    },
+    {
+      "lesson_id": "LES003",
+      "topic_id": "TOP01",
+      "skill_id": "variables_types",
+      "title": "Type Conversion",
+      "difficulty": 2,
+      "estimated_minutes": 10,
+      "learning_objectives": [
+        "Perform basic type conversions",
+        "Predict the result of int(), float(), and str()"
+      ],
+      "content": "Convert values with int(), float(), and str(). int(3.9) drops the decimal part and gives 3. float('2.5') gives 2.5. str(7) gives the text '7'. Conversion does not change the original variable.",
+      "examples": [
+        {
+          "code": "int(3.9)",
+          "explanation": "int() truncates toward zero, so the result is 3."
+        },
+        {
+          "code": "float('2.5') + 1",
+          "explanation": "float('2.5') is 2.5, so adding 1 gives 3.5."
+        }
+      ],
+      "related_exercises": [
+        "EX004"
+      ]
+    },
+    {
+      "lesson_id": "LES004",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "title": "Boolean Logic",
+      "difficulty": 2,
+      "estimated_minutes": 10,
+      "learning_objectives": [
+        "Evaluate Boolean expressions",
+        "Use comparison and logical operators"
+      ],
+      "content": "A Boolean expression is True or False. Comparisons (==, !=, <, >, <=, >=) compare values, and and, or, and not combine Boolean values. 5 > 3 is True, and True and False is False.",
+      "examples": [
+        {
+          "code": "5 > 3 and 2 < 4",
+          "explanation": "Both parts are True, so the whole expression is True."
+        },
+        {
+          "code": "not (5 > 3)",
+          "explanation": "5 > 3 is True, so not True is False."
+        }
+      ],
+      "related_exercises": [
+        "EX005"
+      ]
+    },
+    {
+      "lesson_id": "LES005",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "title": "if / elif / else",
+      "difficulty": 2,
+      "estimated_minutes": 12,
+      "learning_objectives": [
+        "Use if, elif, and else",
+        "Predict the branch taken for given inputs"
+      ],
+      "content": "Use if to run code only when a condition is True, elif to test another condition, and else for everything else. Only the first True branch runs. Indentation shows which lines belong to each branch.",
+      "examples": [
+        {
+          "code": "score = 85\nif score >= 90:\n    grade = 'A'\nelif score >= 80:\n    grade = 'B'\nelse:\n    grade = 'C'",
+          "explanation": "85 is not >= 90 but is >= 80, so grade is 'B'."
+        },
+        {
+          "code": "age = 17\nif age >= 18:\n    label = 'adult'\nelse:\n    label = 'minor'",
+          "explanation": "17 is not >= 18, so label is 'minor'."
+        }
+      ],
+      "related_exercises": [
+        "EX006",
+        "EX007"
+      ]
+    },
+    {
+      "lesson_id": "LES006",
+      "topic_id": "TOP02",
+      "skill_id": "conditionals",
+      "title": "Nested Conditions",
+      "difficulty": 3,
+      "estimated_minutes": 12,
+      "learning_objectives": [
+        "Construct nested conditions",
+        "Trace a program with conditions inside conditions"
+      ],
+      "content": "A condition can contain another if inside it. The inner condition is only checked when the outer one is True. Read nested conditions from the outside in, one level at a time.",
+      "examples": [
+        {
+          "code": "x = 3\nif x > 0:\n    if x < 5:\n        result = 'small positive'\n    else:\n        result = 'large'\nelse:\n    result = 'non-positive'",
+          "explanation": "x is 3, so x > 0 is True and x < 5 is True, so result is 'small positive'."
+        }
+      ],
+      "related_exercises": [
+        "EX008"
+      ]
+    },
+    {
+      "lesson_id": "LES007",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "title": "for Loops",
+      "difficulty": 2,
+      "estimated_minutes": 12,
+      "learning_objectives": [
+        "Use for loops",
+        "Apply range()",
+        "Predict the number of iterations"
+      ],
+      "content": "A for loop repeats code for each value in a sequence. range(3) gives 0, 1, 2 — three values, starting at 0 and stopping before 3. range(1, 5) gives 1, 2, 3, 4.",
+      "examples": [
+        {
+          "code": "total = 0\nfor i in range(3):\n    total += i",
+          "explanation": "i takes 0, 1, 2, so total is 0 + 1 + 2 = 3."
+        },
+        {
+          "code": "for i in range(2, 8, 2):\n    print(i)",
+          "explanation": "The values are 2, 4, 6 — three iterations."
+        }
+      ],
+      "related_exercises": [
+        "EX009"
+      ]
+    },
+    {
+      "lesson_id": "LES008",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "title": "while Loops",
+      "difficulty": 3,
+      "estimated_minutes": 12,
+      "learning_objectives": [
+        "Use while loops",
+        "Trace a loop that repeats until a condition is False"
+      ],
+      "content": "A while loop repeats while its condition is True. The loop must change something so the condition eventually becomes False, or it will run forever. Check the condition before every iteration, including the first.",
+      "examples": [
+        {
+          "code": "count = 0\nn = 0\nwhile n < 3:\n    n += 1\n    count += n",
+          "explanation": "n becomes 1, 2, 3, so count is 1 + 2 + 3 = 6."
+        },
+        {
+          "code": "i = 1\ntotal = 0\nwhile i <= 4:\n    total += i\n    i += 1",
+          "explanation": "i takes 1, 2, 3, 4, so total is 10."
+        }
+      ],
+      "related_exercises": [
+        "EX010",
+        "EX011"
+      ]
+    },
+    {
+      "lesson_id": "LES009",
+      "topic_id": "TOP03",
+      "skill_id": "loops",
+      "title": "Combining Loops and Conditions",
+      "difficulty": 3,
+      "estimated_minutes": 15,
+      "learning_objectives": [
+        "Combine loops with conditional statements",
+        "Trace a short program and predict its final output"
+      ],
+      "content": "Loops often contain an if inside them, so each iteration can decide what to do. break stops the loop immediately, and continue skips to the next iteration. Trace one iteration at a time, writing down the variables after each step.",
+      "examples": [
+        {
+          "code": "total = 0\nfor i in range(1, 5):\n    if i % 2 == 0:\n        total += i",
+          "explanation": "Even values are 2 and 4, so total is 2 + 4 = 6."
+        },
+        {
+          "code": "total = 0\nfor i in range(1, 4):\n    if i == 2:\n        continue\n    total += i",
+          "explanation": "i = 2 is skipped, so total is 1 + 3 = 4."
+        }
+      ],
+      "related_exercises": [
+        "EX012"
+      ]
+    }
+  ]
+}
