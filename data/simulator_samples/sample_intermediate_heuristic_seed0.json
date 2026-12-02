@@ -1,0 +1,6065 @@
+{
+  "schema_version": "1.0.0",
+  "contract_version": "1.2.0",
+  "metadata": {
+    "episode_id": "sim_intermediate_0",
+    "learner_id": "sim_intermediate_0",
+    "profile_name": "intermediate",
+    "seed": 0,
+    "max_steps": 120,
+    "include_question_actions": false,
+    "action_ids": [
+      "ACT-L-LES001",
+      "ACT-L-LES002",
+      "ACT-L-LES003",
+      "ACT-L-LES004",
+      "ACT-L-LES005",
+      "ACT-L-LES006",
+      "ACT-L-LES007",
+      "ACT-L-LES008",
+      "ACT-L-LES009",
+      "ACT-E-EX001",
+      "ACT-E-EX002",
+      "ACT-E-EX003",
+      "ACT-E-EX004",
+      "ACT-E-EX005",
+      "ACT-E-EX006",
+      "ACT-E-EX007",
+      "ACT-E-EX008",
+      "ACT-E-EX009",
+      "ACT-E-EX010",
+      "ACT-E-EX011",
+      "ACT-E-EX012",
+      "FINAL001"
+    ],
+    "dynamics": {
+      "enabled": true,
+      "lesson_gain": 0.25,
+      "practice_gain": 0.05
+    }
+  },
+  "initial_observation": {
+    "learner_id": "sim_intermediate_0",
+    "step_index": 0,
+    "skills": {
+      "variables_types": {
+        "mastery_estimate": 0.6666666666666666,
+        "evidence_count": 1,
+        "has_evidence": true,
+        "mastery_status": "Developing"
+      },
+      "conditionals": {
+        "mastery_estimate": 0.4166666666666667,
+        "evidence_count": 1,
+        "has_evidence": true,
+        "mastery_status": "Developing"
+      },
+      "loops": {
+        "mastery_estimate": 0.5,
+        "evidence_count": 1,
+        "has_evidence": true,
+        "mastery_status": "Developing"
+      }
+    },
+    "knowledge_gaps": [
+      {
+        "skill_id": "conditionals",
+        "severity": "medium",
+        "reason": "below threshold"
+      },
+      {
+        "skill_id": "loops",
+        "severity": "medium",
+        "reason": "below threshold"
+      },
+      {
+        "skill_id": "variables_types",
+        "severity": "medium",
+        "reason": "below threshold"
+      }
+    ],
+    "diagnostic_skill_scores": {
+      "variables_types": 1.0,
+      "conditionals": 0.25,
+      "loops": 0.5
+    },
+    "completed_lessons": [],
+    "completed_exercises": [],
+    "attempts_used": 0,
+    "attempts_remaining": 60,
+    "learning_status": "active",
+    "last_result": null,
+    "final_assessment": null,
+    "eligible_actions": [
+      "ACT-L-LES001",
+      "ACT-L-LES002",
+      "ACT-L-LES003"
+    ]
+  },
+  "diagnostic": {
+    "attempt_id": "ATT-sim_intermediate_0-0001",
+    "submitted_answers": {
+      "DG001": "String",
+      "DG002": "8",
+      "DG003": "my_name",
+      "DG004": "True",
+      "DG005": "8",
+      "DG006": "warm_wrong",
+      "DG007": "[0, 1, 2]",
+      "DG008": "4",
+      "DG009": "4"
+    },
+    "score": 0.5454545454545454,
+    "skill_scores": {
+      "variables_types": 1.0,
+      "conditionals": 0.25,
+      "loops": 0.5
+    }
+  },
+  "steps": [
+    {
+      "step_index": 0,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 0,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.6666666666666666,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "variables_types",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [],
+        "completed_exercises": [],
+        "attempts_used": 0,
+        "attempts_remaining": 60,
+        "learning_status": "active",
+        "last_result": null,
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES001",
+          "ACT-L-LES002",
+          "ACT-L-LES003"
+        ]
+      },
+      "action_id": "ACT-L-LES001",
+      "action_type": "lesson",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0002",
+          "activity_id": "LES001",
+          "assessment_id": null,
+          "submitted_answers": null,
+          "score": null,
+          "skill_scores": {},
+          "question_correct": null
+        }
+      ],
+      "result": {
+        "action_id": "ACT-L-LES001",
+        "action_type": "lesson",
+        "score": null,
+        "skill_scores": {},
+        "questions_attempted": 0,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": null,
+        "mastery_before": {
+          "variables_types": 0.6666666666666666,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.6666666666666666,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.0
+        },
+        "attempts_used_before": 0,
+        "attempts_used_after": 1,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 1,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.6666666666666666,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "variables_types",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001"
+        ],
+        "completed_exercises": [],
+        "attempts_used": 1,
+        "attempts_remaining": 59,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES001",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES002",
+          "ACT-L-LES003",
+          "ACT-E-EX001"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 1,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 1,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.6666666666666666,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "variables_types",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001"
+        ],
+        "completed_exercises": [],
+        "attempts_used": 1,
+        "attempts_remaining": 59,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES001",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES002",
+          "ACT-L-LES003",
+          "ACT-E-EX001"
+        ]
+      },
+      "action_id": "ACT-L-LES002",
+      "action_type": "lesson",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0003",
+          "activity_id": "LES002",
+          "assessment_id": null,
+          "submitted_answers": null,
+          "score": null,
+          "skill_scores": {},
+          "question_correct": null
+        }
+      ],
+      "result": {
+        "action_id": "ACT-L-LES002",
+        "action_type": "lesson",
+        "score": null,
+        "skill_scores": {},
+        "questions_attempted": 0,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": null,
+        "mastery_before": {
+          "variables_types": 0.6666666666666666,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.6666666666666666,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.0
+        },
+        "attempts_used_before": 1,
+        "attempts_used_after": 2,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 2,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.6666666666666666,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "variables_types",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002"
+        ],
+        "completed_exercises": [],
+        "attempts_used": 2,
+        "attempts_remaining": 58,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES002",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES003",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 2,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 2,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.6666666666666666,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "variables_types",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002"
+        ],
+        "completed_exercises": [],
+        "attempts_used": 2,
+        "attempts_remaining": 58,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES002",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES003",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003"
+        ]
+      },
+      "action_id": "ACT-L-LES003",
+      "action_type": "lesson",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0004",
+          "activity_id": "LES003",
+          "assessment_id": null,
+          "submitted_answers": null,
+          "score": null,
+          "skill_scores": {},
+          "question_correct": null
+        }
+      ],
+      "result": {
+        "action_id": "ACT-L-LES003",
+        "action_type": "lesson",
+        "score": null,
+        "skill_scores": {},
+        "questions_attempted": 0,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": null,
+        "mastery_before": {
+          "variables_types": 0.6666666666666666,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.6666666666666666,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.0
+        },
+        "attempts_used_before": 2,
+        "attempts_used_after": 3,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 3,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.6666666666666666,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "variables_types",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003"
+        ],
+        "completed_exercises": [],
+        "attempts_used": 3,
+        "attempts_remaining": 57,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES003",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 3,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 3,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.6666666666666666,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "variables_types",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003"
+        ],
+        "completed_exercises": [],
+        "attempts_used": 3,
+        "attempts_remaining": 57,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES003",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004"
+        ]
+      },
+      "action_id": "ACT-E-EX001",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0005",
+          "activity_id": "EX001",
+          "assessment_id": "PRAC001",
+          "submitted_answers": {
+            "PR001": "Integer"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "variables_types": 1.0
+          },
+          "question_correct": {
+            "PR001": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0006",
+          "activity_id": "EX001",
+          "assessment_id": "PRAC002",
+          "submitted_answers": {
+            "PR002": "53"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "variables_types": 1.0
+          },
+          "question_correct": {
+            "PR002": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX001",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "variables_types": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.6666666666666666,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.13333333333333341,
+          "conditionals": 0.0,
+          "loops": 0.0
+        },
+        "attempts_used_before": 3,
+        "attempts_used_after": 5,
+        "budget_cost": 2,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 4,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003"
+        ],
+        "completed_exercises": [
+          "EX001"
+        ],
+        "attempts_used": 5,
+        "attempts_remaining": 55,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX001",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "variables_types": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES004",
+          "ACT-L-LES005",
+          "ACT-L-LES006",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 4,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 4,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003"
+        ],
+        "completed_exercises": [
+          "EX001"
+        ],
+        "attempts_used": 5,
+        "attempts_remaining": 55,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX001",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "variables_types": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES004",
+          "ACT-L-LES005",
+          "ACT-L-LES006",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004"
+        ]
+      },
+      "action_id": "ACT-L-LES004",
+      "action_type": "lesson",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0007",
+          "activity_id": "LES004",
+          "assessment_id": null,
+          "submitted_answers": null,
+          "score": null,
+          "skill_scores": {},
+          "question_correct": null
+        }
+      ],
+      "result": {
+        "action_id": "ACT-L-LES004",
+        "action_type": "lesson",
+        "score": null,
+        "skill_scores": {},
+        "questions_attempted": 0,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": null,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.0
+        },
+        "attempts_used_before": 5,
+        "attempts_used_after": 6,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 5,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004"
+        ],
+        "completed_exercises": [
+          "EX001"
+        ],
+        "attempts_used": 6,
+        "attempts_remaining": 54,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES004",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES005",
+          "ACT-L-LES006",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 5,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 5,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004"
+        ],
+        "completed_exercises": [
+          "EX001"
+        ],
+        "attempts_used": 6,
+        "attempts_remaining": 54,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES004",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES005",
+          "ACT-L-LES006",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005"
+        ]
+      },
+      "action_id": "ACT-L-LES005",
+      "action_type": "lesson",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0008",
+          "activity_id": "LES005",
+          "assessment_id": null,
+          "submitted_answers": null,
+          "score": null,
+          "skill_scores": {},
+          "question_correct": null
+        }
+      ],
+      "result": {
+        "action_id": "ACT-L-LES005",
+        "action_type": "lesson",
+        "score": null,
+        "skill_scores": {},
+        "questions_attempted": 0,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": null,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.0
+        },
+        "attempts_used_before": 6,
+        "attempts_used_after": 7,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 6,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005"
+        ],
+        "completed_exercises": [
+          "EX001"
+        ],
+        "attempts_used": 7,
+        "attempts_remaining": 53,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES005",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES006",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 6,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 6,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005"
+        ],
+        "completed_exercises": [
+          "EX001"
+        ],
+        "attempts_used": 7,
+        "attempts_remaining": 53,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES005",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES006",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007"
+        ]
+      },
+      "action_id": "ACT-L-LES006",
+      "action_type": "lesson",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0009",
+          "activity_id": "LES006",
+          "assessment_id": null,
+          "submitted_answers": null,
+          "score": null,
+          "skill_scores": {},
+          "question_correct": null
+        }
+      ],
+      "result": {
+        "action_id": "ACT-L-LES006",
+        "action_type": "lesson",
+        "score": null,
+        "skill_scores": {},
+        "questions_attempted": 0,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": null,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.0
+        },
+        "attempts_used_before": 7,
+        "attempts_used_after": 8,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 7,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006"
+        ],
+        "completed_exercises": [
+          "EX001"
+        ],
+        "attempts_used": 8,
+        "attempts_remaining": 52,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES006",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 7,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 7,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.4166666666666667,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006"
+        ],
+        "completed_exercises": [
+          "EX001"
+        ],
+        "attempts_used": 8,
+        "attempts_remaining": 52,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES006",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008"
+        ]
+      },
+      "action_id": "ACT-E-EX005",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0010",
+          "activity_id": "EX005",
+          "assessment_id": "PRAC007",
+          "submitted_answers": {
+            "PR007": "True"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "question_correct": {
+            "PR007": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0011",
+          "activity_id": "EX005",
+          "assessment_id": "PRAC008",
+          "submitted_answers": {
+            "PR008": "minor"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "question_correct": {
+            "PR008": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX005",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "conditionals": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.4166666666666667,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.65,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.23333333333333334,
+          "loops": 0.0
+        },
+        "attempts_used_before": 8,
+        "attempts_used_after": 10,
+        "budget_cost": 2,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 8,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.65,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005"
+        ],
+        "attempts_used": 10,
+        "attempts_remaining": 50,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX005",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 8,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 8,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.65,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          },
+          {
+            "skill_id": "conditionals",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005"
+        ],
+        "attempts_used": 10,
+        "attempts_remaining": 50,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX005",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008"
+        ]
+      },
+      "action_id": "ACT-E-EX006",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0012",
+          "activity_id": "EX006",
+          "assessment_id": "PRAC009",
+          "submitted_answers": {
+            "PR009": "even"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "question_correct": {
+            "PR009": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0013",
+          "activity_id": "EX006",
+          "assessment_id": "PRAC010",
+          "submitted_answers": {
+            "PR010": "B"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "question_correct": {
+            "PR010": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX006",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "conditionals": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.65,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.09999999999999998,
+          "loops": 0.0
+        },
+        "attempts_used_before": 10,
+        "attempts_used_after": 12,
+        "budget_cost": 2,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 9,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006"
+        ],
+        "attempts_used": 12,
+        "attempts_remaining": 48,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX006",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES007",
+          "ACT-L-LES008",
+          "ACT-L-LES009",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 9,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 9,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006"
+        ],
+        "attempts_used": 12,
+        "attempts_remaining": 48,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX006",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES007",
+          "ACT-L-LES008",
+          "ACT-L-LES009",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008"
+        ]
+      },
+      "action_id": "ACT-L-LES007",
+      "action_type": "lesson",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0014",
+          "activity_id": "LES007",
+          "assessment_id": null,
+          "submitted_answers": null,
+          "score": null,
+          "skill_scores": {},
+          "question_correct": null
+        }
+      ],
+      "result": {
+        "action_id": "ACT-L-LES007",
+        "action_type": "lesson",
+        "score": null,
+        "skill_scores": {},
+        "questions_attempted": 0,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": null,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.0
+        },
+        "attempts_used_before": 12,
+        "attempts_used_after": 13,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 10,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006"
+        ],
+        "attempts_used": 13,
+        "attempts_remaining": 47,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES007",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES008",
+          "ACT-L-LES009",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 10,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 10,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006"
+        ],
+        "attempts_used": 13,
+        "attempts_remaining": 47,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES007",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES008",
+          "ACT-L-LES009",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009"
+        ]
+      },
+      "action_id": "ACT-L-LES008",
+      "action_type": "lesson",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0015",
+          "activity_id": "LES008",
+          "assessment_id": null,
+          "submitted_answers": null,
+          "score": null,
+          "skill_scores": {},
+          "question_correct": null
+        }
+      ],
+      "result": {
+        "action_id": "ACT-L-LES008",
+        "action_type": "lesson",
+        "score": null,
+        "skill_scores": {},
+        "questions_attempted": 0,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": null,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.0
+        },
+        "attempts_used_before": 13,
+        "attempts_used_after": 14,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 11,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006"
+        ],
+        "attempts_used": 14,
+        "attempts_remaining": 46,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES008",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES009",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 11,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 11,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006"
+        ],
+        "attempts_used": 14,
+        "attempts_remaining": 46,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES008",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-L-LES009",
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011"
+        ]
+      },
+      "action_id": "ACT-L-LES009",
+      "action_type": "lesson",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0016",
+          "activity_id": "LES009",
+          "assessment_id": null,
+          "submitted_answers": null,
+          "score": null,
+          "skill_scores": {},
+          "question_correct": null
+        }
+      ],
+      "result": {
+        "action_id": "ACT-L-LES009",
+        "action_type": "lesson",
+        "score": null,
+        "skill_scores": {},
+        "questions_attempted": 0,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": null,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.5
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.0
+        },
+        "attempts_used_before": 14,
+        "attempts_used_after": 15,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 12,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006"
+        ],
+        "attempts_used": 15,
+        "attempts_remaining": 45,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES009",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 12,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 12,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.5,
+            "evidence_count": 1,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006"
+        ],
+        "attempts_used": 15,
+        "attempts_remaining": 45,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-L-LES009",
+          "action_type": "lesson",
+          "score": null,
+          "skill_scores": {},
+          "questions_attempted": 0,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX009",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0017",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC013",
+          "submitted_answers": {
+            "PR013": "3"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR013": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0018",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC014",
+          "submitted_answers": {
+            "PR014": "4"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR014": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX009",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "loops": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.5
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.7
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.19999999999999996
+        },
+        "attempts_used_before": 15,
+        "attempts_used_after": 17,
+        "budget_cost": 2,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 13,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009"
+        ],
+        "attempts_used": 17,
+        "attempts_remaining": 43,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 13,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 13,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009"
+        ],
+        "attempts_used": 17,
+        "attempts_remaining": 43,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX010",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0019",
+          "activity_id": "EX010",
+          "assessment_id": "PRAC015",
+          "submitted_answers": {
+            "PR015": "5"
+          },
+          "score": 0.0,
+          "skill_scores": {
+            "loops": 0.0
+          },
+          "question_correct": {
+            "PR015": false
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0020",
+          "activity_id": "EX010",
+          "assessment_id": "PRAC016",
+          "submitted_answers": {
+            "PR016": "12"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR016": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX010",
+        "action_type": "exercise",
+        "score": 0.5,
+        "skill_scores": {
+          "loops": 0.5
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 0.5,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.7
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.6428571428571429
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": -0.05714285714285705
+        },
+        "attempts_used_before": 17,
+        "attempts_used_after": 19,
+        "budget_cost": 2,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 14,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.6428571428571429,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010"
+        ],
+        "attempts_used": 19,
+        "attempts_remaining": 41,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX010",
+          "action_type": "exercise",
+          "score": 0.5,
+          "skill_scores": {
+            "loops": 0.5
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 14,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 14,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.6428571428571429,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010"
+        ],
+        "attempts_used": 19,
+        "attempts_remaining": 41,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX010",
+          "action_type": "exercise",
+          "score": 0.5,
+          "skill_scores": {
+            "loops": 0.5
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX011",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0021",
+          "activity_id": "EX011",
+          "assessment_id": "PRAC017",
+          "submitted_answers": {
+            "PR017": "5"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR017": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX011",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "loops": 1.0
+        },
+        "questions_attempted": 1,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.6428571428571429
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.6875
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.044642857142857095
+        },
+        "attempts_used_before": 19,
+        "attempts_used_after": 20,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 15,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.6875,
+            "evidence_count": 6,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011"
+        ],
+        "attempts_used": 20,
+        "attempts_remaining": 40,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX011",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 1,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 15,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 15,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.6875,
+            "evidence_count": 6,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011"
+        ],
+        "attempts_used": 20,
+        "attempts_remaining": 40,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX011",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 1,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX012",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0022",
+          "activity_id": "EX012",
+          "assessment_id": "PRAC018",
+          "submitted_answers": {
+            "PR018": "2"
+          },
+          "score": 0.0,
+          "skill_scores": {
+            "loops": 0.0
+          },
+          "question_correct": {
+            "PR018": false
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX012",
+        "action_type": "exercise",
+        "score": 0.0,
+        "skill_scores": {
+          "loops": 0.0
+        },
+        "questions_attempted": 1,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 0.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.6875
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.6111111111111112
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": -0.07638888888888884
+        },
+        "attempts_used_before": 20,
+        "attempts_used_after": 21,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 16,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.6111111111111112,
+            "evidence_count": 7,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 21,
+        "attempts_remaining": 39,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX012",
+          "action_type": "exercise",
+          "score": 0.0,
+          "skill_scores": {
+            "loops": 0.0
+          },
+          "questions_attempted": 1,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 16,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 16,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.6111111111111112,
+            "evidence_count": 7,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 21,
+        "attempts_remaining": 39,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX012",
+          "action_type": "exercise",
+          "score": 0.0,
+          "skill_scores": {
+            "loops": 0.0
+          },
+          "questions_attempted": 1,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX009",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0023",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC013",
+          "submitted_answers": {
+            "PR013": "3"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR013": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0024",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC014",
+          "submitted_answers": {
+            "PR014": "5"
+          },
+          "score": 0.0,
+          "skill_scores": {
+            "loops": 0.0
+          },
+          "question_correct": {
+            "PR014": false
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX009",
+        "action_type": "exercise",
+        "score": 0.5,
+        "skill_scores": {
+          "loops": 0.5
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 0.5,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.6111111111111112
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.5909090909090909
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": -0.02020202020202022
+        },
+        "attempts_used_before": 21,
+        "attempts_used_after": 23,
+        "budget_cost": 2,
+        "newly_completed": false,
+        "is_retake": true
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 17,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.5909090909090909,
+            "evidence_count": 9,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 23,
+        "attempts_remaining": 37,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 0.5,
+          "skill_scores": {
+            "loops": 0.5
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 17,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 17,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.5909090909090909,
+            "evidence_count": 9,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 23,
+        "attempts_remaining": 37,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 0.5,
+          "skill_scores": {
+            "loops": 0.5
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX009",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0025",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC013",
+          "submitted_answers": {
+            "PR013": "3"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR013": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0026",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC014",
+          "submitted_answers": {
+            "PR014": "4"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR014": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX009",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "loops": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.5909090909090909
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.6538461538461539
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.06293706293706292
+        },
+        "attempts_used_before": 23,
+        "attempts_used_after": 25,
+        "budget_cost": 2,
+        "newly_completed": false,
+        "is_retake": true
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 18,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.6538461538461539,
+            "evidence_count": 11,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 25,
+        "attempts_remaining": 35,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 18,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 18,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.6538461538461539,
+            "evidence_count": 11,
+            "has_evidence": true,
+            "mastery_status": "Developing"
+          }
+        },
+        "knowledge_gaps": [
+          {
+            "skill_id": "loops",
+            "severity": "medium",
+            "reason": "below threshold"
+          }
+        ],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 25,
+        "attempts_remaining": 35,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX009",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0027",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC013",
+          "submitted_answers": {
+            "PR013": "3"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR013": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0028",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC014",
+          "submitted_answers": {
+            "PR014": "4"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR014": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX009",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "loops": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.6538461538461539
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.7
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.0461538461538461
+        },
+        "attempts_used_before": 25,
+        "attempts_used_after": 27,
+        "budget_cost": 2,
+        "newly_completed": false,
+        "is_retake": true
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 19,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7,
+            "evidence_count": 13,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 27,
+        "attempts_remaining": 33,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 19,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 19,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7,
+            "evidence_count": 13,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 27,
+        "attempts_remaining": 33,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX009",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0029",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC013",
+          "submitted_answers": {
+            "PR013": "3"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR013": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0030",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC014",
+          "submitted_answers": {
+            "PR014": "4"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR014": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX009",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "loops": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.7
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.7352941176470589
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.03529411764705892
+        },
+        "attempts_used_before": 27,
+        "attempts_used_after": 29,
+        "budget_cost": 2,
+        "newly_completed": false,
+        "is_retake": true
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 20,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7352941176470589,
+            "evidence_count": 15,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 29,
+        "attempts_remaining": 31,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 20,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 20,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7352941176470589,
+            "evidence_count": 15,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 29,
+        "attempts_remaining": 31,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX009",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0031",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC013",
+          "submitted_answers": {
+            "PR013": "3"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR013": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0032",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC014",
+          "submitted_answers": {
+            "PR014": "4"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR014": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX009",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "loops": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.7352941176470589
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.7631578947368421
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.02786377708978327
+        },
+        "attempts_used_before": 29,
+        "attempts_used_after": 31,
+        "budget_cost": 2,
+        "newly_completed": false,
+        "is_retake": true
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 21,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7631578947368421,
+            "evidence_count": 17,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 31,
+        "attempts_remaining": 29,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 21,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 21,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.75,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7631578947368421,
+            "evidence_count": 17,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012"
+        ],
+        "attempts_used": 31,
+        "attempts_remaining": 29,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX007",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0033",
+          "activity_id": "EX007",
+          "assessment_id": "PRAC011",
+          "submitted_answers": {
+            "PR011": "second"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "question_correct": {
+            "PR011": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX007",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "conditionals": 1.0
+        },
+        "questions_attempted": 1,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.75,
+          "loops": 0.7631578947368421
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.78125,
+          "loops": 0.7631578947368421
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.03125,
+          "loops": 0.0
+        },
+        "attempts_used_before": 31,
+        "attempts_used_after": 32,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 22,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.78125,
+            "evidence_count": 6,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7631578947368421,
+            "evidence_count": 17,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012",
+          "EX007"
+        ],
+        "attempts_used": 32,
+        "attempts_remaining": 28,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "questions_attempted": 1,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 22,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 22,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.78125,
+            "evidence_count": 6,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7631578947368421,
+            "evidence_count": 17,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012",
+          "EX007"
+        ],
+        "attempts_used": 32,
+        "attempts_remaining": 28,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "questions_attempted": 1,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX009",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0034",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC013",
+          "submitted_answers": {
+            "PR013": "3"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR013": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0035",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC014",
+          "submitted_answers": {
+            "PR014": "4"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR014": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX009",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "loops": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.78125,
+          "loops": 0.7631578947368421
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.78125,
+          "loops": 0.7857142857142857
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.022556390977443552
+        },
+        "attempts_used_before": 32,
+        "attempts_used_after": 34,
+        "budget_cost": 2,
+        "newly_completed": false,
+        "is_retake": true
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 23,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.78125,
+            "evidence_count": 6,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7857142857142857,
+            "evidence_count": 19,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012",
+          "EX007"
+        ],
+        "attempts_used": 34,
+        "attempts_remaining": 26,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 23,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 23,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.78125,
+            "evidence_count": 6,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7857142857142857,
+            "evidence_count": 19,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012",
+          "EX007"
+        ],
+        "attempts_used": 34,
+        "attempts_remaining": 26,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX008",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0036",
+          "activity_id": "EX008",
+          "assessment_id": "PRAC012",
+          "submitted_answers": {
+            "PR012": "small positive"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "question_correct": {
+            "PR012": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX008",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "conditionals": 1.0
+        },
+        "questions_attempted": 1,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.78125,
+          "loops": 0.7857142857142857
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.8055555555555556,
+          "loops": 0.7857142857142857
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.02430555555555558,
+          "loops": 0.0
+        },
+        "attempts_used_before": 34,
+        "attempts_used_after": 35,
+        "budget_cost": 1,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 24,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.8055555555555556,
+            "evidence_count": 7,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7857142857142857,
+            "evidence_count": 19,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012",
+          "EX007",
+          "EX008"
+        ],
+        "attempts_used": 35,
+        "attempts_remaining": 25,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX008",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "questions_attempted": 1,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 24,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 24,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.8055555555555556,
+            "evidence_count": 7,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.7857142857142857,
+            "evidence_count": 19,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012",
+          "EX007",
+          "EX008"
+        ],
+        "attempts_used": 35,
+        "attempts_remaining": 25,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX008",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "conditionals": 1.0
+          },
+          "questions_attempted": 1,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX009",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0037",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC013",
+          "submitted_answers": {
+            "PR013": "3"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR013": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0038",
+          "activity_id": "EX009",
+          "assessment_id": "PRAC014",
+          "submitted_answers": {
+            "PR014": "4"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "question_correct": {
+            "PR014": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX009",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "loops": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.8055555555555556,
+          "loops": 0.7857142857142857
+        },
+        "mastery_after": {
+          "variables_types": 0.8,
+          "conditionals": 0.8055555555555556,
+          "loops": 0.8043478260869565
+        },
+        "mastery_delta": {
+          "variables_types": 0.0,
+          "conditionals": 0.0,
+          "loops": 0.018633540372670843
+        },
+        "attempts_used_before": 35,
+        "attempts_used_after": 37,
+        "budget_cost": 2,
+        "newly_completed": false,
+        "is_retake": true
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 25,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.8055555555555556,
+            "evidence_count": 7,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.8043478260869565,
+            "evidence_count": 21,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012",
+          "EX007",
+          "EX008"
+        ],
+        "attempts_used": 37,
+        "attempts_remaining": 23,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 25,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 25,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8,
+            "evidence_count": 3,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.8055555555555556,
+            "evidence_count": 7,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.8043478260869565,
+            "evidence_count": 21,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012",
+          "EX007",
+          "EX008"
+        ],
+        "attempts_used": 37,
+        "attempts_remaining": 23,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "loops": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012"
+        ]
+      },
+      "action_id": "ACT-E-EX002",
+      "action_type": "exercise",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0039",
+          "activity_id": "EX002",
+          "assessment_id": "PRAC003",
+          "submitted_answers": {
+            "PR003": "3"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "variables_types": 1.0
+          },
+          "question_correct": {
+            "PR003": true
+          }
+        },
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0040",
+          "activity_id": "EX002",
+          "assessment_id": "PRAC004",
+          "submitted_answers": {
+            "PR004": "8"
+          },
+          "score": 1.0,
+          "skill_scores": {
+            "variables_types": 1.0
+          },
+          "question_correct": {
+            "PR004": true
+          }
+        }
+      ],
+      "result": {
+        "action_id": "ACT-E-EX002",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "variables_types": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "signals": {
+        "score": 1.0,
+        "mastery_before": {
+          "variables_types": 0.8,
+          "conditionals": 0.8055555555555556,
+          "loops": 0.8043478260869565
+        },
+        "mastery_after": {
+          "variables_types": 0.8571428571428571,
+          "conditionals": 0.8055555555555556,
+          "loops": 0.8043478260869565
+        },
+        "mastery_delta": {
+          "variables_types": 0.05714285714285705,
+          "conditionals": 0.0,
+          "loops": 0.0
+        },
+        "attempts_used_before": 37,
+        "attempts_used_after": 39,
+        "budget_cost": 2,
+        "newly_completed": true,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 26,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8571428571428571,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Mastered"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.8055555555555556,
+            "evidence_count": 7,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.8043478260869565,
+            "evidence_count": 21,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012",
+          "EX007",
+          "EX008",
+          "EX002"
+        ],
+        "attempts_used": 39,
+        "attempts_remaining": 21,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX002",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "variables_types": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012",
+          "FINAL001"
+        ]
+      },
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null
+    },
+    {
+      "step_index": 26,
+      "observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 26,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8571428571428571,
+            "evidence_count": 5,
+            "has_evidence": true,
+            "mastery_status": "Mastered"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.8055555555555556,
+            "evidence_count": 7,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.8043478260869565,
+            "evidence_count": 21,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012",
+          "EX007",
+          "EX008",
+          "EX002"
+        ],
+        "attempts_used": 39,
+        "attempts_remaining": 21,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "ACT-E-EX002",
+          "action_type": "exercise",
+          "score": 1.0,
+          "skill_scores": {
+            "variables_types": 1.0
+          },
+          "questions_attempted": 2,
+          "passed": null,
+          "assessment_mode": null
+        },
+        "final_assessment": null,
+        "eligible_actions": [
+          "ACT-E-EX001",
+          "ACT-E-EX002",
+          "ACT-E-EX003",
+          "ACT-E-EX004",
+          "ACT-E-EX005",
+          "ACT-E-EX006",
+          "ACT-E-EX007",
+          "ACT-E-EX008",
+          "ACT-E-EX009",
+          "ACT-E-EX010",
+          "ACT-E-EX011",
+          "ACT-E-EX012",
+          "FINAL001"
+        ]
+      },
+      "action_id": "FINAL001",
+      "action_type": "final",
+      "attempts": [
+        {
+          "attempt_id": "ATT-sim_intermediate_0-0041",
+          "activity_id": "FINAL001",
+          "assessment_id": "FINAL001",
+          "submitted_answers": {
+            "FN001": "Float",
+            "FN002": "2.5",
+            "FN003": "pypypy_wrong",
+            "FN004": "3",
+            "FN005": "True",
+            "FN006": "1",
+            "FN007": "B",
+            "FN008": "7",
+            "FN009": "6",
+            "FN010": "10",
+            "FN011": "3",
+            "FN012": "4"
+          },
+          "score": 0.8695652173913043,
+          "skill_scores": {
+            "variables_types": 0.6666666666666666,
+            "conditionals": 0.8571428571428571,
+            "loops": 1.0
+          },
+          "question_correct": null
+        }
+      ],
+      "result": {
+        "action_id": "FINAL001",
+        "action_type": "final",
+        "score": 0.8695652173913043,
+        "skill_scores": {
+          "variables_types": 0.6666666666666666,
+          "conditionals": 0.8571428571428571,
+          "loops": 1.0
+        },
+        "questions_attempted": 1,
+        "passed": true,
+        "assessment_mode": "official_final"
+      },
+      "signals": {
+        "score": 0.8695652173913043,
+        "mastery_before": {
+          "variables_types": 0.8571428571428571,
+          "conditionals": 0.8055555555555556,
+          "loops": 0.8043478260869565
+        },
+        "mastery_after": {
+          "variables_types": 0.8333333333333334,
+          "conditionals": 0.8107142857142857,
+          "loops": 0.8125
+        },
+        "mastery_delta": {
+          "variables_types": -0.023809523809523725,
+          "conditionals": 0.00515873015873014,
+          "loops": 0.008152173913043459
+        },
+        "attempts_used_before": 39,
+        "attempts_used_after": 39,
+        "budget_cost": 0,
+        "newly_completed": false,
+        "is_retake": false
+      },
+      "next_observation": {
+        "learner_id": "sim_intermediate_0",
+        "step_index": 27,
+        "skills": {
+          "variables_types": {
+            "mastery_estimate": 0.8333333333333334,
+            "evidence_count": 6,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "conditionals": {
+            "mastery_estimate": 0.8107142857142857,
+            "evidence_count": 8,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          },
+          "loops": {
+            "mastery_estimate": 0.8125,
+            "evidence_count": 22,
+            "has_evidence": true,
+            "mastery_status": "Proficient"
+          }
+        },
+        "knowledge_gaps": [],
+        "diagnostic_skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.25,
+          "loops": 0.5
+        },
+        "completed_lessons": [
+          "LES001",
+          "LES002",
+          "LES003",
+          "LES004",
+          "LES005",
+          "LES006",
+          "LES007",
+          "LES008",
+          "LES009"
+        ],
+        "completed_exercises": [
+          "EX001",
+          "EX005",
+          "EX006",
+          "EX009",
+          "EX010",
+          "EX011",
+          "EX012",
+          "EX007",
+          "EX008",
+          "EX002"
+        ],
+        "attempts_used": 39,
+        "attempts_remaining": 21,
+        "learning_status": "active",
+        "last_result": {
+          "action_id": "FINAL001",
+          "action_type": "final",
+          "score": 0.8695652173913043,
+          "skill_scores": {
+            "variables_types": 0.6666666666666666,
+            "conditionals": 0.8571428571428571,
+            "loops": 1.0
+          },
+          "questions_attempted": 1,
+          "passed": true,
+          "assessment_mode": "official_final"
+        },
+        "final_assessment": {
+          "score": 0.8695652173913043,
+          "percentage": 86.95652173913044,
+          "passed": true,
+          "mode": "official_final"
+        },
+        "eligible_actions": []
+      },
+      "terminated": true,
+      "truncated": false,
+      "termination_reason": "course_completed"
+    }
+  ],
+  "outcome": {
+    "terminated": true,
+    "truncated": false,
+    "termination_reason": "course_completed",
+    "num_steps": 27,
+    "attempts_used": 39,
+    "course_completed": true,
+    "final_assessment": {
+      "score": 0.8695652173913043,
+      "percentage": 86.95652173913044,
+      "passed": true,
+      "mode": "official_final"
+    },
+    "final_mastery_estimates": {
+      "variables_types": 0.8333333333333334,
+      "conditionals": 0.8107142857142857,
+      "loops": 0.8125
+    }
+  }
+}
