@@ -4,7 +4,7 @@
 **Domain:** Python Fundamentals  
 **Delivery scope:** Curriculum, content bank, validation, scoring, mastery, learner state, eligibility, persistence, feedback security, progress summary, reusable Streamlit dashboard, and shared API.
 
-This repository implements the Person 1 + Person 2 components. It does **not** implement Person 3's simulator, Person 4's RL algorithm/policy, Person 5's alternative policy, or Person 6's complete student application. Those components consume the public interfaces in `src/api.py`.
+This repository implements Person 1 + Person 2's learning platform, Person 3's simulator, and Person 4's tabular Q-learning policy and training workflow. Person 5's alternative policy and Person 6's complete student application remain separate deliverables.
 
 ## 1. Current implementation status
 
@@ -29,6 +29,8 @@ This repository implements the Person 1 + Person 2 components. It does **not** i
 - `src/assessment/`: scoring, assessment lookup, verified-submission feedback.
 - `src/learner/`: mastery, gaps, learner state, eligibility, persistence.
 - `src/progress/`: canonical progress summary.
+- `src/rl/`: tabular Q-learning policy, configurable reward, and recommendation adapter.
+- `scripts/train_rl_policy.py`: reproducible simulator-based policy training; saves `outputs/main_policy.json`.
 - `app/ui/theme.py`, `app/ui/state_manager.py`: shared EdTech SaaS design system, reusable KPI/status components, and cross-page dynamic learner selection & persistence synchronization.
 - `app/pages/progress_dashboard.py`: fully dynamic Learner Progress Dashboard (interactive Altair skill mastery & completion charts, knowledge-gap filters, budget indicator, final readiness checklist, filterable history table, and terminated learner handling).
 - `app/pages/assessment_demo.py`: interactive Assessment & Scoring Demo (4-tab workspace, prerequisite-gated lessons, student question views for MCQ/numeric/code-trace, step-by-step or all-questions mode, duplicate submission protection, before/after mastery comparisons, gap deltas, and verified feedback).
@@ -60,6 +62,7 @@ Run from the project root:
 ```powershell
 .\.venv\Scripts\python.exe scripts\validate.py
 .\.venv\Scripts\python.exe -m pytest tests/ -q
+.\.venv\Scripts\python.exe scripts\train_rl_policy.py --episodes 500 --seed 0
 .\.venv\Scripts\python.exe -m streamlit run app/main.py
 ```
 
@@ -85,7 +88,22 @@ The automated test suite passes **152 tests** (`0 failed, 0 skipped`), including
 - `get_feedback()` requires a persisted, verified submission. Save and reload the learner state before requesting feedback. Final feedback is aggregate-only (`question_id` optional for `FINAL001`). Question-level practice feedback requires an individual verified `PRACxxx` submission; aggregate `EXxxx` submissions without `assessment_id` do not fabricate per-question feedback.
 - `update_learner_state()` enforces curriculum prerequisites (`PREREQUISITES`, >= 0.70 evidenced mastery), strict `activity_result` validation (rejecting booleans, NaN/inf, out-of-range percentages, and mismatched assessment IDs), and `exit_evaluation` normalization (with or without explicit `assessment_id="FINAL001"`).
 
-## 6. Main public API
+## 6. Person 4 RL policy
+
+Train the primary policy with the simulator:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\train_rl_policy.py --episodes 500 --seed 0
+```
+
+The script writes `outputs/main_policy.json`. Reward weights can be changed with
+`--reward-mastery-gain`, `--reward-score`, `--reward-newly-completed`,
+`--reward-budget-cost`, `--reward-final-pass`, and `--reward-final-fail`.
+The shared `RewardConfig` and `train_q_learning` API are in `src/rl/`; policy
+selection filters to simulator/application eligibility and never sees hidden
+simulator mastery. The Home page displays the selected eligible next activity.
+
+## 7. Main public API
 
 Import from `src.api`:
 
@@ -124,7 +142,7 @@ update_learner_state(
 
 For a single practice-question submission, pass the parent exercise as `activity_id` (for example `EX001`) and its assessment as `assessment_id` (for example `PRAC001`). The legacy form using `activity_id="PRAC001"` is also accepted and normalized to its parent exercise.
 
-## 7. Verified feedback workflow
+## 8. Verified feedback workflow
 
 ```python
 attempt_id = generate_attempt_id(state)
@@ -142,11 +160,11 @@ feedback = get_feedback(
 
 An in-memory state that has not been saved and reloaded is not accepted as an authoritative persisted submission store. Final assessment feedback contains only aggregate results and never exposes individual final answers or explanations.
 
-## 8. Method limitations
+## 9. Method limitations
 
 The mastery estimate is a transparent heuristic, not a calibrated probability. It treats evidence events equally and does not model question difficulty, recency, guessing, discrimination, or inter-skill dependencies. Thresholds and prerequisite structure require educator/team confirmation.
 
-## 9. Open team confirmations
+## 10. Open team confirmations
 
 The code uses the documented v1.2.0 defaults, but these decisions remain visible for team confirmation:
 

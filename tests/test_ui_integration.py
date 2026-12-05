@@ -59,6 +59,7 @@ def test_scenario_a_new_learner_shows_not_yet_assessed_and_locked_final(monkeypa
     assert str(len(get_exercises())) in home_txt
     assert str(len(get_student_questions("diagnostic"))) in home_txt
     assert "Not yet assessed" in home_txt
+    assert "Recommended Next Activity" in home_txt
 
 
 def test_scenario_b_and_e_assessment_updates_standalone_dashboard_and_survives_restart(monkeypatch, tmp_path):
