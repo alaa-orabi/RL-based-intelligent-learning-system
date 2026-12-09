@@ -11,3 +11,7 @@ outputs/*
 !outputs/main_policy.json
 test_outputs/
 .runtime/
+
+!outputs/alternative_policy.json
+
+!outputs/alternative_policy.json
