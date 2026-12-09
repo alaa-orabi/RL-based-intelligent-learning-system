@@ -1,7 +1,7 @@
 """Train and save the main tabular Q-learning policy.
 
 Usage:
-    python scripts/train_rl_policy.py --episodes 500 --seed 0
+    python scripts/train_rl_policy.py --episodes 3000 --seed 0
     python scripts/train_rl_policy.py --episodes 1000 --reward-mastery-gain 12
 """
 from __future__ import annotations
@@ -21,14 +21,14 @@ from src.rl.training import train_q_learning  # noqa: E402
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--episodes", type=int, default=500)
+    parser.add_argument("--episodes", type=int, default=3000)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--output", type=Path, default=DEFAULT_POLICY_PATH)
     parser.add_argument("--learning-rate", type=float, default=0.15)
-    parser.add_argument("--discount-factor", type=float, default=0.95)
+    parser.add_argument("--discount-factor", type=float, default=0.98)
     parser.add_argument("--epsilon-start", type=float, default=1.0)
     parser.add_argument("--epsilon-end", type=float, default=0.05)
-    parser.add_argument("--epsilon-decay", type=float, default=0.995)
+    parser.add_argument("--epsilon-decay", type=float, default=0.9988)
     for name, default in DEFAULT_REWARD_CONFIG.to_dict().items():
         parser.add_argument(f"--reward-{name.replace('_', '-')}", type=float, default=default)
     args = parser.parse_args()
@@ -56,6 +56,7 @@ def main() -> int:
     print(f"Training: {metrics['episodes']} episodes; {metrics['states']} states")
     print(f"Mean episode return: {metrics['mean_return']:.3f}")
     print(f"Final epsilon: {metrics['final_epsilon']:.3f}")
+    print(f"Training metadata saved: seed={args.seed}, episodes={args.episodes}")
     print(f"Reward configuration: {reward_config.to_dict()}")
     print(f"Saved policy: {output}")
     return 0

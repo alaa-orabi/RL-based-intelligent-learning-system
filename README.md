@@ -102,6 +102,10 @@ The script writes `outputs/main_policy.json`. Reward weights can be changed with
 The shared `RewardConfig` and `train_q_learning` API are in `src/rl/`; policy
 selection filters to simulator/application eligibility and never sees hidden
 simulator mastery. The Home page displays the selected eligible next activity.
+The saved policy includes reproducibility metadata (seed, episodes, profiles,
+hyperparameters, reward weights, and training metrics). See
+`PERSON_4_HANDOFF.md` for Person 5/6 integration instructions, safe policy
+loading, and optional canonical skill-goal prioritisation.
 
 ## 7. Main public API
 

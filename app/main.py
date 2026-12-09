@@ -51,7 +51,7 @@ from src.common.constants import (  # noqa: E402
     PREREQUISITES,
     PREREQUISITE_MASTERY_THRESHOLD,
 )
-from src.rl import QLearningPolicy, recommend_next_activity  # noqa: E402
+from src.rl import load_policy_safely, recommend_next_activity  # noqa: E402
 from src.rl.policy import DEFAULT_POLICY_PATH  # noqa: E402
 
 
@@ -300,18 +300,21 @@ def main() -> None:
         "Selected by the trained Q-learning policy from activities currently allowed by prerequisites and budget.",
     )
     if DEFAULT_POLICY_PATH.exists():
-        policy = QLearningPolicy.load(DEFAULT_POLICY_PATH)
-        recommendation = recommend_next_activity(state, policy)
-        if recommendation is None:
-            st.info("No learning activity is currently eligible for this learner.")
+        policy, policy_error = load_policy_safely(DEFAULT_POLICY_PATH)
+        if policy is None:
+            st.error(f"The trained policy could not be loaded: {policy_error}")
         else:
-            skill_label = html.escape(recommendation["skill_id"] or "Course")
-            st.markdown(
-                f"**{html.escape(recommendation['title'])}** "
-                f"(`{html.escape(recommendation['action_id'])}`) · "
-                f"{skill_label}"
-            )
-            st.caption(recommendation["explanation"])
+            recommendation = recommend_next_activity(state, policy)
+            if recommendation is None:
+                st.info("No learning activity is currently eligible for this learner.")
+            else:
+                skill_label = html.escape(recommendation["skill_id"] or "Course")
+                st.markdown(
+                    f"**{html.escape(recommendation['title'])}** "
+                    f"(`{html.escape(recommendation['action_id'])}`) · "
+                    f"{skill_label}"
+                )
+                st.caption(recommendation["explanation"])
     else:
         st.error(
             "The trained policy file is missing. Run "

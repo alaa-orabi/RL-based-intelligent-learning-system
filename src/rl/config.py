@@ -11,10 +11,10 @@ class RewardConfig:
 
     mastery_gain: float = 10.0
     score: float = 0.10
-    newly_completed: float = 0.15
-    budget_cost: float = 0.05
-    final_pass: float = 2.0
-    final_fail: float = -1.0
+    newly_completed: float = 1.0
+    budget_cost: float = 0.15
+    final_pass: float = 12.0
+    final_fail: float = -6.0
 
     def __post_init__(self) -> None:
         for name, value in asdict(self).items():

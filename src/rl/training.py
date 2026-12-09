@@ -10,14 +10,14 @@ from src.simulator import PROFILE_NAMES, LearningEnv
 
 
 def train_q_learning(
-    episodes: int = 500,
+    episodes: int = 3000,
     seed: int = 0,
     reward_config: RewardConfig = DEFAULT_REWARD_CONFIG,
     learning_rate: float = 0.15,
-    discount_factor: float = 0.95,
+    discount_factor: float = 0.98,
     epsilon_start: float = 1.0,
     epsilon_end: float = 0.05,
-    epsilon_decay: float = 0.995,
+    epsilon_decay: float = 0.9988,
 ) -> tuple[QLearningPolicy, dict]:
     """Train tabular Q-learning over reproducible simulated learner episodes."""
     if isinstance(episodes, bool) or not isinstance(episodes, int) or episodes < 1:
@@ -60,7 +60,12 @@ def train_q_learning(
             if rng.random() < epsilon:
                 action = rng.choice(eligible)
             else:
-                action = max(eligible, key=lambda candidate: state_values.get(candidate, 0.0))
+                max_q = max(state_values.get(candidate, 0.0) for candidate in eligible)
+                best_actions = [
+                    candidate for candidate in eligible
+                    if state_values.get(candidate, 0.0) == max_q
+                ]
+                action = rng.choice(best_actions)
 
             next_observation, _, terminated, truncated, info = env.step(action)
             reward = calculate_reward(info["signals"], next_observation, reward_config)
@@ -91,4 +96,17 @@ def train_q_learning(
         "mean_return": sum(episode_returns) / len(episode_returns),
         "final_epsilon": epsilon,
     }
+    policy.set_training_metadata({
+        "algorithm": "tabular_q_learning",
+        "seed": seed,
+        "episodes": episodes,
+        "profiles": list(PROFILE_NAMES),
+        "learning_rate": learning_rate,
+        "discount_factor": discount_factor,
+        "epsilon_start": epsilon_start,
+        "epsilon_end": epsilon_end,
+        "epsilon_decay": epsilon_decay,
+        "reward_config": reward_config.to_dict(),
+        "metrics": metrics,
+    })
     return policy, metrics
