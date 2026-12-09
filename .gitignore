@@ -8,5 +8,6 @@ __pycache__/
 data/learners/*_state.json
 outputs/*
 !outputs/.gitkeep
+!outputs/main_policy.json
 test_outputs/
 .runtime/

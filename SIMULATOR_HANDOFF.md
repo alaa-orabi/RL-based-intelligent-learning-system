@@ -85,7 +85,7 @@ Samples: `data/simulator_samples/` (9 files + `manifest.json`).
 |---|---|---|---|
 | D1 | Action granularity | `ACT-E` runs its PRAC questions one by one (matches the contract's 27-attempt baseline); `ACT-P` optional | Person 4 |
 | D2 | Final as action | `FINAL001` is an agent action when eligible (completion-based unlock, so rushing is possible) | Person 4 |
-| D3 | Reward | not implemented here; `reward=0.0` placeholder | Person 4 / 5 |
+| D3 | Reward | simulator returns `0.0`; Person 4 applies configurable reward weights from `src/rl/config.py` | Person 4 / 5 |
 | D4 | Observation contents | list in section 3 | Person 4 |
 | D5 | Seeds | proposal: training seeds `0..99999`, held-out evaluation seeds `1_000_000+` | Person 5 / 6 |
 | D6 | Person 6 demo (same diagnostic score, different gaps) | use `reset(true_mastery_override=...)`; no dedicated profile yet | Person 6 |
@@ -112,7 +112,23 @@ Throughput on the build machine (Linux, Python 3.13, random policy): about 70 ms
 
 ## 9. Known limitations
 
-* Only exercised with three demo policies (random, first-eligible, gap-targeting). No RL training was run.
 * The demo policies are not Person 5's baselines.
 * Hidden dynamics (A1-A3) are modelling assumptions, not project rules.
 * One learner per environment instance; run several instances for parallel rollouts.
+
+## 10. Person 4 RL policy delivery
+
+Person 4's implementation is available in `src/rl/` and `scripts/train_rl_policy.py`.
+It trains tabular Q-learning using this simulator, accepts configurable reward
+weights, and saves the main model to `outputs/main_policy.json`. Person 5 can
+reuse `RewardConfig`, `train_q_learning`, and `QLearningPolicy` for training and
+evaluation; Person 6 can load the saved policy and call
+`recommend_next_activity(learner_state, policy)` for an eligibility-checked
+recommendation. The application Home page also shows the current recommendation.
+
+From the project root:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\train_rl_policy.py --episodes 500 --seed 0
+.\.venv\Scripts\python.exe -m pytest tests\test_rl_policy.py -q
+```

@@ -51,6 +51,8 @@ from src.common.constants import (  # noqa: E402
     PREREQUISITES,
     PREREQUISITE_MASTERY_THRESHOLD,
 )
+from src.rl import load_policy_safely, recommend_next_activity  # noqa: E402
+from src.rl.policy import DEFAULT_POLICY_PATH  # noqa: E402
 
 
 def build_activity_catalog(lessons: list[dict], exercises: list[dict]) -> list[dict]:
@@ -118,7 +120,7 @@ def main() -> None:
     st.markdown(
         f"""
         <div class="pls-hero">
-            <div class="pls-hero-eyebrow">{html.escape(domain_name)} · Task 19 (Person 1 & 2)</div>
+            <div class="pls-hero-eyebrow">{html.escape(domain_name)} · Adaptive Q-learning recommendations</div>
             <h1 class="pls-hero-title">Personalized Learning Path Recommendation</h1>
             <p class="pls-hero-subtitle">
                 Through Adaptive Decision-Making — an interactive curriculum, diagnostic &amp; practice
@@ -266,7 +268,7 @@ def main() -> None:
     # Section 4 — Learning Workflow
     render_section_header(
         "Learning Workflow",
-        "End-to-end decision and evidence cycle implemented by Person 1 and Person 2.",
+        "Learner evidence feeds the adaptive recommendation policy and subsequent decisions.",
     )
     st.markdown(
         """
@@ -288,11 +290,38 @@ def main() -> None:
     )
     st.info(
         "Integration scope note: Content, scoring, mastery estimation, knowledge-gap detection, "
-        "prerequisite eligibility, persistence, and progress tracking are implemented here. "
-        "The full RL-based adaptive recommendation engine will be integrated by other team members (Persons 4–6)."
+        "prerequisite eligibility, persistence, progress tracking, and the trained Q-learning "
+        "recommendation policy are connected in this application."
     )
 
-    # Section 5 — Current Learner Overview
+    # Section 5 — Policy recommendation
+    render_section_header(
+        "Recommended Next Activity",
+        "Selected by the trained Q-learning policy from activities currently allowed by prerequisites and budget.",
+    )
+    if DEFAULT_POLICY_PATH.exists():
+        policy, policy_error = load_policy_safely(DEFAULT_POLICY_PATH)
+        if policy is None:
+            st.error(f"The trained policy could not be loaded: {policy_error}")
+        else:
+            recommendation = recommend_next_activity(state, policy)
+            if recommendation is None:
+                st.info("No learning activity is currently eligible for this learner.")
+            else:
+                skill_label = html.escape(recommendation["skill_id"] or "Course")
+                st.markdown(
+                    f"**{html.escape(recommendation['title'])}** "
+                    f"(`{html.escape(recommendation['action_id'])}`) · "
+                    f"{skill_label}"
+                )
+                st.caption(recommendation["explanation"])
+    else:
+        st.error(
+            "The trained policy file is missing. Run "
+            "`python scripts/train_rl_policy.py` to generate `outputs/main_policy.json`."
+        )
+
+    # Section 6 — Current Learner Overview
     render_section_header(
         "Current Learner Overview",
         f"Synchronized summary for {summary['learner_id']} ({snapshot['source_label']}).",
@@ -323,7 +352,7 @@ def main() -> None:
         columns_per_row=4,
     )
 
-    # Section 6 — System Rules (Collapsible Panels)
+    # Section 7 — System Rules (Collapsible Panels)
     render_section_header("System Rules & Policy Constants", "Retrieved dynamically from curriculum data and constants.")
     with st.expander("Learning Outcome (LO-01) & Measurement"):
         st.write(outcome["statement"])
