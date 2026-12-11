@@ -1,0 +1,1079 @@
+{
+  "policy": "main_policy.json",
+  "students": [
+    {
+      "learner_id": "DEMO-A",
+      "seed": 7,
+      "goal_skill_ids": [],
+      "diagnostic": {
+        "score": 0.6363636363636364,
+        "skill_scores": {
+          "variables_types": 1.0,
+          "conditionals": 0.5,
+          "loops": 0.5
+        }
+      },
+      "mastery_after_diagnostic": {
+        "variables_types": 0.6666666666666666,
+        "conditionals": 0.5,
+        "loops": 0.5
+      },
+      "gaps_after_diagnostic": [
+        "conditionals",
+        "loops"
+      ],
+      "path": [
+        {
+          "step": 1,
+          "action_id": "ACT-L-LES003",
+          "action_type": "lesson",
+          "skill_id": "variables_types",
+          "title": "Type Conversion",
+          "explanation": "The trained policy selected this eligible lesson for variables_types because current evidence shows this skill needs more support (estimated mastery 67%).",
+          "score": null,
+          "attempts_used": 1,
+          "mastery": {
+            "variables_types": 0.6666666666666666,
+            "conditionals": 0.5,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 2,
+          "action_id": "ACT-L-LES002",
+          "action_type": "lesson",
+          "skill_id": "variables_types",
+          "title": "Data Types",
+          "explanation": "The trained policy selected this eligible lesson for variables_types because current evidence shows this skill needs more support (estimated mastery 67%).",
+          "score": null,
+          "attempts_used": 2,
+          "mastery": {
+            "variables_types": 0.6666666666666666,
+            "conditionals": 0.5,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 3,
+          "action_id": "ACT-L-LES001",
+          "action_type": "lesson",
+          "skill_id": "variables_types",
+          "title": "Introduction to Variables",
+          "explanation": "The trained policy selected this eligible lesson for variables_types because current evidence shows this skill needs more support (estimated mastery 67%).",
+          "score": null,
+          "attempts_used": 3,
+          "mastery": {
+            "variables_types": 0.6666666666666666,
+            "conditionals": 0.5,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 4,
+          "action_id": "ACT-E-EX001",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Identify the Data Type",
+          "explanation": "The trained policy selected this eligible exercise for variables_types because current evidence shows this skill needs more support (estimated mastery 67%).",
+          "score": 1.0,
+          "attempts_used": 5,
+          "mastery": {
+            "variables_types": 0.8,
+            "conditionals": 0.5,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 5,
+          "action_id": "ACT-L-LES004",
+          "action_type": "lesson",
+          "skill_id": "conditionals",
+          "title": "Boolean Logic",
+          "explanation": "The trained policy selected this eligible lesson for conditionals because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": null,
+          "attempts_used": 6,
+          "mastery": {
+            "variables_types": 0.8,
+            "conditionals": 0.5,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 6,
+          "action_id": "ACT-E-EX002",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Convert Between Types",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 80%).",
+          "score": 1.0,
+          "attempts_used": 8,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.5,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 7,
+          "action_id": "ACT-E-EX005",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Evaluate Boolean Expressions",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": 0.5,
+          "attempts_used": 10,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.5,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 8,
+          "action_id": "ACT-L-LES005",
+          "action_type": "lesson",
+          "skill_id": "conditionals",
+          "title": "if / elif / else",
+          "explanation": "The trained policy selected this eligible lesson for conditionals because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": null,
+          "attempts_used": 11,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.5,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 9,
+          "action_id": "ACT-L-LES006",
+          "action_type": "lesson",
+          "skill_id": "conditionals",
+          "title": "Nested Conditions",
+          "explanation": "The trained policy selected this eligible lesson for conditionals because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": null,
+          "attempts_used": 12,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.5,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 10,
+          "action_id": "ACT-E-EX006",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Choose the Branch",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": 1.0,
+          "attempts_used": 14,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.6428571428571429,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 11,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 64%).",
+          "score": 1.0,
+          "attempts_used": 15,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.6875,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 12,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 69%).",
+          "score": 0.0,
+          "attempts_used": 16,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.6111111111111112,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 13,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 61%).",
+          "score": 0.0,
+          "attempts_used": 17,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.55,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 14,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 55%).",
+          "score": 1.0,
+          "attempts_used": 18,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.5909090909090909,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 15,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 59%).",
+          "score": 1.0,
+          "attempts_used": 19,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.625,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 16,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 62%).",
+          "score": 0.0,
+          "attempts_used": 20,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.5769230769230769,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 17,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 58%).",
+          "score": 1.0,
+          "attempts_used": 21,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.6071428571428571,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 18,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 61%).",
+          "score": 1.0,
+          "attempts_used": 22,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.6333333333333333,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 19,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 63%).",
+          "score": 0.0,
+          "attempts_used": 23,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.59375,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 20,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 59%).",
+          "score": 1.0,
+          "attempts_used": 24,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.6176470588235294,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 21,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 62%).",
+          "score": 1.0,
+          "attempts_used": 25,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.6388888888888888,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 22,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 64%).",
+          "score": 1.0,
+          "attempts_used": 26,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.6578947368421053,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 23,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 66%).",
+          "score": 1.0,
+          "attempts_used": 27,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.675,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 24,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 68%).",
+          "score": 1.0,
+          "attempts_used": 28,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.6904761904761905,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 25,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 69%).",
+          "score": 1.0,
+          "attempts_used": 29,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.7045454545454546,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 26,
+          "action_id": "ACT-L-LES009",
+          "action_type": "lesson",
+          "skill_id": "loops",
+          "title": "Combining Loops and Conditions",
+          "explanation": "The trained policy selected this eligible lesson for loops because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": null,
+          "attempts_used": 30,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.7045454545454546,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 27,
+          "action_id": "ACT-L-LES008",
+          "action_type": "lesson",
+          "skill_id": "loops",
+          "title": "while Loops",
+          "explanation": "The trained policy selected this eligible lesson for loops because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": null,
+          "attempts_used": 31,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.7045454545454546,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 28,
+          "action_id": "ACT-L-LES007",
+          "action_type": "lesson",
+          "skill_id": "loops",
+          "title": "for Loops",
+          "explanation": "The trained policy selected this eligible lesson for loops because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": null,
+          "attempts_used": 32,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.7045454545454546,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 29,
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "skill_id": "loops",
+          "title": "Trace a for Loop",
+          "explanation": "The trained policy selected this eligible exercise for loops because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": 0.0,
+          "attempts_used": 34,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.7045454545454546,
+            "loops": 0.3
+          }
+        },
+        {
+          "step": 30,
+          "action_id": "ACT-E-EX010",
+          "action_type": "exercise",
+          "skill_id": "loops",
+          "title": "Trace a while Loop",
+          "explanation": "The trained policy selected this eligible exercise for loops because current evidence shows this skill needs more support (estimated mastery 30%).",
+          "score": 0.5,
+          "attempts_used": 36,
+          "mastery": {
+            "variables_types": 0.8571428571428571,
+            "conditionals": 0.7045454545454546,
+            "loops": 0.35714285714285715
+          }
+        },
+        {
+          "step": 31,
+          "action_id": "FINAL001",
+          "action_type": "final",
+          "skill_id": null,
+          "title": "Final Assessment",
+          "explanation": "The trained policy selected the eligible final assessment.",
+          "score": 0.7391304347826086,
+          "attempts_used": 36,
+          "mastery": {
+            "variables_types": 0.8333333333333334,
+            "conditionals": 0.7049689440993789,
+            "loops": 0.4125
+          }
+        }
+      ],
+      "activities": 30,
+      "attempts_used": 36,
+      "final": {
+        "score": 0.7391304347826086,
+        "passed": true,
+        "mode": "official_final"
+      },
+      "course_completed": true,
+      "state_path": "D:\\UNIVERSITY\\PROGRAMMING\\RL-based-intelligent-learning-system\\.runtime\\learner_states\\DEMO-A_state.json"
+    },
+    {
+      "learner_id": "DEMO-B",
+      "seed": 11,
+      "goal_skill_ids": [],
+      "diagnostic": {
+        "score": 0.6363636363636364,
+        "skill_scores": {
+          "variables_types": 0.3333333333333333,
+          "conditionals": 1.0,
+          "loops": 0.5
+        }
+      },
+      "mastery_after_diagnostic": {
+        "variables_types": 0.4444444444444444,
+        "conditionals": 0.6666666666666666,
+        "loops": 0.5
+      },
+      "gaps_after_diagnostic": [
+        "variables_types",
+        "loops"
+      ],
+      "path": [
+        {
+          "step": 1,
+          "action_id": "ACT-L-LES003",
+          "action_type": "lesson",
+          "skill_id": "variables_types",
+          "title": "Type Conversion",
+          "explanation": "The trained policy selected this eligible lesson for variables_types because current evidence shows this skill needs more support (estimated mastery 44%).",
+          "score": null,
+          "attempts_used": 1,
+          "mastery": {
+            "variables_types": 0.4444444444444444,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 2,
+          "action_id": "ACT-L-LES002",
+          "action_type": "lesson",
+          "skill_id": "variables_types",
+          "title": "Data Types",
+          "explanation": "The trained policy selected this eligible lesson for variables_types because current evidence shows this skill needs more support (estimated mastery 44%).",
+          "score": null,
+          "attempts_used": 2,
+          "mastery": {
+            "variables_types": 0.4444444444444444,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 3,
+          "action_id": "ACT-L-LES001",
+          "action_type": "lesson",
+          "skill_id": "variables_types",
+          "title": "Introduction to Variables",
+          "explanation": "The trained policy selected this eligible lesson for variables_types because current evidence shows this skill needs more support (estimated mastery 44%).",
+          "score": null,
+          "attempts_used": 3,
+          "mastery": {
+            "variables_types": 0.4444444444444444,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 4,
+          "action_id": "ACT-E-EX001",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Identify the Data Type",
+          "explanation": "The trained policy selected this eligible exercise for variables_types because current evidence shows this skill needs more support (estimated mastery 44%).",
+          "score": 1.0,
+          "attempts_used": 5,
+          "mastery": {
+            "variables_types": 0.6666666666666666,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 5,
+          "action_id": "ACT-E-EX003",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Boolean Values",
+          "explanation": "The trained policy selected this eligible exercise for variables_types because current evidence shows this skill needs more support (estimated mastery 67%).",
+          "score": 1.0,
+          "attempts_used": 6,
+          "mastery": {
+            "variables_types": 0.7222222222222222,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 6,
+          "action_id": "ACT-L-LES004",
+          "action_type": "lesson",
+          "skill_id": "conditionals",
+          "title": "Boolean Logic",
+          "explanation": "The trained policy selected this eligible lesson for conditionals because current evidence shows this skill needs more support (estimated mastery 67%).",
+          "score": null,
+          "attempts_used": 7,
+          "mastery": {
+            "variables_types": 0.7222222222222222,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 7,
+          "action_id": "ACT-L-LES005",
+          "action_type": "lesson",
+          "skill_id": "conditionals",
+          "title": "if / elif / else",
+          "explanation": "The trained policy selected this eligible lesson for conditionals because current evidence shows this skill needs more support (estimated mastery 67%).",
+          "score": null,
+          "attempts_used": 8,
+          "mastery": {
+            "variables_types": 0.7222222222222222,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 8,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 72%).",
+          "score": 1.0,
+          "attempts_used": 9,
+          "mastery": {
+            "variables_types": 0.7619047619047619,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 9,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 76%).",
+          "score": 1.0,
+          "attempts_used": 10,
+          "mastery": {
+            "variables_types": 0.7916666666666666,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 10,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 79%).",
+          "score": 1.0,
+          "attempts_used": 11,
+          "mastery": {
+            "variables_types": 0.8148148148148148,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 11,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 81%).",
+          "score": 0.0,
+          "attempts_used": 12,
+          "mastery": {
+            "variables_types": 0.7333333333333333,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 12,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 73%).",
+          "score": 1.0,
+          "attempts_used": 13,
+          "mastery": {
+            "variables_types": 0.7575757575757575,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 13,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 76%).",
+          "score": 1.0,
+          "attempts_used": 14,
+          "mastery": {
+            "variables_types": 0.7777777777777777,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 14,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 78%).",
+          "score": 1.0,
+          "attempts_used": 15,
+          "mastery": {
+            "variables_types": 0.7948717948717948,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 15,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 79%).",
+          "score": 1.0,
+          "attempts_used": 16,
+          "mastery": {
+            "variables_types": 0.8095238095238094,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 16,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 81%).",
+          "score": 1.0,
+          "attempts_used": 17,
+          "mastery": {
+            "variables_types": 0.8222222222222222,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 17,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 82%).",
+          "score": 1.0,
+          "attempts_used": 18,
+          "mastery": {
+            "variables_types": 0.8333333333333333,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 18,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 83%).",
+          "score": 1.0,
+          "attempts_used": 19,
+          "mastery": {
+            "variables_types": 0.8431372549019607,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 19,
+          "action_id": "ACT-E-EX004",
+          "action_type": "exercise",
+          "skill_id": "variables_types",
+          "title": "Type Conversion Practice",
+          "explanation": "The trained policy selected this eligible exercise for variables_types to build on the learner's demonstrated progress (estimated mastery 84%).",
+          "score": 1.0,
+          "attempts_used": 20,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.6666666666666666,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 20,
+          "action_id": "ACT-E-EX005",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Evaluate Boolean Expressions",
+          "explanation": "The trained policy selected this eligible exercise for conditionals because current evidence shows this skill needs more support (estimated mastery 67%).",
+          "score": 1.0,
+          "attempts_used": 22,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 21,
+          "action_id": "ACT-L-LES008",
+          "action_type": "lesson",
+          "skill_id": "loops",
+          "title": "while Loops",
+          "explanation": "The trained policy selected this eligible lesson for loops because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": null,
+          "attempts_used": 23,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 22,
+          "action_id": "ACT-L-LES006",
+          "action_type": "lesson",
+          "skill_id": "conditionals",
+          "title": "Nested Conditions",
+          "explanation": "The trained policy selected this eligible lesson for conditionals to build on the learner's demonstrated progress (estimated mastery 80%).",
+          "score": null,
+          "attempts_used": 24,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 23,
+          "action_id": "ACT-E-EX007",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Compare and Choose",
+          "explanation": "The trained policy selected this eligible exercise for conditionals to build on the learner's demonstrated progress (estimated mastery 80%).",
+          "score": 1.0,
+          "attempts_used": 25,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8333333333333334,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 24,
+          "action_id": "ACT-L-LES009",
+          "action_type": "lesson",
+          "skill_id": "loops",
+          "title": "Combining Loops and Conditions",
+          "explanation": "The trained policy selected this eligible lesson for loops because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": null,
+          "attempts_used": 26,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8333333333333334,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 25,
+          "action_id": "ACT-L-LES007",
+          "action_type": "lesson",
+          "skill_id": "loops",
+          "title": "for Loops",
+          "explanation": "The trained policy selected this eligible lesson for loops because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": null,
+          "attempts_used": 27,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8333333333333334,
+            "loops": 0.5
+          }
+        },
+        {
+          "step": 26,
+          "action_id": "ACT-E-EX009",
+          "action_type": "exercise",
+          "skill_id": "loops",
+          "title": "Trace a for Loop",
+          "explanation": "The trained policy selected this eligible exercise for loops because current evidence shows this skill needs more support (estimated mastery 50%).",
+          "score": 1.0,
+          "attempts_used": 29,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8333333333333334,
+            "loops": 0.7
+          }
+        },
+        {
+          "step": 27,
+          "action_id": "ACT-E-EX011",
+          "action_type": "exercise",
+          "skill_id": "loops",
+          "title": "Count Loop Iterations",
+          "explanation": "The trained policy selected this eligible exercise for loops to build on the learner's demonstrated progress (estimated mastery 70%).",
+          "score": 1.0,
+          "attempts_used": 30,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8333333333333334,
+            "loops": 0.75
+          }
+        },
+        {
+          "step": 28,
+          "action_id": "ACT-E-EX006",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Choose the Branch",
+          "explanation": "The trained policy selected this eligible exercise for conditionals to build on the learner's demonstrated progress (estimated mastery 83%).",
+          "score": 0.5,
+          "attempts_used": 32,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.75,
+            "loops": 0.75
+          }
+        },
+        {
+          "step": 29,
+          "action_id": "ACT-E-EX006",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Choose the Branch",
+          "explanation": "The trained policy selected this eligible exercise for conditionals to build on the learner's demonstrated progress (estimated mastery 75%).",
+          "score": 1.0,
+          "attempts_used": 34,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8,
+            "loops": 0.75
+          }
+        },
+        {
+          "step": 30,
+          "action_id": "ACT-E-EX006",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Choose the Branch",
+          "explanation": "The trained policy selected this eligible exercise for conditionals to build on the learner's demonstrated progress (estimated mastery 80%).",
+          "score": 1.0,
+          "attempts_used": 36,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8333333333333334,
+            "loops": 0.75
+          }
+        },
+        {
+          "step": 31,
+          "action_id": "ACT-E-EX012",
+          "action_type": "exercise",
+          "skill_id": "loops",
+          "title": "Loop with a Break",
+          "explanation": "The trained policy selected this eligible exercise for loops to build on the learner's demonstrated progress (estimated mastery 75%).",
+          "score": 1.0,
+          "attempts_used": 37,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8333333333333334,
+            "loops": 0.7857142857142857
+          }
+        },
+        {
+          "step": 32,
+          "action_id": "ACT-E-EX012",
+          "action_type": "exercise",
+          "skill_id": "loops",
+          "title": "Loop with a Break",
+          "explanation": "The trained policy selected this eligible exercise for loops to build on the learner's demonstrated progress (estimated mastery 79%).",
+          "score": 1.0,
+          "attempts_used": 38,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8333333333333334,
+            "loops": 0.8125
+          }
+        },
+        {
+          "step": 33,
+          "action_id": "ACT-E-EX012",
+          "action_type": "exercise",
+          "skill_id": "loops",
+          "title": "Loop with a Break",
+          "explanation": "The trained policy selected this eligible exercise for loops to build on the learner's demonstrated progress (estimated mastery 81%).",
+          "score": 1.0,
+          "attempts_used": 39,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8333333333333334,
+            "loops": 0.8333333333333334
+          }
+        },
+        {
+          "step": 34,
+          "action_id": "ACT-E-EX012",
+          "action_type": "exercise",
+          "skill_id": "loops",
+          "title": "Loop with a Break",
+          "explanation": "The trained policy selected this eligible exercise for loops to build on the learner's demonstrated progress (estimated mastery 83%).",
+          "score": 1.0,
+          "attempts_used": 40,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8333333333333334,
+            "loops": 0.85
+          }
+        },
+        {
+          "step": 35,
+          "action_id": "ACT-E-EX006",
+          "action_type": "exercise",
+          "skill_id": "conditionals",
+          "title": "Choose the Branch",
+          "explanation": "The trained policy selected this eligible exercise for conditionals to build on the learner's demonstrated progress (estimated mastery 83%).",
+          "score": 1.0,
+          "attempts_used": 42,
+          "mastery": {
+            "variables_types": 0.8518518518518517,
+            "conditionals": 0.8571428571428571,
+            "loops": 0.85
+          }
+        },
+        {
+          "step": 36,
+          "action_id": "FINAL001",
+          "action_type": "final",
+          "skill_id": null,
+          "title": "Final Assessment",
+          "explanation": "The trained policy selected the eligible final assessment.",
+          "score": 0.9130434782608695,
+          "attempts_used": 42,
+          "mastery": {
+            "variables_types": 0.8421052631578947,
+            "conditionals": 0.8666666666666667,
+            "loops": 0.8636363636363636
+          }
+        }
+      ],
+      "activities": 35,
+      "attempts_used": 42,
+      "final": {
+        "score": 0.9130434782608695,
+        "passed": true,
+        "mode": "official_final"
+      },
+      "course_completed": true,
+      "state_path": "D:\\UNIVERSITY\\PROGRAMMING\\RL-based-intelligent-learning-system\\.runtime\\learner_states\\DEMO-B_state.json"
+    }
+  ],
+  "same_diagnostic_score": true,
+  "different_skill_profiles": true,
+  "first_divergence_step": 5
+}

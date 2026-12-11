@@ -132,9 +132,15 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    nav_col1, nav_col2, _ = st.columns([1.4, 1.4, 3.2])
+    nav_col0, nav_col1, nav_col2, nav_col3, _ = st.columns([1.5, 1.4, 1.4, 1.5, 0.6])
+    with nav_col0:
+        if st.button("Start Learning", type="primary", width="stretch", key="hero_start_learning"):
+            st.switch_page("pages/student_app.py")
+    with nav_col3:
+        if st.button("Results & Demo", width="stretch", key="hero_results_demo"):
+            st.switch_page("pages/results_and_demo.py")
     with nav_col1:
-        if st.button("Start Assessment", type="primary", width="stretch", key="hero_start_assessment"):
+        if st.button("Start Assessment", width="stretch", key="hero_start_assessment"):
             st.switch_page("pages/assessment_demo.py")
     with nav_col2:
         if st.button("View My Progress", width="stretch", key="hero_view_progress"):

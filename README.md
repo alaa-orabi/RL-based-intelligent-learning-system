@@ -4,7 +4,7 @@
 **Domain:** Python Fundamentals  
 **Delivery scope:** Curriculum, content bank, validation, scoring, mastery, learner state, eligibility, persistence, feedback security, progress summary, reusable Streamlit dashboard, and shared API.
 
-This repository implements Person 1 + Person 2's learning platform, Person 3's simulator, and Person 4's tabular Q-learning policy and training workflow. Person 5's alternative policy and Person 6's complete student application remain separate deliverables.
+This repository implements Person 1 + Person 2's learning platform, Person 3's simulator, Person 4's tabular Q-learning policy and training workflow, Person 5's alternative policy, baselines and evaluation, and Person 6's student application, final comparison table and two-student demo (see `PERSON_6_HANDOFF.md`).
 
 ## 1. Current implementation status
 

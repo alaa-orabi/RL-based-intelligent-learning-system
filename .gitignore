@@ -14,3 +14,5 @@ test_outputs/
 
 !outputs/alternative_policy.json
 !outputs/evaluation/
+!outputs/final_results/
+!outputs/demo/
