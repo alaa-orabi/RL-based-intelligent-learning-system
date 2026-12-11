@@ -575,6 +575,8 @@ def render_shared_sidebar(current_page: str, base_dir: str | Path | None = None)
             ("home", "main.py", "Home Overview"),
             ("assessment", "pages/assessment_demo.py", "Assessment & Scoring Demo"),
             ("progress", "pages/progress_dashboard.py", "Learner Progress Dashboard"),
+            ("student", "pages/student_app.py", "Student Learning App"),
+            ("results", "pages/results_and_demo.py", "Results & Two-Student Demo"),
         ]
         for key, target, label in nav_items:
             marker = "▶ " if key == current_page else ""

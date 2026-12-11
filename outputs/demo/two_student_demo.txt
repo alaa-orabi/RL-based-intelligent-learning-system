@@ -1,0 +1,46 @@
+Two-student demo  (policy: main_policy.json)
+==============================================================================
+DEMO-A: diagnostic 63.6%  [vari=100% cond=50% loop=50%]  gaps: conditionals, loops
+DEMO-B: diagnostic 63.6%  [vari=33% cond=100% loop=50%]  gaps: variables_types, loops
+Same diagnostic score: True   Different skill profile: True   Paths diverge at step: 5
+------------------------------------------------------------------------------
+step  DEMO-A recommendation             DEMO-B recommendation             
+   1  ACT-L-LES003     -   ( 1/60)      ACT-L-LES003     -   ( 1/60)      
+   2  ACT-L-LES002     -   ( 2/60)      ACT-L-LES002     -   ( 2/60)      
+   3  ACT-L-LES001     -   ( 3/60)      ACT-L-LES001     -   ( 3/60)      
+   4  ACT-E-EX001     100% ( 5/60)      ACT-E-EX001     100% ( 5/60)      
+   5  ACT-L-LES004     -   ( 6/60)      ACT-E-EX003     100% ( 6/60)       <- differs
+   6  ACT-E-EX002     100% ( 8/60)      ACT-L-LES004     -   ( 7/60)      
+   7  ACT-E-EX005      50% (10/60)      ACT-L-LES005     -   ( 8/60)      
+   8  ACT-L-LES005     -   (11/60)      ACT-E-EX004     100% ( 9/60)      
+   9  ACT-L-LES006     -   (12/60)      ACT-E-EX004     100% (10/60)      
+  10  ACT-E-EX006     100% (14/60)      ACT-E-EX004     100% (11/60)      
+  11  ACT-E-EX007     100% (15/60)      ACT-E-EX004       0% (12/60)      
+  12  ACT-E-EX007       0% (16/60)      ACT-E-EX004     100% (13/60)      
+  13  ACT-E-EX007       0% (17/60)      ACT-E-EX004     100% (14/60)      
+  14  ACT-E-EX007     100% (18/60)      ACT-E-EX004     100% (15/60)      
+  15  ACT-E-EX007     100% (19/60)      ACT-E-EX004     100% (16/60)      
+  16  ACT-E-EX007       0% (20/60)      ACT-E-EX004     100% (17/60)      
+  17  ACT-E-EX007     100% (21/60)      ACT-E-EX004     100% (18/60)      
+  18  ACT-E-EX007     100% (22/60)      ACT-E-EX004     100% (19/60)      
+  19  ACT-E-EX007       0% (23/60)      ACT-E-EX004     100% (20/60)      
+  20  ACT-E-EX007     100% (24/60)      ACT-E-EX005     100% (22/60)      
+  21  ACT-E-EX007     100% (25/60)      ACT-L-LES008     -   (23/60)      
+  22  ACT-E-EX007     100% (26/60)      ACT-L-LES006     -   (24/60)      
+  23  ACT-E-EX007     100% (27/60)      ACT-E-EX007     100% (25/60)      
+  24  ACT-E-EX007     100% (28/60)      ACT-L-LES009     -   (26/60)      
+  25  ACT-E-EX007     100% (29/60)      ACT-L-LES007     -   (27/60)      
+  26  ACT-L-LES009     -   (30/60)      ACT-E-EX009     100% (29/60)      
+  27  ACT-L-LES008     -   (31/60)      ACT-E-EX011     100% (30/60)      
+  28  ACT-L-LES007     -   (32/60)      ACT-E-EX006      50% (32/60)      
+  29  ACT-E-EX009       0% (34/60)      ACT-E-EX006     100% (34/60)      
+  30  ACT-E-EX010      50% (36/60)      ACT-E-EX006     100% (36/60)      
+  31  FINAL001         74% (36/60)      ACT-E-EX012     100% (37/60)      
+  32                                    ACT-E-EX012     100% (38/60)      
+  33                                    ACT-E-EX012     100% (39/60)      
+  34                                    ACT-E-EX012     100% (40/60)      
+  35                                    ACT-E-EX006     100% (42/60)      
+  36                                    FINAL001         91% (42/60)      
+------------------------------------------------------------------------------
+DEMO-A: 30 activities, 36/60 attempts, final 74% (official_final), course completed = True
+DEMO-B: 35 activities, 42/60 attempts, final 91% (official_final), course completed = True
