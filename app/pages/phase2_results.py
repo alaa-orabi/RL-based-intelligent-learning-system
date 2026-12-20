@@ -64,7 +64,9 @@ def _overview(table: pd.DataFrame, single: pd.DataFrame) -> None:
     first = table[table["group"] == "first_eligible"].iloc[0]
     main = single[single["policy"] == "single_main_rl"]
     cards = [
-        {"label": "Best learned two-agent system", "value": _pct(best["pass_rate"]), "sub": str(best["group"])},
+        {"label": "Best learned two-agent system", "value": _pct(best["pass_rate"]),
+         "sub": f"{best['group']} ({int(best['n_training_seeds'])} training seed"
+                f"{'s' if int(best['n_training_seeds']) != 1 else ''})"},
         {"label": "Rule baseline (two agents)", "value": _pct(rule["pass_rate"]), "sub": "rule Assessor + rule Tutor"},
         {"label": "First-eligible baseline", "value": _pct(first["pass_rate"]), "sub": "best row overall"},
     ]
