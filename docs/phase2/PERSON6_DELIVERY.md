@@ -10,7 +10,7 @@ All results come from a simulator, not real students.
 | Phase 2 results page (Person 5's evaluation and the published XAI examples) | `app/pages/phase2_results.py` |
 | Explained-episode engine used by the page and the script | `src/final_eval/joint_demo.py` |
 | Command-line demo | `scripts/run_phase2_demo.py` |
-| Tests (15) | `tests/test_person6_phase2.py` |
+| Tests (17) | `tests/test_person6_phase2.py` |
 | Demo outputs and screenshots | `outputs/phase2/person6/` |
 | Implementation Report (the PDF's required sections) | `docs/phase2/Phase2_Implementation_Report.docx` / `.pdf` |
 
@@ -27,10 +27,13 @@ python -m venv .venv
 .\.venv\Scripts\python -m streamlit run app/main.py        # then "Phase 2: Two-Agent Demo" / "Phase 2: Results"
 .\.venv\Scripts\python scripts/run_phase2_demo.py          # command-line demo, a few minutes with the coverage table
 .\.venv\Scripts\python scripts/run_phase2_demo.py --coverage 0   # demo only, a few seconds
-.\.venv\Scripts\python -m pytest tests -q                  # 444 tests
+.\.venv\Scripts\python -m pytest tests -q                  # 446 tests
 ```
 
 ## 3. What the demo shows
+
+The page is one learner's story in four numbered parts: 1. choose, 2. what happened, 3. why the agents
+decided each step (Previous / Next buttons), 4. the same learner with the three techniques. A glossary is at the bottom.
 
 - Pick a technique (Q-learning, SARSA, Double DQN), a training seed, a profile and a held-out test learner.
 - The two agents play the learner with Person 4's saved policies. Every Assessor decision gets a counterfactual

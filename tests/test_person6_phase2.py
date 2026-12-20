@@ -146,6 +146,38 @@ def test_demo_page_runs_and_explains_the_default_case():
     assert not at.exception
 
 
+def test_demo_page_tells_the_story_and_steps_through_decisions(default_episode):
+    at = _run_page("multiagent_demo.py")
+    out = default_episode["outcome"]
+    assert any(f"for {out['steps']} steps" in s.value and "passed the official final" in s.value for s in at.success)
+    headers = " ".join(m.value for m in at.markdown)
+    for title in ("1. Choose", "2. What happened", "3. Why did the agents decide this?", "4. Same learner"):
+        assert title in headers
+    picker = at.selectbox(key="p6_ma_step_{algorithm}_{training_seed}_{profile}_{learner_seed}".format(**DEFAULT_CASE))
+    start = picker.value
+    next_button = next(b for b in at.button if b.label == "Next ▶")
+    next_button.click().run(timeout=120)
+    assert not at.exception
+    assert at.selectbox(key=picker.key).value == start + 1
+    previous = next(b for b in at.button if b.label == "◀ Previous")
+    previous.click().run(timeout=120)
+    assert at.selectbox(key=picker.key).value == start
+
+
+def test_tie_note_only_for_equal_positive_signals():
+    # Load only the helper, so the test does not render the page.
+    source = (ROOT / "app" / "pages" / "multiagent_demo.py").read_text(encoding="utf-8")
+    namespace = {}
+    start = source.index("TIE_TOLERANCE = ")
+    exec(source[start:source.index("\n", start)], namespace)
+    tie_src = source[source.index("def _tie_note"):source.index("def _tutor_card")]
+    exec(tie_src, namespace)
+    tie = namespace["_tie_note"]
+    assert "share the margin equally" in tie({"a": 0.2, "b": 0.2, "c": 0.0})
+    assert tie({"a": 0.3, "b": 0.2}) is None
+    assert tie({"a": 0.3, "b": 0.0, "c": -0.1}) is None
+
+
 def test_results_page_shows_person5_numbers():
     at = _run_page("phase2_results.py")
     assert not at.exception
