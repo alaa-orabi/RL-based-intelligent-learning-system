@@ -112,21 +112,42 @@ def inject_global_styles() -> None:
         [data-testid="stSidebar"] a:hover {{
             background-color: {P["light_accent"]} !important; color: {P["accent"]} !important;
         }}
-        [data-testid="stSidebar"] [data-testid="stPageLink"] {{ margin: 0 !important; }}
-        [data-testid="stSidebar"] [data-testid="stElementContainer"]:has([data-testid="stPageLink"]),
-        [data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.pls-nav-active) {{ margin-top: -.85rem; }}
-        [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] {{ background: {P["card_bg"]}; border-radius: 14px; }}
-        [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] {{ padding: .3rem .6rem !important; }}
-        .pls-brand {{ font-weight: 700; font-size: 1rem; letter-spacing: -.01em; margin: .1rem 0 .1rem .6rem; }}
-        .pls-brand-sub {{ color: {P["secondary_text"]} !important; font-size: .8rem; margin: 0 0 .6rem .6rem; }}
-        .pls-nav-group {{
-            color: {P["secondary_text"]} !important; font-size: .76rem; font-weight: 600;
-            margin: .9rem 0 .25rem .6rem;
+        [data-testid="stSidebarHeader"] {{ height: 2.6rem; min-height: 2.6rem; padding-bottom: 0; }}
+        [data-testid="stSidebarUserContent"] {{ padding-top: 0 !important; }}
+        .st-key-pls_nav {{ gap: 0 !important; }}
+        .st-key-pls_nav [data-testid="stVerticalBlock"] {{ gap: 0 !important; }}
+        .st-key-pls_nav [data-testid="stElementContainer"] {{ margin: 0 !important; }}
+        .st-key-pls_nav [data-testid="stPageLink"] {{ margin: 0 !important; }}
+        .st-key-pls_nav [data-testid="stMarkdownContainer"] {{ margin: 0 !important; }}
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"]:has(.pls-learner-head) {{ margin-bottom: 0 !important; }}
+        .st-key-pls_nav [data-testid="stPageLink-NavLink"] {{
+            padding: .38rem .6rem !important; margin: 1px 0 !important; border-radius: 8px; line-height: 1.3;
         }}
-        .pls-nav-active {{
-            background: {P["light_accent"]}; color: {P["accent"]} !important; font-weight: 600;
-            border-radius: 8px; padding: .42rem .6rem; font-size: .875rem; margin: 2px 0;
-            box-shadow: inset 3px 0 0 {P["accent"]};
+        .st-key-pls_nav [data-testid="stPageLink-NavLink"] p {{ font-size: .875rem !important; font-weight: 500; }}
+        .st-key-pls_nav [data-testid="stPageLink-NavLink"] span[data-testid="stIconMaterial"] {{
+            color: #94A3B8 !important; font-size: 1.15rem !important;
+        }}
+        .st-key-pls_nav_active [data-testid="stPageLink-NavLink"] {{
+            background: {P["light_accent"]} !important; box-shadow: inset 3px 0 0 {P["accent"]};
+        }}
+        .st-key-pls_nav_active [data-testid="stPageLink-NavLink"] p,
+        .st-key-pls_nav_active [data-testid="stPageLink-NavLink"] span {{
+            color: {P["accent"]} !important; font-weight: 600 !important;
+        }}
+        .pls-brand {{ display: flex; align-items: center; gap: .65rem; margin: 0 0 .4rem .35rem; }}
+        .pls-brand-mark {{
+            width: 2rem; height: 2rem; border-radius: 9px; background: {P["accent"]}; color: #fff !important;
+            display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .8rem;
+            letter-spacing: .02em; flex: none;
+        }}
+        .pls-brand-name {{ display: block; font-weight: 700; font-size: .95rem; letter-spacing: -.01em; line-height: 1.2; }}
+        .pls-brand-sub {{ display: block; color: {P["secondary_text"]} !important; font-size: .76rem; line-height: 1.3; }}
+        .pls-nav-group {{
+            color: {P["secondary_text"]} !important; font-size: .74rem; font-weight: 600;
+            margin: 1rem 0 .3rem .6rem; letter-spacing: .01em;
+        }}
+        .pls-learner-head {{
+            border-top: 1px solid {P["border"]}; padding-top: 1.1rem; margin: 1.1rem 0 .1rem .1rem;
         }}
 
         /* Inputs and controls */

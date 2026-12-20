@@ -581,46 +581,50 @@ def clear_learner_session_cache(learner_id: str) -> None:
 
 NAV_GROUPS = [
     ("Learner", [
-        ("home", "main.py", "Home Overview"),
-        ("student", "pages/student_app.py", "Student Learning App"),
-        ("assessment", "pages/assessment_demo.py", "Assessment & Scoring Demo"),
-        ("progress", "pages/progress_dashboard.py", "Learner Progress Dashboard"),
+        ("home", "main.py", "Home", ":material/home:"),
+        ("student", "pages/student_app.py", "Student Learning App", ":material/school:"),
+        ("assessment", "pages/assessment_demo.py", "Assessments & Scoring", ":material/quiz:"),
+        ("progress", "pages/progress_dashboard.py", "Progress Dashboard", ":material/monitoring:"),
     ]),
     ("Educator and institution", [
-        ("educator", "pages/educator_view.py", "Educator View"),
-        ("institution", "pages/institution_view.py", "Institution Indicators"),
-        ("privacy", "pages/responsible_use.py", "Responsible Use"),
+        ("educator", "pages/educator_view.py", "Educator View", ":material/person:"),
+        ("institution", "pages/institution_view.py", "Institution Indicators", ":material/apartment:"),
+        ("privacy", "pages/responsible_use.py", "Responsible Use", ":material/shield:"),
     ]),
     ("Results", [
-        ("results", "pages/results_and_demo.py", "Phase 1: Results & Two-Student Demo"),
-        ("multiagent", "pages/multiagent_demo.py", "Phase 2: Two-Agent Demo + XAI"),
-        ("phase2_results", "pages/phase2_results.py", "Phase 2: Results"),
+        ("results", "pages/results_and_demo.py", "Phase 1 Results", ":material/bar_chart:"),
+        ("multiagent", "pages/multiagent_demo.py", "Phase 2 Two-Agent Demo", ":material/hub:"),
+        ("phase2_results", "pages/phase2_results.py", "Phase 2 Results", ":material/leaderboard:"),
     ]),
 ]
 
 
 def render_navigation(current_page):
-    """Grouped page links; the current page is shown highlighted instead of as a link."""
+    """Grouped page links with icons; the current page is highlighted.
+
+    Everything sits in one keyed container, so the theme controls its spacing (class `st-key-pls_nav`).
+    """
     import html as _html
 
     import streamlit as st
 
-    st.markdown(
-        '<div class="pls-brand">Personalized Learning</div>'
-        '<div class="pls-brand-sub">Python fundamentals, adaptive path</div>',
-        unsafe_allow_html=True,
-    )
-    for group, items in NAV_GROUPS:
-        st.markdown(f'<div class="pls-nav-group">{_html.escape(group)}</div>', unsafe_allow_html=True)
-        for key, target, label in items:
-            if key == current_page:
-                st.markdown(f'<div class="pls-nav-active">{_html.escape(label)}</div>', unsafe_allow_html=True)
-                continue
-            if hasattr(st, "page_link"):
-                try:
-                    st.page_link(target, label=label)
-                except Exception:
-                    st.caption(label)
+    with st.container(key="pls_nav"):
+        st.markdown(
+            '<div class="pls-brand"><span class="pls-brand-mark">PL</span>'
+            '<span><span class="pls-brand-name">Personalized Learning</span>'
+            '<span class="pls-brand-sub">Python fundamentals</span></span></div>',
+            unsafe_allow_html=True,
+        )
+        for group, items in NAV_GROUPS:
+            st.markdown(f'<div class="pls-nav-group">{_html.escape(group)}</div>', unsafe_allow_html=True)
+            for key, target, label, icon in items:
+                holder = st.container(key="pls_nav_active") if key == current_page else st.container()
+                with holder:
+                    if hasattr(st, "page_link"):
+                        try:
+                            st.page_link(target, label=label, icon=icon)
+                        except Exception:
+                            st.caption(label)
 
 
 def render_shared_sidebar(
@@ -635,8 +639,7 @@ def render_shared_sidebar(
 
     with st.sidebar:
         render_navigation(current_page)
-        st.divider()
-        st.markdown('<div class="pls-nav-group" style="margin-top:0">Active learner</div>', unsafe_allow_html=True)
+        st.markdown('<div class="pls-nav-group pls-learner-head">Active learner</div>', unsafe_allow_html=True)
         widget_key = f"sidebar_learner_select::{current_page}"
         chosen = st.selectbox(
             "Select learner",

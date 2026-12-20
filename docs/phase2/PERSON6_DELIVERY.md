@@ -25,7 +25,7 @@ forms and charts. The pages' logic, labels, widget keys and tests did not change
 | File | Owner | Change |
 |---|---|---|
 | `app/ui/theme.py` | Persons 1-2 | One stylesheet for all pages; page and section headers without the old banner card |
-| `app/ui/state_manager.py` | Persons 1-2 | Sidebar links grouped (Learner / Educator and institution / Results), current page highlighted |
+| `app/ui/state_manager.py` | Persons 1-2 | Sidebar links grouped (Learner / Educator and institution / Results) with an icon per page, current page highlighted |
 | `app/main.py` | Persons 1-2 | Home page reorganised: six destination cards, then the selected learner, then the curriculum |
 | `app/pages/educator_view.py` | Phase 1 | Shared header, section headings, three metrics at the top |
 | `app/pages/institution_view.py` | Phase 1 | Shared header and section headings; controls on one row |
