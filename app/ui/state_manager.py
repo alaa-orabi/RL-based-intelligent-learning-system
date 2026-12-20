@@ -5,6 +5,7 @@ via this module. Original files in ``data/learners/`` are never mutated; any
 runtime updates to sample or demonstration learners are persisted into the
 writable demo directory (overridable via ``PLS_DEMO_STATE_DIR``).
 """
+
 from __future__ import annotations
 
 from copy import deepcopy
@@ -17,6 +18,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from src.content.settings import curriculum_settings
 from src.api import (  # noqa: E402
     generate_progress_summary,
     get_eligible_activities,
@@ -34,7 +36,6 @@ from src.common.constants import (  # noqa: E402
     CURRICULUM_ID,
     DIAGNOSTIC_ASSESSMENT_ID,
     FINAL_ASSESSMENT_ID,
-    PREREQUISITES,
     SKILL_IDS,
 )
 from src.content.loader import load_all_content  # noqa: E402
@@ -188,7 +189,11 @@ def get_active_learner_state(
     canonical_id = validate_learner_id(learner_id)
     demo_dir = get_demo_state_dir(base_dir)
     state_path = get_demo_state_path(canonical_id, base_dir)
-    existing_path = state_path if state_path.exists() else _find_case_insensitive_state_path(canonical_id, demo_dir)
+    existing_path = (
+        state_path
+        if state_path.exists()
+        else _find_case_insensitive_state_path(canonical_id, demo_dir)
+    )
     samples = _sample_learners_map()
 
     if existing_path is not None and existing_path.exists():
@@ -203,11 +208,17 @@ def get_active_learner_state(
     if canonical_id in samples:
         sample = samples[canonical_id]
         if "skills" in sample:
-            return deepcopy(sample), state_path, "Sample Learner (Read-Only Baseline)"
+            baseline = deepcopy(sample)
+            baseline.setdefault("persistence", {})["revision"] = "absent"
+            return baseline, state_path, "Sample Learner (Read-Only Baseline)"
 
     fresh = initialize_learner_state(canonical_id, CURRICULUM_ID, list(SKILL_IDS))
     save_learner_state(fresh, state_path)
-    return _load_verified_learner_state(state_path, canonical_id), state_path, "Persisted Demo Learner"
+    return (
+        _load_verified_learner_state(state_path, canonical_id),
+        state_path,
+        "Persisted Demo Learner",
+    )
 
 
 def commit_learner_state(
@@ -370,7 +381,14 @@ def compute_learner_snapshot(
     exercises = get_exercises()
     outcome = get_learning_outcome()
     catalog = build_full_activity_catalog(lessons, exercises)
-    eligible = get_eligible_activities(catalog, state, PREREQUISITES, lessons, {}, exercises=exercises)
+    eligible = get_eligible_activities(
+        catalog,
+        state,
+        curriculum_settings()["prerequisites"],
+        lessons,
+        {},
+        exercises=exercises,
+    )
     summary = generate_progress_summary(state, topics, lessons, exercises, eligible)
     return {
         "learner_id": state["learner_id"],
@@ -561,7 +579,57 @@ def clear_learner_session_cache(learner_id: str) -> None:
             del st.session_state[key]
 
 
-def render_shared_sidebar(current_page: str, base_dir: str | Path | None = None) -> dict:
+NAV_GROUPS = [
+    ("Learner", [
+        ("home", "main.py", "Home", ":material/home:"),
+        ("student", "pages/student_app.py", "Student Learning App", ":material/school:"),
+        ("assessment", "pages/assessment_demo.py", "Assessments & Scoring", ":material/quiz:"),
+        ("progress", "pages/progress_dashboard.py", "Progress Dashboard", ":material/monitoring:"),
+    ]),
+    ("Educator and institution", [
+        ("educator", "pages/educator_view.py", "Educator View", ":material/person:"),
+        ("institution", "pages/institution_view.py", "Institution Indicators", ":material/apartment:"),
+        ("privacy", "pages/responsible_use.py", "Responsible Use", ":material/shield:"),
+    ]),
+    ("Results", [
+        ("results", "pages/results_and_demo.py", "Phase 1 Results", ":material/bar_chart:"),
+        ("multiagent", "pages/multiagent_demo.py", "Phase 2 Two-Agent Demo", ":material/hub:"),
+        ("phase2_results", "pages/phase2_results.py", "Phase 2 Results", ":material/leaderboard:"),
+    ]),
+]
+
+
+def render_navigation(current_page):
+    """Grouped page links with icons; the current page is highlighted.
+
+    Everything sits in one keyed container, so the theme controls its spacing (class `st-key-pls_nav`).
+    """
+    import html as _html
+
+    import streamlit as st
+
+    with st.container(key="pls_nav"):
+        st.markdown(
+            '<div class="pls-brand"><span class="pls-brand-mark">PL</span>'
+            '<span><span class="pls-brand-name">Personalized Learning</span>'
+            '<span class="pls-brand-sub">Python fundamentals</span></span></div>',
+            unsafe_allow_html=True,
+        )
+        for group, items in NAV_GROUPS:
+            st.markdown(f'<div class="pls-nav-group">{_html.escape(group)}</div>', unsafe_allow_html=True)
+            for key, target, label, icon in items:
+                holder = st.container(key="pls_nav_active") if key == current_page else st.container()
+                with holder:
+                    if hasattr(st, "page_link"):
+                        try:
+                            st.page_link(target, label=label, icon=icon)
+                        except Exception:
+                            st.caption(label)
+
+
+def render_shared_sidebar(
+    current_page: str, base_dir: str | Path | None = None
+) -> dict:
     """Render shared navigation, learner selector, creation, and reset controls."""
     import streamlit as st
 
@@ -570,24 +638,8 @@ def render_shared_sidebar(current_page: str, base_dir: str | Path | None = None)
     selected_id = get_selected_learner_id(base_dir=base_dir)
 
     with st.sidebar:
-        st.markdown("### Navigation")
-        nav_items = [
-            ("home", "main.py", "Home Overview"),
-            ("assessment", "pages/assessment_demo.py", "Assessment & Scoring Demo"),
-            ("progress", "pages/progress_dashboard.py", "Learner Progress Dashboard"),
-            ("student", "pages/student_app.py", "Student Learning App"),
-            ("results", "pages/results_and_demo.py", "Results & Two-Student Demo"),
-        ]
-        for key, target, label in nav_items:
-            marker = "▶ " if key == current_page else ""
-            if hasattr(st, "page_link"):
-                try:
-                    st.page_link(target, label=f"{marker}{label}")
-                except Exception:
-                    st.caption(f"{marker}{label}")
-
-        st.divider()
-        st.markdown("### Active Learner")
+        render_navigation(current_page)
+        st.markdown('<div class="pls-nav-group pls-learner-head">Active learner</div>', unsafe_allow_html=True)
         widget_key = f"sidebar_learner_select::{current_page}"
         chosen = st.selectbox(
             "Select learner",
@@ -600,15 +652,20 @@ def render_shared_sidebar(current_page: str, base_dir: str | Path | None = None)
             st.rerun()
 
         with st.expander("Create New Demo Learner"):
-            new_id = st.text_input(
-                "New Learner ID",
-                value="",
-                placeholder="e.g. DEMO002",
-                key=f"new_learner_input::{current_page}",
+            st.caption(
+                "A random learner code keeps names and contact details out of progress records."
             )
-            if st.button("Initialize Learner", key=f"create_learner_btn::{current_page}", width="stretch"):
+            if st.button(
+                "Initialize Learner",
+                key=f"create_learner_btn::{current_page}",
+                width="stretch",
+            ):
                 try:
-                    created, _, _ = create_new_demo_learner(new_id, base_dir)
+                    from secrets import token_hex
+
+                    created, _, _ = create_new_demo_learner(
+                        "STU-" + token_hex(5).upper(), base_dir
+                    )
                     set_selected_learner_id(created["learner_id"])
                     st.success(f"Initialized {created['learner_id']}.")
                     st.rerun()
@@ -624,7 +681,9 @@ def render_shared_sidebar(current_page: str, base_dir: str | Path | None = None)
         st.metric("Attempts Used", f"{budget['used']} / {budget['limit']}")
 
         with st.expander("Reset Learner Progress"):
-            st.caption("Resets demonstration progress for the currently selected learner.")
+            st.caption(
+                "Resets demonstration progress for the currently selected learner."
+            )
             confirmed = st.checkbox(
                 f"Confirm reset for {chosen}",
                 value=False,

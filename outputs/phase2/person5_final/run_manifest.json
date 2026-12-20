@@ -1,0 +1,49 @@
+{
+  "note": "All results come from a simulator, not real students.",
+  "command": [
+    "--workers",
+    "2",
+    "--time-training",
+    "100",
+    "--output-dir",
+    "outputs\\phase2\\person5_final"
+  ],
+  "episodes_per_profile": 300,
+  "profiles": [
+    "beginner",
+    "intermediate",
+    "advanced"
+  ],
+  "start_seed": 1000000,
+  "carry_streak": true,
+  "policies_evaluated": [
+    "rule_baseline",
+    "first_eligible",
+    "random_tutor",
+    "always_final",
+    "single_policy_as_tutor",
+    "dqn_default_1200",
+    "dqn_default_21200",
+    "dqn_default_41200",
+    "dqn_tuned_dqn_lr5e4_1200",
+    "q_learning_default_1200",
+    "q_learning_default_21200",
+    "q_learning_default_41200",
+    "q_learning_tuned_ql_high_decay_1200",
+    "sarsa_default_1200",
+    "sarsa_default_21200",
+    "sarsa_default_41200",
+    "sarsa_tuned_sarsa_low_gamma_1200"
+  ],
+  "single_agent_policies": [
+    "single_alternative_rl",
+    "single_fixed_sequence",
+    "single_main_rl",
+    "single_rule_based"
+  ],
+  "curves": "outputs\\phase2\\person4\\learning_curves_long.csv",
+  "reproduction_checks": {
+    "total": 26,
+    "matching": 26
+  }
+}

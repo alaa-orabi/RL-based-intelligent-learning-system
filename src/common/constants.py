@@ -1,10 +1,10 @@
 """Shared constants for Tasks 1 and 2 — Phase 0.
 
 Constants only. No logic, no scoring, no learner-state mutation,
-no eligibility computation. Contract version 1.2.0.
+no eligibility computation. Contract version 1.3.0.
 """
 
-SCHEMA_VERSION = "1.2.0"
+SCHEMA_VERSION = "1.3.0"
 
 # Beta-inspired mastery model (implemented in src/learner/mastery.py)
 MASTERY_PRIOR_ALPHA = 1.0
@@ -47,13 +47,13 @@ MINIMUM_PRACTICE_PER_SKILL = {
 # Activity budget / termination policy (implemented in learner state)
 MAX_LEARNING_ACTIVITY_ATTEMPTS = 60
 
-# Reviews and retakes (v1.2.0)
+# Reviews and retakes (v1.3.0)
 ALLOW_LESSON_REVIEWS = True
 ALLOW_PRACTICE_RETAKES = True
 ALLOW_DIAGNOSTIC_RETAKE = False
 ALLOW_FINAL_RETAKE = False
 # Deprecated global flag kept for contract compatibility; per-activity
-# flags above are authoritative in v1.2.0.
+# flags above are authoritative in v1.3.0.
 ALLOW_RETAKES = False
 
 # Feedback policy (implemented in src/assessment/feedback.py)

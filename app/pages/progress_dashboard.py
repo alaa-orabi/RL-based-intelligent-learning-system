@@ -1,4 +1,5 @@
 """Fully dynamic Learner Progress Dashboard for Person 2 / Person 6 integration."""
+
 from __future__ import annotations
 
 import html
@@ -39,7 +40,9 @@ from src.common.constants import (  # noqa: E402
     SKILL_IDS,
 )
 
-_PRIOR_MASTERY_PCT = (MASTERY_PRIOR_ALPHA / (MASTERY_PRIOR_ALPHA + MASTERY_PRIOR_BETA)) * 100.0
+_PRIOR_MASTERY_PCT = (
+    MASTERY_PRIOR_ALPHA / (MASTERY_PRIOR_ALPHA + MASTERY_PRIOR_BETA)
+) * 100.0
 
 
 def classify_attempt_history(learner_state: dict) -> dict[str, str]:
@@ -284,7 +287,11 @@ def render_progress_dashboard(
     completion_label = (
         "Completed"
         if progress_summary.get("course_completed")
-        else ("Incomplete (Terminated)" if learning_status == "terminated" else "In Progress")
+        else (
+            "Incomplete (Terminated)"
+            if learning_status == "terminated"
+            else "In Progress"
+        )
     )
 
     render_kpi_grid(
@@ -292,7 +299,9 @@ def render_progress_dashboard(
             {
                 "label": "Overall Mastery",
                 "value": overall_display,
-                "sub": "Mean across curriculum skills" if has_any_evidence else f"Zero evidence yet (prior {_PRIOR_MASTERY_PCT:.0f}%)",
+                "sub": "Mean across curriculum skills"
+                if has_any_evidence
+                else f"Zero evidence yet (prior {_PRIOR_MASTERY_PCT:.0f}%)",
             },
             {
                 "label": "Evidenced Mastery",
@@ -327,7 +336,9 @@ def render_progress_dashboard(
             {
                 "label": "Course Completion",
                 "value": completion_label,
-                "sub": f"Source: {source_label}" if source_label else f"Status: {learning_status.title()}",
+                "sub": f"Source: {source_label}"
+                if source_label
+                else f"Status: {learning_status.title()}",
             },
         ],
         columns_per_row=4,
@@ -347,15 +358,19 @@ def render_progress_dashboard(
             has_ev = bool(item.get("has_evidence"))
             display_status = item.get("display_status", "Not yet assessed")
             pct = float(item.get("percentage", 0.0))
-            chart_rows.append({
-                "Skill": label_name,
-                "Skill ID": sid,
-                "Mastery (%)": round(pct, 1),
-                "Status": display_status,
-                "Evidence Count": int(item.get("evidence_count", 0)),
-                "Color": mastery_color_spec(display_status)["hex"],
-                "Note": f"{pct:.1f}%" if has_ev else f"Not yet assessed (Prior {_PRIOR_MASTERY_PCT:.1f}%)",
-            })
+            chart_rows.append(
+                {
+                    "Skill": label_name,
+                    "Skill ID": sid,
+                    "Mastery (%)": round(pct, 1),
+                    "Status": display_status,
+                    "Evidence Count": int(item.get("evidence_count", 0)),
+                    "Color": mastery_color_spec(display_status)["hex"],
+                    "Note": f"{pct:.1f}%"
+                    if has_ev
+                    else f"Not yet assessed (Prior {_PRIOR_MASTERY_PCT:.1f}%)",
+                }
+            )
         df_skills = pd.DataFrame(chart_rows)
         bars = (
             alt.Chart(df_skills)
@@ -366,7 +381,13 @@ def render_progress_dashboard(
                 color=alt.Color(
                     "Status:N",
                     scale=alt.Scale(
-                        domain=["Not yet assessed", "Weak", "Developing", "Proficient", "Mastered"],
+                        domain=[
+                            "Not yet assessed",
+                            "Weak",
+                            "Developing",
+                            "Proficient",
+                            "Mastered",
+                        ],
                         range=[
                             PALETTE["neutral"],
                             PALETTE["danger"],
@@ -380,14 +401,22 @@ def render_progress_dashboard(
             )
         )
         threshold_rule = (
-            alt.Chart(pd.DataFrame({"Threshold": [PREREQUISITE_MASTERY_THRESHOLD * 100.0]}))
+            alt.Chart(
+                pd.DataFrame({"Threshold": [PREREQUISITE_MASTERY_THRESHOLD * 100.0]})
+            )
             .mark_rule(color=PALETTE["primary"], strokeDash=[5, 4], strokeWidth=2)
             .encode(x="Threshold:Q")
         )
-        st.altair_chart((bars + threshold_rule).properties(height=max(160, 58 * len(chart_rows))), width="stretch")
+        st.altair_chart(
+            (bars + threshold_rule).properties(height=max(160, 58 * len(chart_rows))),
+            width="stretch",
+        )
 
     # Section 4 — Skill Detail Cards
-    render_section_header("Skill Detail Breakdown", "Dynamic skill cards generated from backend progress summary.")
+    render_section_header(
+        "Skill Detail Breakdown",
+        "Dynamic skill cards generated from backend progress summary.",
+    )
     if skill_progress:
         cols = st.columns(len(skill_progress))
         for col, item in zip(cols, skill_progress):
@@ -395,27 +424,33 @@ def render_progress_dashboard(
             topic = topic_by_skill.get(sid, {})
             display_status = item.get("display_status", "Not yet assessed")
             has_ev = bool(item.get("has_evidence"))
-            mastery_txt = f"{item.get('percentage', 0.0):.1f}%" if has_ev else "Not yet assessed"
+            mastery_txt = (
+                f"{item.get('percentage', 0.0):.1f}%" if has_ev else "Not yet assessed"
+            )
             prereqs = PREREQUISITES.get(sid, [])
             prereq_txt = ", ".join(prereqs) if prereqs else "None"
             gap_info = gap_by_skill.get(sid)
-            gap_txt = f"{gap_info['severity'].title()} ({gap_info['reason']})" if gap_info else "No gap"
+            gap_txt = (
+                f"{gap_info['severity'].title()} ({gap_info['reason']})"
+                if gap_info
+                else "No gap"
+            )
 
             with col:
                 st.markdown(
                     f"""
                     <div class="pls-card">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;">
-                            <strong>{html.escape(topic.get('name', sid))}</strong>
+                            <strong>{html.escape(topic.get("name", sid))}</strong>
                             {mastery_badge_html(display_status)}
                         </div>
-                        <div style="font-size:1.35rem;font-weight:700;margin:0.4rem 0;color:{PALETTE['primary']};">
+                        <div style="font-size:1.35rem;font-weight:700;margin:0.4rem 0;color:{PALETTE["primary"]};">
                             {html.escape(mastery_txt)}
                         </div>
-                        <div style="font-size:0.83rem;color:{PALETTE['secondary_text']};line-height:1.5;">
-                            <strong>Evidence:</strong> {item.get('evidence_count', 0)}<br/>
-                            <strong>Lessons:</strong> {item.get('completed_lessons', 0)} / {item.get('total_lessons', 0)}<br/>
-                            <strong>Exercises:</strong> {item.get('completed_exercises', 0)} / {item.get('total_exercises', 0)}<br/>
+                        <div style="font-size:0.83rem;color:{PALETTE["secondary_text"]};line-height:1.5;">
+                            <strong>Evidence:</strong> {item.get("evidence_count", 0)}<br/>
+                            <strong>Lessons:</strong> {item.get("completed_lessons", 0)} / {item.get("total_lessons", 0)}<br/>
+                            <strong>Exercises:</strong> {item.get("completed_exercises", 0)} / {item.get("total_exercises", 0)}<br/>
                             <strong>Gap status:</strong> {html.escape(gap_txt)}<br/>
                             <strong>Prerequisites:</strong> {html.escape(prereq_txt)}
                         </div>
@@ -426,7 +461,9 @@ def render_progress_dashboard(
                 if learner_state and sid in learner_state.get("skills", {}):
                     s_raw = learner_state["skills"][sid]
                     with st.expander(f"Technical Beta params ({sid})"):
-                        st.write(f"alpha: `{s_raw['alpha']:.3f}` · beta: `{s_raw['beta']:.3f}` · has_evidence: `{s_raw['has_evidence']}`")
+                        st.write(
+                            f"alpha: `{s_raw['alpha']:.3f}` · beta: `{s_raw['beta']:.3f}` · has_evidence: `{s_raw['has_evidence']}`"
+                        )
 
     # Section 5 — Curriculum Completion
     render_section_header(
@@ -441,8 +478,20 @@ def render_progress_dashboard(
         done_l = item.get("completed_lessons", 0)
         tot_e = item.get("total_exercises", 0)
         done_e = item.get("completed_exercises", 0)
-        comp_rows.append({"Topic": t_name, "Category": "Lessons", "Completion (%)": round((done_l / tot_l * 100.0) if tot_l else 0.0, 1)})
-        comp_rows.append({"Topic": t_name, "Category": "Exercises", "Completion (%)": round((done_e / tot_e * 100.0) if tot_e else 0.0, 1)})
+        comp_rows.append(
+            {
+                "Topic": t_name,
+                "Category": "Lessons",
+                "Completion (%)": round((done_l / tot_l * 100.0) if tot_l else 0.0, 1),
+            }
+        )
+        comp_rows.append(
+            {
+                "Topic": t_name,
+                "Category": "Exercises",
+                "Completion (%)": round((done_e / tot_e * 100.0) if tot_e else 0.0, 1),
+            }
+        )
 
     c_col1, c_col2 = st.columns([2, 1])
     with c_col1:
@@ -455,24 +504,43 @@ def render_progress_dashboard(
                     x=alt.X("Completion (%):Q", scale=alt.Scale(domain=[0, 100])),
                     y=alt.Y("Topic:N", sort=None),
                     yOffset="Category:N",
-                    color=alt.Color("Category:N", scale=alt.Scale(domain=["Lessons", "Exercises"], range=[PALETTE["accent"], PALETTE["success"]])),
+                    color=alt.Color(
+                        "Category:N",
+                        scale=alt.Scale(
+                            domain=["Lessons", "Exercises"],
+                            range=[PALETTE["accent"], PALETTE["success"]],
+                        ),
+                    ),
                     tooltip=["Topic", "Category", "Completion (%)"],
                 )
-                .properties(height=190, title="Per-Topic Lesson & Exercise Completion (%)")
+                .properties(
+                    height=190, title="Per-Topic Lesson & Exercise Completion (%)"
+                )
             )
             st.altair_chart(comp_chart, width="stretch")
     with c_col2:
         min_required_ex = sum(MINIMUM_PRACTICE_PER_SKILL.values())
-        st.metric("Total Available Exercises", progress_summary.get("total_exercises", len(exercises)))
-        st.metric("Unique Completed Exercises", progress_summary.get("completed_exercises", 0))
-        st.metric("Minimum Required for Official Final", f"{min_required_ex} ({', '.join(f'{v}/skill' for v in set(MINIMUM_PRACTICE_PER_SKILL.values()))})")
+        st.metric(
+            "Total Available Exercises",
+            progress_summary.get("total_exercises", len(exercises)),
+        )
+        st.metric(
+            "Unique Completed Exercises", progress_summary.get("completed_exercises", 0)
+        )
+        st.metric(
+            "Minimum Required for Official Final",
+            f"{min_required_ex} ({', '.join(f'{v}/skill' for v in set(MINIMUM_PRACTICE_PER_SKILL.values()))})",
+        )
         st.caption(
             f"Overall core completion: {progress_summary.get('completed_learning_activities', 0)} / "
             f"{progress_summary.get('total_learning_activities', len(lessons) + len(exercises))} activities."
         )
 
     # Section 6 — Knowledge Gaps
-    render_section_header("Knowledge Gaps Analysis", "Weakest skills first, distinguishing zero evidence from weak performance.")
+    render_section_header(
+        "Knowledge Gaps Analysis",
+        "Weakest skills first, distinguishing zero evidence from weak performance.",
+    )
     if not gaps:
         st.success("No knowledge gaps detected at the configured threshold.")
     else:
@@ -483,32 +551,39 @@ def render_progress_dashboard(
             key=f"gap_filter::{progress_summary.get('learner_id', 'x')}",
         )
         filtered_gaps = [
-            g for g in gaps
+            g
+            for g in gaps
             if gap_filter == "All gaps"
             or (gap_filter == "High severity" and g.get("severity") == "high")
             or (gap_filter == "Medium severity" and g.get("severity") == "medium")
             or (gap_filter == "No evidence" and not g.get("has_evidence"))
         ]
         if not filtered_gaps:
-            render_empty_state("No gaps match this filter", f"0 gaps in category '{gap_filter}'.")
+            render_empty_state(
+                "No gaps match this filter", f"0 gaps in category '{gap_filter}'."
+            )
         else:
             for g in filtered_gaps:
                 sid = g["skill_id"]
                 t_name = topic_by_skill.get(sid, {}).get("name", sid)
                 sev_tone = "danger" if g.get("severity") == "high" else "warning"
-                ev_text = f"{g['mastery'] * 100:.1f}%" if g.get("has_evidence") else f"Not yet assessed (Prior {_PRIOR_MASTERY_PCT:.1f}%)"
+                ev_text = (
+                    f"{g['mastery'] * 100:.1f}%"
+                    if g.get("has_evidence")
+                    else f"Not yet assessed (Prior {_PRIOR_MASTERY_PCT:.1f}%)"
+                )
                 st.markdown(
                     f"""
                     <div class="pls-card">
                         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
                             <strong>{html.escape(t_name)} (<code>{html.escape(sid)}</code>)</strong>
                             <span>{status_badge_html(f"{g['severity'].upper()} PRIORITY", sev_tone)}
-                            {mastery_badge_html(g.get('status'))}</span>
+                            {mastery_badge_html(g.get("status"))}</span>
                         </div>
-                        <div style="font-size:0.85rem;color:{PALETTE['secondary_text']};margin-top:0.35rem;">
+                        <div style="font-size:0.85rem;color:{PALETTE["secondary_text"]};margin-top:0.35rem;">
                             <strong>Mastery:</strong> {html.escape(ev_text)} ·
-                            <strong>Evidence:</strong> {'Recorded' if g.get('has_evidence') else 'None'} ·
-                            <strong>Reason:</strong> {html.escape(g.get('reason', ''))}
+                            <strong>Evidence:</strong> {"Recorded" if g.get("has_evidence") else "None"} ·
+                            <strong>Reason:</strong> {html.escape(g.get("reason", ""))}
                         </div>
                     </div>
                     """,
@@ -516,7 +591,10 @@ def render_progress_dashboard(
                 )
 
     # Section 7 — Learning Activity Budget
-    render_section_header("Learning Activity Budget", "Tracks counted lesson completions and practice attempts/retakes.")
+    render_section_header(
+        "Learning Activity Budget",
+        "Tracks counted lesson completions and practice attempts/retakes.",
+    )
     used = int(budget.get("used", 0))
     limit = int(budget.get("limit", MAX_LEARNING_ACTIVITY_ATTEMPTS))
     remaining = int(budget.get("remaining", max(0, limit - used)))
@@ -531,11 +609,15 @@ def render_progress_dashboard(
 
     if learning_status == "terminated":
         if progress_summary.get("exit_evaluation_available"):
-            st.error("Budget exhausted and learning terminated. Exit Evaluation (FINAL001) is available once.")
+            st.error(
+                "Budget exhausted and learning terminated. Exit Evaluation (FINAL001) is available once."
+            )
         else:
             st.error("Budget exhausted and learning terminated.")
     elif used >= limit and progress_summary.get("final_unlocked"):
-        st.warning("Learning attempt budget is exhausted, but Official Final remains unlocked and available.")
+        st.warning(
+            "Learning attempt budget is exhausted, but Official Final remains unlocked and available."
+        )
     elif pct_used >= 80.0:
         st.warning(f"Budget approaching exhaustion ({remaining} attempts remaining).")
     else:
@@ -546,26 +628,42 @@ def render_progress_dashboard(
         "Final Assessment Readiness",
         f"Unlock mode: {FINAL_ASSESSMENT_UNLOCK_MODE} (diagnostic completion and {int(PREREQUISITE_MASTERY_THRESHOLD * 100)}% mastery are not required).",
     )
-    completed_lesson_ids = set(learner_state.get("completed_lessons", [])) if learner_state else set()
-    completed_ex_ids = set(learner_state.get("completed_exercises", [])) if learner_state else set()
+    completed_lesson_ids = (
+        set(learner_state.get("completed_lessons", [])) if learner_state else set()
+    )
+    completed_ex_ids = (
+        set(learner_state.get("completed_exercises", [])) if learner_state else set()
+    )
     all_lesson_ids = [le["lesson_id"] for le in lessons]
-    remaining_lessons = [lid for lid in all_lesson_ids if lid not in completed_lesson_ids] if learner_state else []
+    remaining_lessons = (
+        [lid for lid in all_lesson_ids if lid not in completed_lesson_ids]
+        if learner_state
+        else []
+    )
 
     r1, r2 = st.columns(2)
     with r1:
         lessons_done = progress_summary.get("completed_lessons", 0)
         lessons_total = progress_summary.get("total_lessons", len(lessons))
         lessons_ok = lessons_done >= lessons_total
-        st.write(f"**1. Required Lessons:** {lessons_done} / {lessons_total} {'✅' if lessons_ok else '⏳'}")
+        st.write(
+            f"**1. Required Lessons:** {lessons_done} / {lessons_total} {'✅' if lessons_ok else '⏳'}"
+        )
         if learner_state and remaining_lessons:
             st.caption(f"Remaining lessons: {', '.join(remaining_lessons)}")
         st.write("**2. Distinct Completed Exercises per Skill:**")
         for sid in SKILL_IDS:
             req = MINIMUM_PRACTICE_PER_SKILL.get(sid, 0)
             if learner_state is not None:
-                done_s = sum(1 for ex in exercises if ex["skill_id"] == sid and ex["exercise_id"] in completed_ex_ids)
+                done_s = sum(
+                    1
+                    for ex in exercises
+                    if ex["skill_id"] == sid and ex["exercise_id"] in completed_ex_ids
+                )
             else:
-                sp = next((item for item in skill_progress if item["skill_id"] == sid), {})
+                sp = next(
+                    (item for item in skill_progress if item["skill_id"] == sid), {}
+                )
                 done_s = sp.get("completed_exercises", 0)
             st.write(f"- `{sid}`: {done_s} / {req} {'✅' if done_s >= req else '⏳'}")
     with r2:
@@ -574,9 +672,9 @@ def render_progress_dashboard(
             <div class="pls-card">
                 <div style="margin-bottom:0.4rem;"><strong>Current Final Status</strong></div>
                 {status_badge_html(final_label, final_tone)}
-                <p style="font-size:0.85rem;color:{PALETTE['secondary_text']};margin-top:0.6rem;">
-                    Official Final Unlocked: <strong>{progress_summary.get('final_unlocked', False)}</strong><br/>
-                    Exit Evaluation Available: <strong>{progress_summary.get('exit_evaluation_available', False)}</strong>
+                <p style="font-size:0.85rem;color:{PALETTE["secondary_text"]};margin-top:0.6rem;">
+                    Official Final Unlocked: <strong>{progress_summary.get("final_unlocked", False)}</strong><br/>
+                    Exit Evaluation Available: <strong>{progress_summary.get("exit_evaluation_available", False)}</strong>
                 </p>
             </div>
             """,
@@ -584,12 +682,19 @@ def render_progress_dashboard(
         )
 
     # Section 11 — Final Assessment Result
-    render_section_header("Final Assessment Result", "Official final vs exit evaluation outcome (aggregate-only protection).")
+    render_section_header(
+        "Final Assessment Result",
+        "Official final vs exit evaluation outcome (aggregate-only protection).",
+    )
     if final is None:
         if progress_summary.get("final_unlocked"):
-            st.info("Official Final (FINAL001) is unlocked and ready to attempt in Assessment & Scoring Demo.")
+            st.info(
+                "Official Final (FINAL001) is unlocked and ready to attempt in Assessment & Scoring Demo."
+            )
         elif progress_summary.get("exit_evaluation_available"):
-            st.warning("Exit Evaluation (FINAL001) is available in Assessment & Scoring Demo.")
+            st.warning(
+                "Exit Evaluation (FINAL001) is available in Assessment & Scoring Demo."
+            )
         else:
             st.info("Final assessment has not been attempted yet.")
     else:
@@ -597,7 +702,8 @@ def render_progress_dashboard(
         if learner_state:
             final_sub = next(
                 (
-                    rec for rec in reversed(learner_state.get("submission_records", []))
+                    rec
+                    for rec in reversed(learner_state.get("submission_records", []))
                     if rec.get("assessment_id") == FINAL_ASSESSMENT_ID
                 ),
                 None,
@@ -605,15 +711,31 @@ def render_progress_dashboard(
         f_res = (final_sub or {}).get("activity_result", {})
         earned_pts = f_res.get("total_earned_points")
         max_pts = f_res.get("total_max_points")
-        pts_display = f"{earned_pts:.0f} / {max_pts:.0f}" if earned_pts is not None and max_pts else "N/A"
-        mode_text = "Exit Evaluation (Does Not Confer Completion)" if final.get("mode") == "exit_evaluation" else "Official Final"
+        pts_display = (
+            f"{earned_pts:.0f} / {max_pts:.0f}"
+            if earned_pts is not None and max_pts
+            else "N/A"
+        )
+        mode_text = (
+            "Exit Evaluation (Does Not Confer Completion)"
+            if final.get("mode") == "exit_evaluation"
+            else "Official Final"
+        )
 
         render_kpi_grid(
             [
                 {"label": "Mode", "value": mode_text},
-                {"label": "Percentage", "value": f"{final.get('percentage', 0.0):.1f}%", "sub": f"Pass >= {int(final.get('threshold', FINAL_PASS_THRESHOLD) * 100)}%"},
+                {
+                    "label": "Percentage",
+                    "value": f"{final.get('percentage', 0.0):.1f}%",
+                    "sub": f"Pass >= {int(final.get('threshold', FINAL_PASS_THRESHOLD) * 100)}%",
+                },
                 {"label": "Points", "value": pts_display},
-                {"label": "Result", "value": "Passed" if final.get("passed") else "Not Passed", "sub": f"Course Completed: {final.get('course_completed', False)}"},
+                {
+                    "label": "Result",
+                    "value": "Passed" if final.get("passed") else "Not Passed",
+                    "sub": f"Course Completed: {final.get('course_completed', False)}",
+                },
             ],
             columns_per_row=4,
         )
@@ -623,12 +745,17 @@ def render_progress_dashboard(
             for col, (sid, val) in zip(sc_cols, f_res["skill_scores"].items()):
                 col.metric(sid, f"{float(val) * 100:.1f}%")
         if final.get("mode") == "exit_evaluation":
-            st.warning("Exit evaluation only; passing does NOT confer official course completion.")
+            st.warning(
+                "Exit evaluation only; passing does NOT confer official course completion."
+            )
         elif final.get("course_completed"):
             st.success("Official course completion achieved.")
 
     # Section 9 & 10 — Learning Activity History & Analytics Over Time
-    render_section_header("Learning Activity History & Recorded Analytics", "Derived strictly from recorded attempt and activity history.")
+    render_section_header(
+        "Learning Activity History & Recorded Analytics",
+        "Derived strictly from recorded attempt and activity history.",
+    )
     if not learner_state or not learner_state.get("attempt_history"):
         render_empty_state(
             "No learning history recorded",
@@ -650,28 +777,38 @@ def render_progress_dashboard(
         ass_id = att.get("assessment_id")
         att_id = att.get("attempt_id", "")
         lookup_key = ass_id or act_id
-        human_title, mapped_skill = title_map.get(lookup_key, title_map.get(act_id, (act_id, "unknown")))
+        human_title, mapped_skill = title_map.get(
+            lookup_key, title_map.get(act_id, (act_id, "unknown"))
+        )
         sub_rec = sub_by_attempt.get(att_id, {})
         act_res = sub_rec.get("activity_result", {})
         rec_score = act_res.get("percentage")
         if rec_score is None and att.get("skill_scores"):
             vals = list(att["skill_scores"].values())
-            rec_score = (sum(float(v) for v in vals) / len(vals)) * 100.0 if vals else None
-        rows.append({
-            "Attempt #": idx,
-            "Timestamp": att.get("created_at") or "N/A",
-            "Activity Title": human_title,
-            "Activity ID": act_id,
-            "Activity Type": att.get("activity_type", ""),
-            "Assessment ID": ass_id or "—",
-            "Attempt ID": att_id,
-            "Skill": mapped_skill,
-            "Score (%)": round(float(rec_score), 1) if rec_score is not None else None,
-            "Status": att.get("status", "submitted"),
-            "Completion": completion_labels.get(att_id, "Attempt Only"),
-        })
+            rec_score = (
+                (sum(float(v) for v in vals) / len(vals)) * 100.0 if vals else None
+            )
+        rows.append(
+            {
+                "Attempt #": idx,
+                "Timestamp": att.get("created_at") or "N/A",
+                "Activity Title": human_title,
+                "Activity ID": act_id,
+                "Activity Type": att.get("activity_type", ""),
+                "Assessment ID": ass_id or "—",
+                "Attempt ID": att_id,
+                "Skill": mapped_skill,
+                "Score (%)": round(float(rec_score), 1)
+                if rec_score is not None
+                else None,
+                "Status": att.get("status", "submitted"),
+                "Completion": completion_labels.get(att_id, "Attempt Only"),
+            }
+        )
 
-    learner_scope = progress_summary.get("learner_id") or learner_state.get("learner_id", "default")
+    learner_scope = progress_summary.get("learner_id") or learner_state.get(
+        "learner_id", "default"
+    )
     df_hist = pd.DataFrame(rows)
     hf1, hf2, hf3, hf4 = st.columns(4)
     f_type = hf1.selectbox(
@@ -695,7 +832,9 @@ def render_progress_dashboard(
         key=f"hist_sort::{learner_scope}",
     )
 
-    valid_dates = sorted({str(r["Timestamp"])[:10] for r in rows if r["Timestamp"] != "N/A"})
+    valid_dates = sorted(
+        {str(r["Timestamp"])[:10] for r in rows if r["Timestamp"] != "N/A"}
+    )
     date_filter = "All"
     if valid_dates:
         date_filter = st.selectbox(
@@ -714,9 +853,14 @@ def render_progress_dashboard(
     if date_filter != "All":
         mask &= df_hist["Timestamp"].astype(str).str.startswith(date_filter)
 
-    df_filtered = df_hist[mask].sort_values(by="Attempt #", ascending=(sort_order == "Oldest first"))
+    df_filtered = df_hist[mask].sort_values(
+        by="Attempt #", ascending=(sort_order == "Oldest first")
+    )
     if df_filtered.empty:
-        render_empty_state("No matching history entries", "Adjust history filters to view recorded attempts.")
+        render_empty_state(
+            "No matching history entries",
+            "Adjust history filters to view recorded attempts.",
+        )
     else:
         st.dataframe(df_filtered, width="stretch", hide_index=True)
 
@@ -730,16 +874,41 @@ def render_progress_dashboard(
             .encode(
                 x=alt.X("Attempt #:O", title="Recorded Scored Attempt #"),
                 y=alt.Y("Score (%):Q", scale=alt.Scale(domain=[0, 100])),
-                tooltip=["Attempt #", "Activity Title", "Assessment ID", "Score (%)", "Timestamp"],
+                tooltip=[
+                    "Attempt #",
+                    "Activity Title",
+                    "Assessment ID",
+                    "Score (%)",
+                    "Timestamp",
+                ],
             )
-            .properties(height=220, title="Recorded Assessment Performance Over Attempts (%)")
+            .properties(
+                height=220, title="Recorded Assessment Performance Over Attempts (%)"
+            )
         )
         st.altair_chart(perf_chart, width="stretch")
-    st.caption(
-        "Analytics note: Only genuinely recorded attempt scores are plotted. Historical per-step mastery "
-        "snapshots are not stored in the backend schema; live before-and-after mastery comparisons are "
-        "captured during active submissions on the Assessment & Scoring Demo page."
-    )
+    from src.progress.history import mastery_history
+
+    points = mastery_history(learner_state)
+    if points:
+        chart = (
+            alt.Chart(pd.DataFrame(points))
+            .mark_line(point=True)
+            .encode(
+                x="Attempt:Q",
+                y=alt.Y("Mastery:Q", scale=alt.Scale(domain=[0, 1])),
+                color="Skill:N",
+                tooltip=["Attempt", "Skill", alt.Tooltip("Mastery:Q", format=".1%")],
+            )
+        )
+        st.altair_chart(
+            chart.properties(height=230, title="Mastery over recorded attempts"),
+            width="stretch",
+        )
+    else:
+        st.caption(
+            "Mastery history starts with the first scored snapshot on this version."
+        )
 
 
 def show_standalone_progress_page() -> None:

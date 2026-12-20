@@ -9,6 +9,7 @@ Both students go through the application flow (diagnostic -> RL recommendations
 DEMO-B, so they can be opened afterwards in the Streamlit app
 (Learner Progress Dashboard). A report is written to outputs/demo/.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -46,17 +47,23 @@ def render_report(result: dict, policy_name: str) -> str:
             f"[{_skills(s['diagnostic']['skill_scores'])}]  "
             f"gaps: {', '.join(s['gaps_after_diagnostic']) or 'none'}"
         )
-    lines.append(f"Same diagnostic score: {result['same_diagnostic_score']}   "
-                 f"Different skill profile: {result['different_skill_profiles']}   "
-                 f"Paths diverge at step: {result['first_divergence_step']}")
+    lines.append(
+        f"Same diagnostic score: {result['same_diagnostic_score']}   "
+        f"Different mastery gap sets: {result['different_mastery_gaps']}   "
+        f"Paths diverge at step: {result['first_divergence_step']}"
+    )
     lines.append("-" * 78)
-    lines.append(f"{'step':>4}  {a['learner_id'] + ' recommendation':<34}{b['learner_id'] + ' recommendation':<34}")
+    lines.append(
+        f"{'step':>4}  {a['learner_id'] + ' recommendation':<34}{b['learner_id'] + ' recommendation':<34}"
+    )
     for i in range(max(len(a["path"]), len(b["path"]))):
         cells = []
         for s in (a, b):
             if i < len(s["path"]):
                 p = s["path"][i]
-                cells.append(f"{p['action_id']:<14}{_pct(p['score']):>6} ({p['attempts_used']:>2}/60)")
+                cells.append(
+                    f"{p['action_id']:<14}{_pct(p['score']):>6} ({p['attempts_used']:>2}/60)"
+                )
             else:
                 cells.append("")
         marker = " <- differs" if result["first_divergence_step"] == i + 1 else ""
@@ -73,8 +80,12 @@ def render_report(result: dict, policy_name: str) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--policy", type=Path, default=ROOT / "outputs" / "main_policy.json")
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "--policy", type=Path, default=ROOT / "outputs" / "main_policy.json"
+    )
     parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs" / "demo")
     args = parser.parse_args()
 
@@ -83,15 +94,26 @@ def main() -> None:
         raise SystemExit(f"Could not load policy: {error}")
 
     result = run_two_student_demo(policy)
+    for student in result["students"]:
+        student["state_path"] = (
+            f".runtime/learner_states/{student['learner_id']}_state.json"
+        )
     report = render_report(result, args.policy.name)
     print(report)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    (args.output_dir / "two_student_demo.txt").write_text(report + "\n", encoding="utf-8")
+    (args.output_dir / "two_student_demo.txt").write_text(
+        report + "\n", encoding="utf-8"
+    )
     (args.output_dir / "two_student_demo.json").write_text(
-        json.dumps({"policy": args.policy.name, **result}, indent=2), encoding="utf-8")
-    print(f"\nSaved report to {args.output_dir.relative_to(ROOT) if args.output_dir.is_relative_to(ROOT) else args.output_dir}")
-    print("Open the app and select DEMO-A / DEMO-B in the sidebar to see their progress dashboards.")
+        json.dumps({"policy": args.policy.name, **result}, indent=2), encoding="utf-8"
+    )
+    print(
+        f"\nSaved report to {args.output_dir.relative_to(ROOT) if args.output_dir.is_relative_to(ROOT) else args.output_dir}"
+    )
+    print(
+        "Open the app and select DEMO-A / DEMO-B in the sidebar to see their progress dashboards."
+    )
 
 
 if __name__ == "__main__":

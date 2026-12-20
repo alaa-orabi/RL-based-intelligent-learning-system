@@ -1,0 +1,77 @@
+{
+  "selected": "early_strict",
+  "representative_seed": 1200,
+  "train_seeds": [
+    1200,
+    21200,
+    41200
+  ],
+  "training_source": "person1_fixed_tutor_harness",
+  "validation_seeds": [
+    2000000,
+    2000029
+  ],
+  "evaluation_seeds": [
+    1000000,
+    1000299
+  ],
+  "settings": {
+    "balanced": {
+      "final_pass": 8.0,
+      "final_fail": -6.0,
+      "attempt_cost": 0.1,
+      "early_penalty": 2.0,
+      "delay_penalty": 0.45,
+      "evidence_bonus": 0.15
+    },
+    "early_strict": {
+      "final_pass": 8.0,
+      "final_fail": -6.0,
+      "attempt_cost": 0.1,
+      "early_penalty": 6.0,
+      "delay_penalty": 0.45,
+      "evidence_bonus": 0.15
+    },
+    "delay_strict": {
+      "final_pass": 8.0,
+      "final_fail": -6.0,
+      "attempt_cost": 0.1,
+      "early_penalty": 2.0,
+      "delay_penalty": 1.5,
+      "evidence_bonus": 0.15
+    },
+    "costly_attempts": {
+      "final_pass": 8.0,
+      "final_fail": -6.0,
+      "attempt_cost": 0.5,
+      "early_penalty": 2.0,
+      "delay_penalty": 0.45,
+      "evidence_bonus": 0.15
+    },
+    "harsh_failure": {
+      "final_pass": 8.0,
+      "final_fail": -14.0,
+      "attempt_cost": 0.1,
+      "early_penalty": 2.0,
+      "delay_penalty": 0.45,
+      "evidence_bonus": 0.15
+    },
+    "small_pass": {
+      "final_pass": 3.0,
+      "final_fail": -6.0,
+      "attempt_cost": 0.1,
+      "early_penalty": 2.0,
+      "delay_penalty": 0.45,
+      "evidence_bonus": 0.15
+    }
+  },
+  "criterion": "highest validation pass, then lowest chosen early, forced early, attempts, configuration order",
+  "study": "v2",
+  "new_settings": [
+    "costly_attempts",
+    "harsh_failure",
+    "small_pass"
+  ],
+  "reference_selected": "early_strict",
+  "reselected": false
+}

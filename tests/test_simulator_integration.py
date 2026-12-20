@@ -1,16 +1,29 @@
 """Integration tests: simulator + Person 1 / Person 2 code + consumers (Person 3)."""
+
 from pathlib import Path
 import re
 
 from src.api import (
-    generate_progress_summary, get_eligible_activities, get_exercises, get_lessons,
-    get_topics, initialize_learner_state, load_learner_state, save_learner_state,
-    score_assessment_by_id, update_learner_state,
+    generate_progress_summary,
+    get_eligible_activities,
+    get_exercises,
+    get_lessons,
+    get_topics,
+    initialize_learner_state,
+    load_learner_state,
+    save_learner_state,
+    score_assessment_by_id,
+    update_learner_state,
 )
 from src.common.constants import FINAL_PASS_THRESHOLD, PREREQUISITES, SKILL_IDS
 from src.simulator import (
-    GapTargetingDemoPolicy, LearningEnv, RandomPolicy, read_trajectory, run_episode,
-    validate_trajectory, write_trajectory,
+    GapTargetingDemoPolicy,
+    LearningEnv,
+    RandomPolicy,
+    read_trajectory,
+    run_episode,
+    validate_trajectory,
+    write_trajectory,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,24 +65,50 @@ def test_replaying_trajectory_through_existing_api_reproduces_mastery():
     state = initialize_learner_state(learner_id)
     diag = traj["diagnostic"]
     state = update_learner_state(
-        state, "DIAG001", diag["attempt_id"], "diagnostic",
-        score_assessment_by_id("DIAG001", diag["submitted_answers"]), "DIAG001",
-        diag["submitted_answers"])
+        state,
+        "DIAG001",
+        diag["attempt_id"],
+        "diagnostic",
+        score_assessment_by_id("DIAG001", diag["submitted_answers"]),
+        "DIAG001",
+        diag["submitted_answers"],
+    )
     for step in traj["steps"]:
         for attempt in step["attempts"]:
             if step["action_type"] == "lesson":
-                state = update_learner_state(state, attempt["activity_id"], attempt["attempt_id"], "lesson")
+                state = update_learner_state(
+                    state, attempt["activity_id"], attempt["attempt_id"], "lesson"
+                )
                 continue
-            result = score_assessment_by_id(attempt["assessment_id"], attempt["submitted_answers"])
-            kind = "final" if step["action_type"] == "final" else "practice"
+            result = score_assessment_by_id(
+                attempt["assessment_id"], attempt["submitted_answers"]
+            )
+            kind = (
+                "practice"
+                if step["action_type"] in ("exercise", "practice_question")
+                else step["action_type"]
+            )
             if kind == "final":
-                result["assessment_mode"] = traj["steps"][-1]["result"]["assessment_mode"]
-            state = update_learner_state(state, attempt["activity_id"], attempt["attempt_id"],
-                                         kind, result, attempt["assessment_id"],
-                                         attempt["submitted_answers"])
+                result["assessment_mode"] = traj["steps"][-1]["result"][
+                    "assessment_mode"
+                ]
+            state = update_learner_state(
+                state,
+                attempt["activity_id"],
+                attempt["attempt_id"],
+                kind,
+                result,
+                attempt["assessment_id"],
+                attempt["submitted_answers"],
+            )
     for skill in SKILL_IDS:
-        assert abs(state["skills"][skill]["mastery"]
-                   - traj["outcome"]["final_mastery_estimates"][skill]) < 1e-12
+        assert (
+            abs(
+                state["skills"][skill]["mastery"]
+                - traj["outcome"]["final_mastery_estimates"][skill]
+            )
+            < 1e-12
+        )
     assert state["learning_attempt_count"] == traj["outcome"]["attempts_used"]
 
 

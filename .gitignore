@@ -16,3 +16,7 @@ test_outputs/
 !outputs/evaluation/
 !outputs/final_results/
 !outputs/demo/
+
+!outputs/verification/
+!outputs/evaluation_v1/
+!outputs/experiments/

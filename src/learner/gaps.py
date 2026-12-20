@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from numbers import Real
 
+from src.content.settings import curriculum_settings
 from src.common.constants import (
     MASTERY_THRESHOLD_WEAK,
     PREREQUISITE_MASTERY_THRESHOLD,
@@ -15,11 +16,13 @@ from src.learner.mastery import mastery_status, mastery_at_least
 
 def identify_gaps(
     learner_state: dict,
-    threshold: float = PREREQUISITE_MASTERY_THRESHOLD,
+    threshold: float | None = None,
 ) -> list[dict]:
     """Return evidenced-below-threshold and zero-evidence skills, weakest first."""
     if not isinstance(learner_state, dict):
         raise TypeError("learner_state must be a dictionary")
+    if threshold is None:
+        threshold = curriculum_settings()["mastery_threshold"]
     if isinstance(threshold, bool) or not isinstance(threshold, Real):
         raise TypeError("threshold must be numeric")
     threshold = float(threshold)
@@ -51,7 +54,6 @@ def identify_gaps(
         if not isinstance(has_evidence, bool):
             raise TypeError(f"has_evidence for {skill_id} must be boolean")
 
-
         if not has_evidence or not mastery_at_least(mastery, threshold):
             severity = (
                 "high"
@@ -59,13 +61,15 @@ def identify_gaps(
                 else "medium"
             )
 
-            gaps.append({
-                "skill_id": skill_id,
-                "mastery": mastery,
-                "has_evidence": has_evidence,
-                "severity": severity,
-                "status": mastery_status(mastery) if has_evidence else None,
-                "reason": "no evidence" if not has_evidence else "below threshold",
-            })
+            gaps.append(
+                {
+                    "skill_id": skill_id,
+                    "mastery": mastery,
+                    "has_evidence": has_evidence,
+                    "severity": severity,
+                    "status": mastery_status(mastery) if has_evidence else None,
+                    "reason": "no evidence" if not has_evidence else "below threshold",
+                }
+            )
 
     return sorted(gaps, key=lambda gap: (gap["mastery"], gap["skill_id"]))

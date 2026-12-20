@@ -1,0 +1,10 @@
+fit,states,rows,actions_seen,mean_tried_per_row,negative_rows,empty_rows,episodes,mean_return,final_epsilon,voluntary,forced,q_updates,hyperparameters
+baseline_1200,3312,9972,27,3.010869565217391,321,552,2500,32.35302578953394,0.05,62011,20520,62011,"{'learning_rate': 0.15, 'discount_factor': 0.98, 'epsilon_start': 1.0, 'epsilon_end': 0.05, 'epsilon_decay': 0.9988}"
+baseline_21200,3170,9892,26,3.1205047318611987,352,542,2500,32.490566896259146,0.05,61779,20436,61779,"{'learning_rate': 0.15, 'discount_factor': 0.98, 'epsilon_start': 1.0, 'epsilon_end': 0.05, 'epsilon_decay': 0.9988}"
+baseline_41200,3296,9899,27,3.0033373786407767,350,563,2500,32.436254036643135,0.05,62368,20479,62368,"{'learning_rate': 0.15, 'discount_factor': 0.98, 'epsilon_start': 1.0, 'epsilon_end': 0.05, 'epsilon_decay': 0.9988}"
+rich_1200,14134,21551,27,1.5247629828781661,1863,3554,2500,32.156198472265885,0.05,61925,20601,61925,"{'learning_rate': 0.15, 'discount_factor': 0.98, 'epsilon_start': 1.0, 'epsilon_end': 0.05, 'epsilon_decay': 0.9988}"
+rich_21200,14408,21873,27,1.5181149361465853,1889,3708,2500,32.21312756625894,0.05,62150,20651,62150,"{'learning_rate': 0.15, 'discount_factor': 0.98, 'epsilon_start': 1.0, 'epsilon_end': 0.05, 'epsilon_decay': 0.9988}"
+rich_41200,14120,21821,27,1.5453966005665722,1891,3540,2500,32.03031528780744,0.05,62323,20756,62323,"{'learning_rate': 0.15, 'discount_factor': 0.98, 'epsilon_start': 1.0, 'epsilon_end': 0.05, 'epsilon_decay': 0.9988}"
+uncertainty_1200,3312,9972,27,3.010869565217391,321,552,2500,32.35302578953394,0.05,62011,20520,62011,"{'learning_rate': 0.15, 'discount_factor': 0.98, 'epsilon_start': 1.0, 'epsilon_end': 0.05, 'epsilon_decay': 0.9988}"
+uncertainty_21200,3170,9892,26,3.1205047318611987,352,542,2500,32.490566896259146,0.05,61779,20436,61779,"{'learning_rate': 0.15, 'discount_factor': 0.98, 'epsilon_start': 1.0, 'epsilon_end': 0.05, 'epsilon_decay': 0.9988}"
+uncertainty_41200,3296,9899,27,3.0033373786407767,350,563,2500,32.436254036643135,0.05,62368,20479,62368,"{'learning_rate': 0.15, 'discount_factor': 0.98, 'epsilon_start': 1.0, 'epsilon_end': 0.05, 'epsilon_decay': 0.9988}"

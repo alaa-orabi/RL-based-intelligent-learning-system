@@ -1,0 +1,4 @@
+representation,role,pilot_states,decisions_changed,share_changed,own_voluntary_states,q_keys_visited,table_states,changes_decisions
+baseline,reference,639,0,0.0,639,262,3312,
+uncertainty,richer,639,6,0.009389671361502348,644,264,3312,1
+rich,richer,639,430,0.672926447574335,620,375,14134,1

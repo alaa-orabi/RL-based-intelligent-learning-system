@@ -1,0 +1,1883 @@
+{
+  "case": {
+    "algorithm": "q_learning",
+    "algorithm_label": "Q-learning",
+    "training_seed": 1200,
+    "profile": "intermediate",
+    "learner_seed": 1000038
+  },
+  "outcome": {
+    "passed": true,
+    "official_final": true,
+    "exit_evaluation": false,
+    "truncated": false,
+    "steps": 30,
+    "attempts_used": 36,
+    "mastery_gain": 23.564814814814813,
+    "tutor_return": 47.23483216130274,
+    "assessor_return": 6.8,
+    "tutor_decisions": 29,
+    "repeats": 3,
+    "final_taken_by_assessor": true
+  },
+  "xai_counts": {
+    "assessor_forced": 20,
+    "assessor_flipped": 6,
+    "assessor_no_witness": 4,
+    "tutor_with_attribution": 15,
+    "tutor_without_attribution": 14
+  },
+  "steps": [
+    {
+      "step": 0,
+      "attempts_remaining": 60,
+      "mastery": {
+        "variables_types": 0.6,
+        "conditionals": 0.8,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-L-LES003",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-L-LES003",
+        "title": "Type Conversion",
+        "action_type": "lesson",
+        "skill_id": "variables_types",
+        "difficulty": 2,
+        "forced": false,
+        "repeat": false,
+        "reward": 1.4,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Type Conversion because the learned values favour it in this state (margin +1.652 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 1.6519296162646198,
+          "attributions": {
+            "mastery": 0.5506432054215399,
+            "evidence": 0.5506432054215399,
+            "recent_trend": 0.0,
+            "budget": 0.5506432054215399,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 3,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 1,
+      "attempts_remaining": 59,
+      "mastery": {
+        "variables_types": 0.6,
+        "conditionals": 0.8,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-E-EX004",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX004",
+        "title": "Type Conversion Practice",
+        "action_type": "exercise",
+        "skill_id": "variables_types",
+        "difficulty": 2,
+        "forced": false,
+        "repeat": false,
+        "reward": 3.933333333333333,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Type Conversion Practice because the learned values favour it in this state (margin +2.801 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 2.800573996779409,
+          "attributions": {
+            "mastery": 0.9335246655931364,
+            "evidence": 0.9335246655931364,
+            "recent_trend": 0.0,
+            "budget": 0.9335246655931364,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 3,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 2,
+      "attempts_remaining": 58,
+      "mastery": {
+        "variables_types": 0.6666666666666666,
+        "conditionals": 0.8,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-L-LES002",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-L-LES002",
+        "title": "Data Types",
+        "action_type": "lesson",
+        "skill_id": "variables_types",
+        "difficulty": 1,
+        "forced": false,
+        "repeat": false,
+        "reward": 1.4,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Data Types because the learned values favour it in this state (margin +0.057 over the next eligible activity); the strongest model signals were mastery and budget. These are model explanations, not causal claims.",
+          "margin": 0.05678230613552282,
+          "attributions": {
+            "mastery": -0.06978168221611929,
+            "evidence": 0.0631728352838807,
+            "recent_trend": 0.0,
+            "budget": 0.0631728352838807,
+            "repetition": 0.000218317783880706,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "mastery",
+            "budget"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 2,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 3,
+      "attempts_remaining": 57,
+      "mastery": {
+        "variables_types": 0.6666666666666666,
+        "conditionals": 0.8,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-L-LES001",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-L-LES001",
+        "title": "Introduction to Variables",
+        "action_type": "lesson",
+        "skill_id": "variables_types",
+        "difficulty": 1,
+        "forced": false,
+        "repeat": false,
+        "reward": 1.4,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Introduction to Variables because the learned values favour it in this state (margin +1.505 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 1.5050026598563948,
+          "attributions": {
+            "mastery": 0.3762506649640987,
+            "evidence": 0.3762506649640987,
+            "recent_trend": 0.0,
+            "budget": 0.3762506649640987,
+            "repetition": 0.3762506649640987,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 3,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 4,
+      "attempts_remaining": 56,
+      "mastery": {
+        "variables_types": 0.6666666666666666,
+        "conditionals": 0.8,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-E-EX002",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX002",
+        "title": "Convert Between Types",
+        "action_type": "exercise",
+        "skill_id": "variables_types",
+        "difficulty": 1,
+        "forced": false,
+        "repeat": false,
+        "reward": 3.966666666666667,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Convert Between Types because the learned values favour it in this state (margin +1.709 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 1.7091767859375,
+          "attributions": {
+            "mastery": 0.42729419648437494,
+            "evidence": 0.42729419648437494,
+            "recent_trend": 0.0,
+            "budget": 0.42729419648437494,
+            "repetition": 0.42729419648437494,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 3,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 5,
+      "attempts_remaining": 54,
+      "mastery": {
+        "variables_types": 0.75,
+        "conditionals": 0.8,
+        "loops": 0.4
+      },
+      "simulator_action": "CH001",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "CH001",
+        "title": "Trace assignment and conversion",
+        "action_type": "challenge",
+        "skill_id": "variables_types",
+        "difficulty": 3,
+        "forced": true,
+        "repeat": false,
+        "reward": 0.0,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_only_one_action",
+          "source_label": "only one eligible activity",
+          "applicable": false,
+          "summary": "Trace assignment and conversion was the only eligible learning activity, so the learning rules decided this step and the learned table was not consulted. No feature attribution applies.",
+          "margin": 0.0,
+          "attributions": {},
+          "top_features": [],
+          "sparsity_sentence": null,
+          "eligible_activities": 1,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 6,
+      "attempts_remaining": 53,
+      "mastery": {
+        "variables_types": 0.8,
+        "conditionals": 0.8,
+        "loops": 0.4
+      },
+      "simulator_action": "CP001",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "CP001",
+        "title": "Variables checkpoint",
+        "action_type": "checkpoint",
+        "skill_id": "variables_types",
+        "difficulty": 2,
+        "forced": true,
+        "repeat": false,
+        "reward": 0.0,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_only_one_action",
+          "source_label": "only one eligible activity",
+          "applicable": false,
+          "summary": "Variables checkpoint was the only eligible learning activity, so the learning rules decided this step and the learned table was not consulted. No feature attribution applies.",
+          "margin": 0.0,
+          "attributions": {},
+          "top_features": [],
+          "sparsity_sentence": null,
+          "eligible_activities": 1,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 7,
+      "attempts_remaining": 52,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.8,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-L-LES006",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-L-LES006",
+        "title": "Nested Conditions",
+        "action_type": "lesson",
+        "skill_id": "conditionals",
+        "difficulty": 3,
+        "forced": false,
+        "repeat": false,
+        "reward": 1.4,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Nested Conditions because the learned values favour it in this state (margin +0.067 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 0.06691072499999995,
+          "attributions": {
+            "mastery": 0.016727681249999987,
+            "evidence": 0.016727681249999987,
+            "recent_trend": 0.0,
+            "budget": 0.016727681249999987,
+            "repetition": 0.016727681249999987,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 8,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 8,
+      "attempts_remaining": 51,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.8,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-L-LES004",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-L-LES004",
+        "title": "Boolean Logic",
+        "action_type": "lesson",
+        "skill_id": "conditionals",
+        "difficulty": 2,
+        "forced": false,
+        "repeat": false,
+        "reward": 1.4,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Boolean Logic because the learned values favour it in this state (margin +0.108 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 0.10776864000000008,
+          "attributions": {
+            "mastery": 0.02694216000000002,
+            "evidence": 0.02694216000000002,
+            "recent_trend": 0.0,
+            "budget": 0.02694216000000002,
+            "repetition": 0.02694216000000002,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 8,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 9,
+      "attempts_remaining": 50,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.8,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-L-LES005",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-L-LES005",
+        "title": "if / elif / else",
+        "action_type": "lesson",
+        "skill_id": "conditionals",
+        "difficulty": 2,
+        "forced": false,
+        "repeat": false,
+        "reward": 1.4,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected if / elif / else because the learned values favour it in this state (margin +0.230 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 0.2299394999999999,
+          "attributions": {
+            "mastery": 0.05748487499999997,
+            "evidence": 0.05748487499999997,
+            "recent_trend": 0.0,
+            "budget": 0.05748487499999997,
+            "repetition": 0.05748487499999997,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 8,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 10,
+      "attempts_remaining": 49,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.8,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-E-EX006",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX006",
+        "title": "Choose the Branch",
+        "action_type": "exercise",
+        "skill_id": "conditionals",
+        "difficulty": 2,
+        "forced": false,
+        "repeat": false,
+        "reward": 3.7571428571428562,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Choose the Branch because the learned values favour it in this state (margin +0.833 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 0.8326071428571424,
+          "attributions": {
+            "mastery": 0.2081517857142856,
+            "evidence": 0.2081517857142856,
+            "recent_trend": 0.0,
+            "budget": 0.2081517857142856,
+            "repetition": 0.2081517857142856,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 9,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 11,
+      "attempts_remaining": 47,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.8571428571428571,
+        "loops": 0.4
+      },
+      "simulator_action": "CH002",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "CH002",
+        "title": "Trace nested decisions",
+        "action_type": "challenge",
+        "skill_id": "conditionals",
+        "difficulty": 3,
+        "forced": true,
+        "repeat": false,
+        "reward": 0.0,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_only_one_action",
+          "source_label": "only one eligible activity",
+          "applicable": false,
+          "summary": "Trace nested decisions was the only eligible learning activity, so the learning rules decided this step and the learned table was not consulted. No feature attribution applies.",
+          "margin": 0.0,
+          "attributions": {},
+          "top_features": [],
+          "sparsity_sentence": null,
+          "eligible_activities": 1,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 12,
+      "attempts_remaining": 46,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.8888888888888888,
+        "loops": 0.4
+      },
+      "simulator_action": "CP002",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "CP002",
+        "title": "Conditionals checkpoint",
+        "action_type": "checkpoint",
+        "skill_id": "conditionals",
+        "difficulty": 2,
+        "forced": true,
+        "repeat": false,
+        "reward": 0.0,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_only_one_action",
+          "source_label": "only one eligible activity",
+          "applicable": false,
+          "summary": "Conditionals checkpoint was the only eligible learning activity, so the learning rules decided this step and the learned table was not consulted. No feature attribution applies.",
+          "margin": 0.0,
+          "attributions": {},
+          "top_features": [],
+          "sparsity_sentence": null,
+          "eligible_activities": 1,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 13,
+      "attempts_remaining": 45,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9090909090909091,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-L-LES007",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-L-LES007",
+        "title": "for Loops",
+        "action_type": "lesson",
+        "skill_id": "loops",
+        "difficulty": 2,
+        "forced": false,
+        "repeat": false,
+        "reward": 1.4,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected for Loops because the learned values favour it in this state (margin +0.087 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 0.08690611046563146,
+          "attributions": {
+            "mastery": 0.021726527616407865,
+            "evidence": 0.021726527616407865,
+            "recent_trend": 0.0,
+            "budget": 0.021726527616407865,
+            "repetition": 0.021726527616407865,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 8,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 14,
+      "attempts_remaining": 44,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9090909090909091,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-E-EX005",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX005",
+        "title": "Evaluate Boolean Expressions",
+        "action_type": "exercise",
+        "skill_id": "conditionals",
+        "difficulty": 1,
+        "forced": false,
+        "repeat": false,
+        "reward": 3.4118881118881124,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Evaluate Boolean Expressions because the learned values favour it in this state (margin +0.689 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 0.6893569129614497,
+          "attributions": {
+            "mastery": 0.17233922824036244,
+            "evidence": 0.17233922824036244,
+            "recent_trend": 0.0,
+            "budget": 0.17233922824036244,
+            "repetition": 0.17233922824036244,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 8,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 15,
+      "attempts_remaining": 42,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9230769230769231,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-L-LES008",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-L-LES008",
+        "title": "while Loops",
+        "action_type": "lesson",
+        "skill_id": "loops",
+        "difficulty": 3,
+        "forced": false,
+        "repeat": false,
+        "reward": 1.4,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_removed_higher_q_action",
+          "source_label": "rules removed a higher-valued activity",
+          "applicable": false,
+          "summary": "The learning rules restricted the eligible activities before the table was read, and while Loops was the best of the remaining ones. These are model explanations, not causal claims.",
+          "margin": 0.020874470531250022,
+          "attributions": {
+            "mastery": 0.005218617632812506,
+            "evidence": 0.005218617632812506,
+            "recent_trend": 0.0,
+            "budget": 0.005218617632812506,
+            "repetition": 0.005218617632812506,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 7,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 16,
+      "attempts_remaining": 41,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9230769230769231,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-L-LES009",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-L-LES009",
+        "title": "Combining Loops and Conditions",
+        "action_type": "lesson",
+        "skill_id": "loops",
+        "difficulty": 3,
+        "forced": false,
+        "repeat": false,
+        "reward": 1.4,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_removed_higher_q_action",
+          "source_label": "rules removed a higher-valued activity",
+          "applicable": false,
+          "summary": "The learning rules restricted the eligible activities before the table was read, and Combining Loops and Conditions was the best of the remaining ones. These are model explanations, not causal claims.",
+          "margin": 0.7602211463437499,
+          "attributions": {
+            "mastery": 0.19005528658593748,
+            "evidence": 0.19005528658593748,
+            "recent_trend": 0.0,
+            "budget": 0.19005528658593748,
+            "repetition": 0.19005528658593748,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 8,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 17,
+      "attempts_remaining": 40,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9230769230769231,
+        "loops": 0.4
+      },
+      "simulator_action": "ACT-E-EX009",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX009",
+        "title": "Trace a for Loop",
+        "action_type": "exercise",
+        "skill_id": "loops",
+        "difficulty": 2,
+        "forced": false,
+        "repeat": false,
+        "reward": 2.528571428571428,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Trace a for Loop because the learned values favour it in this state (margin +1.759 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 1.7588104372767857,
+          "attributions": {
+            "mastery": 0.43970260931919636,
+            "evidence": 0.43970260931919636,
+            "recent_trend": 0.0,
+            "budget": 0.43970260931919636,
+            "repetition": 0.43970260931919636,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 8,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 18,
+      "attempts_remaining": 38,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9230769230769231,
+        "loops": 0.42857142857142855
+      },
+      "simulator_action": "CP003",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "CP003",
+        "title": "Loops checkpoint",
+        "action_type": "checkpoint",
+        "skill_id": "loops",
+        "difficulty": 2,
+        "forced": true,
+        "repeat": false,
+        "reward": 0.0,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_only_one_action",
+          "source_label": "only one eligible activity",
+          "applicable": false,
+          "summary": "Loops checkpoint was the only eligible learning activity, so the learning rules decided this step and the learned table was not consulted. No feature attribution applies.",
+          "margin": 0.0,
+          "attributions": {},
+          "top_features": [],
+          "sparsity_sentence": null,
+          "eligible_activities": 1,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 19,
+      "attempts_remaining": 37,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9230769230769231,
+        "loops": 0.5555555555555556
+      },
+      "simulator_action": "ACT-E-EX011",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": true,
+        "reward": 0.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "forced",
+          "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+          "why_not": "The action mask offers no alternative because the final is locked by the environment.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 0,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX011",
+        "title": "Count Loop Iterations",
+        "action_type": "exercise",
+        "skill_id": "loops",
+        "difficulty": 1,
+        "forced": false,
+        "repeat": false,
+        "reward": 3.755555555555555,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Count Loop Iterations because the learned values favour it in this state (margin +0.882 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 0.8823053502635623,
+          "attributions": {
+            "mastery": 0.22057633756589057,
+            "evidence": 0.22057633756589057,
+            "recent_trend": 0.0,
+            "budget": 0.22057633756589057,
+            "repetition": 0.22057633756589057,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 7,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 20,
+      "attempts_remaining": 36,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9230769230769231,
+        "loops": 0.6
+      },
+      "simulator_action": "ACT-E-EX010",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": false,
+        "reward": -0.2,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "no_witness",
+          "sentence": "The Assessor chose to continue learning. No practice outcome within 3 more attempts would change this choice (hypothetical scores tested).",
+          "why_not": "The learned values favour continue learning (continue 2.838, final -2.080). Every tested practice outcome kept the same decision.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 414,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX010",
+        "title": "Trace a while Loop",
+        "action_type": "exercise",
+        "skill_id": "loops",
+        "difficulty": 2,
+        "forced": false,
+        "repeat": false,
+        "reward": 3.833333333333333,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Trace a while Loop because the learned values favour it in this state (margin +3.556 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 3.5564199512007506,
+          "attributions": {
+            "mastery": 0.8891049878001875,
+            "evidence": 0.8891049878001875,
+            "recent_trend": 0.0,
+            "budget": 0.8891049878001875,
+            "repetition": 0.8891049878001875,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 6,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 21,
+      "attempts_remaining": 34,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9230769230769231,
+        "loops": 0.6666666666666666
+      },
+      "simulator_action": "ACT-E-EX008",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": false,
+        "reward": -0.1,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "flipped",
+          "sentence": "The Assessor chose to continue learning. It would take the final instead after two more correct answers in loops (hypothetical scores).",
+          "why_not": "The learned values favour continue learning (continue 2.838, final -2.080). After additional practice (2/2 correct in loops), the same policy would take the final with 32 learning attempts left.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": "two more correct answers in loops",
+          "counterfactuals_found": 3,
+          "outcomes_examined": 414,
+          "top_counterfactual": {
+            "distance": 0.0114,
+            "changed_features": 3,
+            "steps": [
+              {
+                "activity": "ACT-E-EX009",
+                "skill": "loops",
+                "scores": [
+                  1,
+                  1
+                ],
+                "title": "Trace a for Loop"
+              }
+            ]
+          },
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX008",
+        "title": "Nested Condition Trace",
+        "action_type": "exercise",
+        "skill_id": "conditionals",
+        "difficulty": 3,
+        "forced": false,
+        "repeat": false,
+        "reward": 3.4439560439560437,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "learned_q_value",
+          "source_label": "learned values",
+          "applicable": true,
+          "summary": "The Tutor selected Nested Condition Trace because the learned values favour it in this state (margin +0.666 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims.",
+          "margin": 0.6657199962918678,
+          "attributions": {
+            "mastery": 0.16642999907296696,
+            "evidence": 0.16642999907296696,
+            "recent_trend": 0.0,
+            "budget": 0.16642999907296696,
+            "repetition": 0.16642999907296696,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 5,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 22,
+      "attempts_remaining": 33,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9285714285714286,
+        "loops": 0.6666666666666666
+      },
+      "simulator_action": "ACT-E-EX007",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": false,
+        "reward": -0.1,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "flipped",
+          "sentence": "The Assessor chose to continue learning. It would take the final instead after two more correct answers in loops (hypothetical scores).",
+          "why_not": "The learned values favour continue learning (continue 2.838, final -2.080). After additional practice (2/2 correct in loops), the same policy would take the final with 31 learning attempts left.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": "two more correct answers in loops",
+          "counterfactuals_found": 3,
+          "outcomes_examined": 414,
+          "top_counterfactual": {
+            "distance": 0.0114,
+            "changed_features": 3,
+            "steps": [
+              {
+                "activity": "ACT-E-EX009",
+                "skill": "loops",
+                "scores": [
+                  1,
+                  1
+                ],
+                "title": "Trace a for Loop"
+              }
+            ]
+          },
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX007",
+        "title": "Compare and Choose",
+        "action_type": "exercise",
+        "skill_id": "conditionals",
+        "difficulty": 2,
+        "forced": false,
+        "repeat": false,
+        "reward": 3.438095238095238,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_removed_higher_q_action",
+          "source_label": "rules removed a higher-valued activity",
+          "applicable": false,
+          "summary": "The learning rules restricted the eligible activities before the table was read, and Compare and Choose was the best of the remaining ones. These are model explanations, not causal claims.",
+          "margin": 1.3044970025326559,
+          "attributions": {
+            "mastery": 0.32612425063316397,
+            "evidence": 0.32612425063316397,
+            "recent_trend": 0.0,
+            "budget": 0.32612425063316397,
+            "repetition": 0.32612425063316397,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 4,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 23,
+      "attempts_remaining": 32,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9333333333333333,
+        "loops": 0.6666666666666666
+      },
+      "simulator_action": "ACT-E-EX012",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": false,
+        "reward": -0.1,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "flipped",
+          "sentence": "The Assessor chose to continue learning. It would take the final instead after two more correct answers in loops (hypothetical scores).",
+          "why_not": "The learned values favour continue learning (continue 2.838, final -2.080). After additional practice (2/2 correct in loops), the same policy would take the final with 30 learning attempts left.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": "two more correct answers in loops",
+          "counterfactuals_found": 3,
+          "outcomes_examined": 414,
+          "top_counterfactual": {
+            "distance": 0.0114,
+            "changed_features": 3,
+            "steps": [
+              {
+                "activity": "ACT-E-EX009",
+                "skill": "loops",
+                "scores": [
+                  1,
+                  1
+                ],
+                "title": "Trace a for Loop"
+              }
+            ]
+          },
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX012",
+        "title": "Loop with a Break",
+        "action_type": "exercise",
+        "skill_id": "loops",
+        "difficulty": 3,
+        "forced": false,
+        "repeat": false,
+        "reward": 0.9897435897435903,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_removed_higher_q_action",
+          "source_label": "rules removed a higher-valued activity",
+          "applicable": false,
+          "summary": "The learning rules restricted the eligible activities before the table was read, and Loop with a Break was the best of the remaining ones. These are model explanations, not causal claims.",
+          "margin": 0.056316473861182104,
+          "attributions": {
+            "mastery": -0.053745387680049946,
+            "evidence": -0.053745387680049946,
+            "recent_trend": 0.0,
+            "budget": 0.21755263690133195,
+            "repetition": -0.053745387680049946,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "budget",
+            "evidence"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 3,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 24,
+      "attempts_remaining": 31,
+      "mastery": {
+        "variables_types": 0.8333333333333334,
+        "conditionals": 0.9333333333333333,
+        "loops": 0.6153846153846154
+      },
+      "simulator_action": "ACT-E-EX003",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": false,
+        "reward": -0.1,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "no_witness",
+          "sentence": "The Assessor chose to continue learning. No practice outcome within 3 more attempts would change this choice (hypothetical scores tested).",
+          "why_not": "The learned values favour continue learning (continue 2.838, final -2.080). Every tested practice outcome kept the same decision.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 414,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX003",
+        "title": "Boolean Values",
+        "action_type": "exercise",
+        "skill_id": "variables_types",
+        "difficulty": 1,
+        "forced": false,
+        "repeat": false,
+        "reward": 3.502564102564102,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_removed_higher_q_action",
+          "source_label": "rules removed a higher-valued activity",
+          "applicable": false,
+          "summary": "The learning rules restricted the eligible activities before the table was read, and Boolean Values was the best of the remaining ones. These are model explanations, not causal claims.",
+          "margin": 0.25690206232662716,
+          "attributions": {
+            "mastery": 0.10720170605784726,
+            "evidence": 0.10720170605784726,
+            "recent_trend": 0.0,
+            "budget": -0.06470305584691463,
+            "repetition": 0.10720170605784726,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "evidence",
+            "mastery"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 2,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 25,
+      "attempts_remaining": 30,
+      "mastery": {
+        "variables_types": 0.8461538461538461,
+        "conditionals": 0.9333333333333333,
+        "loops": 0.6153846153846154
+      },
+      "simulator_action": "ACT-E-EX001",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": false,
+        "reward": -0.2,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "no_witness",
+          "sentence": "The Assessor chose to continue learning. No practice outcome within 3 more attempts would change this choice (hypothetical scores tested).",
+          "why_not": "The learned values favour continue learning (continue 2.838, final -2.080). Every tested practice outcome kept the same decision.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 414,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX001",
+        "title": "Identify the Data Type",
+        "action_type": "exercise",
+        "skill_id": "variables_types",
+        "difficulty": 1,
+        "forced": true,
+        "repeat": false,
+        "reward": 0.0,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_only_one_action",
+          "source_label": "only one eligible activity",
+          "applicable": false,
+          "summary": "Identify the Data Type was the only eligible learning activity, so the learning rules decided this step and the learned table was not consulted. No feature attribution applies.",
+          "margin": 0.0,
+          "attributions": {},
+          "top_features": [],
+          "sparsity_sentence": null,
+          "eligible_activities": 1,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 26,
+      "attempts_remaining": 28,
+      "mastery": {
+        "variables_types": 0.8666666666666667,
+        "conditionals": 0.9333333333333333,
+        "loops": 0.6153846153846154
+      },
+      "simulator_action": "ACT-E-EX011",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": false,
+        "reward": -0.1,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "no_witness",
+          "sentence": "The Assessor chose to continue learning. No practice outcome within 3 more attempts would change this choice (hypothetical scores tested).",
+          "why_not": "The learned values favour continue learning (continue 2.838, final -2.080). Every tested practice outcome kept the same decision.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": null,
+          "counterfactuals_found": 0,
+          "outcomes_examined": 414,
+          "top_counterfactual": null,
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX011",
+        "title": "Count Loop Iterations",
+        "action_type": "exercise",
+        "skill_id": "loops",
+        "difficulty": 1,
+        "forced": false,
+        "repeat": true,
+        "reward": -0.6302197802197801,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_removed_higher_q_action",
+          "source_label": "rules removed a higher-valued activity",
+          "applicable": false,
+          "summary": "The learning rules restricted the eligible activities before the table was read, and Count Loop Iterations was the best of the remaining ones. These are model explanations, not causal claims.",
+          "margin": 0.02709595751578253,
+          "attributions": {
+            "mastery": 0.009031985838594178,
+            "evidence": 0.009031985838594178,
+            "recent_trend": 0.0,
+            "budget": 0.0,
+            "repetition": 0.009031985838594178,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "evidence",
+            "mastery"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 4,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 27,
+      "attempts_remaining": 27,
+      "mastery": {
+        "variables_types": 0.8666666666666667,
+        "conditionals": 0.9333333333333333,
+        "loops": 0.6428571428571429
+      },
+      "simulator_action": "ACT-E-EX012",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": false,
+        "reward": -0.1,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "flipped",
+          "sentence": "The Assessor chose to continue learning. It would take the final instead after three more correct answers in loops (hypothetical scores).",
+          "why_not": "The learned values favour continue learning (continue 2.838, final -2.080). After additional practice (3/3 correct in loops), the same policy would take the final with 24 learning attempts left.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": "three more correct answers in loops",
+          "counterfactuals_found": 1,
+          "outcomes_examined": 414,
+          "top_counterfactual": {
+            "distance": 0.0663,
+            "changed_features": 4,
+            "steps": [
+              {
+                "activity": "ACT-E-EX009",
+                "skill": "loops",
+                "scores": [
+                  1,
+                  1
+                ],
+                "title": "Trace a for Loop"
+              },
+              {
+                "activity": "ACT-E-EX011",
+                "skill": "loops",
+                "scores": [
+                  1
+                ],
+                "title": "Count Loop Iterations"
+              }
+            ]
+          },
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX012",
+        "title": "Loop with a Break",
+        "action_type": "exercise",
+        "skill_id": "loops",
+        "difficulty": 3,
+        "forced": false,
+        "repeat": true,
+        "reward": -0.6595238095238102,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_removed_higher_q_action",
+          "source_label": "rules removed a higher-valued activity",
+          "applicable": false,
+          "summary": "The learning rules restricted the eligible activities before the table was read, and Loop with a Break was the best of the remaining ones. These are model explanations, not causal claims.",
+          "margin": 0.03519666017602008,
+          "attributions": {
+            "mastery": 0.01173222005867336,
+            "evidence": 0.01173222005867336,
+            "recent_trend": 0.0,
+            "budget": 0.0,
+            "repetition": 0.01173222005867336,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "evidence",
+            "mastery"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 3,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 28,
+      "attempts_remaining": 26,
+      "mastery": {
+        "variables_types": 0.8666666666666667,
+        "conditionals": 0.9333333333333333,
+        "loops": 0.6666666666666666
+      },
+      "simulator_action": "ACT-E-EX009",
+      "assessor": {
+        "action": "CONTINUE",
+        "forced": false,
+        "reward": -0.2,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "flipped",
+          "sentence": "The Assessor chose to continue learning. It would take the final instead after two more correct answers in loops (hypothetical scores).",
+          "why_not": "The learned values favour continue learning (continue 2.838, final -2.080). After additional practice (2/2 correct in loops), the same policy would take the final with 24 learning attempts left.",
+          "alternative_action": "TAKE_FINAL",
+          "smallest_change": "two more correct answers in loops",
+          "counterfactuals_found": 3,
+          "outcomes_examined": 414,
+          "top_counterfactual": {
+            "distance": 0.0106,
+            "changed_features": 3,
+            "steps": [
+              {
+                "activity": "ACT-E-EX009",
+                "skill": "loops",
+                "scores": [
+                  1,
+                  1
+                ],
+                "title": "Trace a for Loop"
+              }
+            ]
+          },
+          "boundary_warning": null
+        }
+      },
+      "tutor": {
+        "action": "ACT-E-EX009",
+        "title": "Trace a for Loop",
+        "action_type": "exercise",
+        "skill_id": "loops",
+        "difficulty": 2,
+        "forced": false,
+        "repeat": true,
+        "reward": -0.6362745098039209,
+        "explanation": {
+          "method": "feature_importance",
+          "available": true,
+          "decision_source": "mask_removed_higher_q_action",
+          "source_label": "rules removed a higher-valued activity",
+          "applicable": false,
+          "summary": "The learning rules restricted the eligible activities before the table was read, and Trace a for Loop was the best of the remaining ones. These are model explanations, not causal claims.",
+          "margin": 0.1836890491714933,
+          "attributions": {
+            "mastery": 0.06122968305716443,
+            "evidence": 0.06122968305716443,
+            "recent_trend": 0.0,
+            "budget": 0.0,
+            "repetition": 0.06122968305716443,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "top_features": [
+            "evidence",
+            "mastery"
+          ],
+          "sparsity_sentence": null,
+          "eligible_activities": 2,
+          "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator."
+        }
+      }
+    },
+    {
+      "step": 29,
+      "attempts_remaining": 24,
+      "mastery": {
+        "variables_types": 0.8666666666666667,
+        "conditionals": 0.9333333333333333,
+        "loops": 0.7058823529411765
+      },
+      "simulator_action": "FINAL001",
+      "assessor": {
+        "action": "TAKE_FINAL",
+        "forced": false,
+        "reward": 8.0,
+        "explanation": {
+          "method": "counterfactual",
+          "status": "flipped",
+          "sentence": "The Assessor chose to take the final. It would continue learning instead after one more wrong answer in loops (hypothetical scores).",
+          "why_not": "The learned values favour take the final (continue 4.110, final 7.402). After additional practice (0/1 correct in loops), the same policy would continue learning with 23 learning attempts left.",
+          "alternative_action": "CONTINUE",
+          "smallest_change": "one more wrong answer in loops",
+          "counterfactuals_found": 3,
+          "outcomes_examined": 414,
+          "top_counterfactual": {
+            "distance": 0.0573,
+            "changed_features": 4,
+            "steps": [
+              {
+                "activity": "ACT-E-EX011",
+                "skill": "loops",
+                "scores": [
+                  0
+                ],
+                "title": "Count Loop Iterations"
+              }
+            ]
+          },
+          "boundary_warning": null
+        }
+      },
+      "tutor": null
+    }
+  ]
+}

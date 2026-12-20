@@ -1,4 +1,5 @@
 """Home page entry point for the Personalized Learning System."""
+
 from __future__ import annotations
 
 import html
@@ -24,6 +25,7 @@ from app.ui.theme import (  # noqa: E402
     render_section_header,
     status_badge_html,
 )
+from src.content.settings import curriculum_settings
 from src.api import (  # noqa: E402
     check_eligibility,
     get_exercises,
@@ -48,9 +50,9 @@ from src.common.constants import (  # noqa: E402
     MASTERY_THRESHOLD_WEAK,
     MAX_LEARNING_ACTIVITY_ATTEMPTS,
     MINIMUM_PRACTICE_PER_SKILL,
-    PREREQUISITES,
     PREREQUISITE_MASTERY_THRESHOLD,
 )
+from src.learner.state import final_completed  # noqa: E402
 from src.rl import load_policy_safely, recommend_next_activity  # noqa: E402
 from src.rl.policy import DEFAULT_POLICY_PATH  # noqa: E402
 
@@ -73,7 +75,11 @@ def show_progress_demo() -> None:
 def _final_status_label(summary: dict) -> str:
     final = summary.get("final_assessment")
     if final:
-        mode_name = "Exit Eval" if final.get("mode") == "exit_evaluation" else "Official Final"
+        mode_name = (
+            "Exit evaluation"
+            if final.get("mode") == "exit_evaluation"
+            else "Official Final"
+        )
         outcome = "Passed" if final.get("passed") else "Not Passed"
         return f"{mode_name}: {outcome} ({final.get('percentage', 0.0):.1f}%)"
     if summary.get("final_unlocked"):
@@ -115,41 +121,148 @@ def main() -> None:
     exercises = snapshot["exercises"]
     outcome = snapshot["learning_outcome"]
 
-    # Section 1 — Hero Section
+    # Section 1 — Header and destinations
     domain_name = outcome.get("domain", "Python Fundamentals")
     st.markdown(
         f"""
-        <div class="pls-hero">
-            <div class="pls-hero-eyebrow">{html.escape(domain_name)} · Adaptive Q-learning recommendations</div>
-            <h1 class="pls-hero-title">Personalized Learning Path Recommendation</h1>
-            <p class="pls-hero-subtitle">
-                Through Adaptive Decision-Making — an interactive curriculum, diagnostic &amp; practice
-                scoring engine, Bayesian skill-mastery tracker, knowledge-gap analyzer, and
-                prerequisite-aware progress system.
-            </p>
+        <div class="pls-head">
+            <div class="pls-title">Personalized learning path</div>
+            <div class="pls-subtitle">
+                {html.escape(domain_name)}: a diagnostic, lessons and practice chosen one at a time by a trained
+                reinforcement-learning policy, then a final assessment. Pick where to go.
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    nav_col0, nav_col1, nav_col2, nav_col3, _ = st.columns([1.5, 1.4, 1.4, 1.5, 0.6])
-    with nav_col0:
-        if st.button("Start Learning", type="primary", width="stretch", key="hero_start_learning"):
-            st.switch_page("pages/student_app.py")
-    with nav_col3:
-        if st.button("Results & Demo", width="stretch", key="hero_results_demo"):
-            st.switch_page("pages/results_and_demo.py")
-    with nav_col1:
-        if st.button("Start Assessment", width="stretch", key="hero_start_assessment"):
-            st.switch_page("pages/assessment_demo.py")
-    with nav_col2:
-        if st.button("View My Progress", width="stretch", key="hero_view_progress"):
-            st.switch_page("pages/progress_dashboard.py")
+    def destination(col, title, text, label, key, page, primary=False):
+        with col.container(border=True):
+            st.markdown(
+                f'<div class="pls-dest-title">{html.escape(title)}</div>'
+                f'<div class="pls-dest-text">{html.escape(text)}</div>',
+                unsafe_allow_html=True,
+            )
+            if st.button(label, type="primary" if primary else "secondary", width="stretch", key=key):
+                st.switch_page(page)
+
+    st.markdown('<div class="pls-group-label">For learners</div>', unsafe_allow_html=True)
+    nav_col0, nav_col1, nav_col2 = st.columns(3)
+    destination(nav_col0, "Learn", "Choose a goal, take the diagnostic and follow the recommended activities to the final.",
+                "Start Learning", "hero_start_learning", "pages/student_app.py", primary=True)
+    destination(nav_col1, "Assessments", "Open any lesson, exercise or assessment directly and see how it is scored.",
+                "Start Assessment", "hero_start_assessment", "pages/assessment_demo.py")
+    destination(nav_col2, "Progress", "Mastery per skill, completed work, knowledge gaps and the attempt budget.",
+                "View My Progress", "hero_view_progress", "pages/progress_dashboard.py")
+    st.markdown('<div class="pls-group-label">Results</div>', unsafe_allow_html=True)
+    res_col0, res_col1, res_col2 = st.columns(3)
+    destination(res_col0, "Phase 1 results", "The single-agent policy against baselines, and two learners side by side.",
+                "Results & Demo", "hero_results_demo", "pages/results_and_demo.py")
+    destination(res_col1, "Phase 2: two agents", "Assessor and Tutor guide one learner step by step, with an explanation for each decision.",
+                "Phase 2: Two-Agent Demo", "hero_multiagent_demo", "pages/multiagent_demo.py")
+    destination(res_col2, "Phase 2 results", "Q-learning, SARSA and DQN against rules and the Phase 1 agent on 900 learners.",
+                "Phase 2: Results", "hero_phase2_results", "pages/phase2_results.py")
+
+    # Section 6 — Current Learner Overview
+    render_section_header(
+        f"Learner {summary['learner_id']}",
+        f"Where the selected learner stands ({snapshot['source_label']}). Change the learner in the sidebar.",
+    )
+    if (
+        not summary.get("overall_mastery_has_evidence")
+        and summary.get("completed_activities", 0) == 0
+    ):
+        render_empty_state(
+            f"{summary['learner_id']} has not started yet",
+            "No mastery evidence or completed activities recorded yet. Open Assessment & Scoring Demo to begin with DIAG001 or Lesson 1.",
+        )
+
+    overall_display = (
+        f"{summary['evidence_based_overall_mastery'] * 100:.1f}%"
+        if summary.get("overall_mastery_has_evidence")
+        else "Not yet assessed"
+    )
+    budget = summary["activity_budget"]
+    render_kpi_grid(
+        [
+            {
+                "label": "Learner ID",
+                "value": summary["learner_id"],
+                "sub": snapshot["source_label"],
+            },
+            {
+                "label": "Learning Status",
+                "value": summary["learning_status"].title(),
+                "sub": f"Schema v{summary.get('schema_version', '1.3.0')}",
+            },
+            {
+                "label": "Overall Mastery",
+                "value": overall_display,
+                "sub": "Evidenced skills mean",
+            },
+            {
+                "label": "Final Assessment",
+                "value": _final_status_label(summary),
+                "sub": f"Pass >= {int(FINAL_PASS_THRESHOLD * 100)}%",
+            },
+            {
+                "label": "Completed Lessons",
+                "value": f"{summary['completed_lessons']} / {summary['total_lessons']}",
+            },
+            {
+                "label": "Completed Exercises",
+                "value": f"{summary['completed_exercises']} / {summary['total_exercises']}",
+            },
+            {
+                "label": "Attempts Used",
+                "value": f"{budget['used']} / {budget['limit']}",
+            },
+            {
+                "label": "Remaining Budget",
+                "value": budget["remaining"],
+                "sub": "Learning attempts left",
+            },
+        ],
+        columns_per_row=4,
+    )
+
+    # Section 5 — Policy recommendation
+    if final_completed(state):
+        render_section_header("Learning path finished", _final_status_label(summary))
+    else:
+        render_section_header(
+            "Recommended Next Activity",
+            "Selected by the trained Q-learning policy from activities currently allowed by prerequisites and budget.",
+        )
+        if DEFAULT_POLICY_PATH.exists():
+            policy, policy_error = load_policy_safely(DEFAULT_POLICY_PATH)
+            if policy is None:
+                st.error(f"The trained policy could not be loaded: {policy_error}")
+            else:
+                recommendation = recommend_next_activity(state, policy)
+                if recommendation is None:
+                    st.info(
+                        "No learning activity is currently eligible for this learner."
+                    )
+                else:
+                    skill_label = html.escape(recommendation["skill_id"] or "Course")
+                    st.markdown(
+                        f'<div class="pls-card" style="border-left:3px solid {PALETTE["accent"]}">'
+                        f'<div class="pls-card-title">{html.escape(recommendation["title"])}</div>'
+                        f'<div class="pls-card-text"><code>{html.escape(recommendation["action_id"])}</code> '
+                        f'{skill_label}<br/>{html.escape(recommendation["explanation"])}</div></div>',
+                        unsafe_allow_html=True,
+                    )
+        else:
+            st.error(
+                "The trained policy file is missing. Run "
+                "`python scripts/train_rl_policy.py` to generate `outputs/main_policy.json`."
+            )
 
     # Section 2 — Dynamic Curriculum Statistics
     render_section_header(
-        "Curriculum & Assessment Bank",
-        "All counts are loaded dynamically from the validated curriculum and assessment content bank.",
+        "Curriculum",
+        "Loaded from the validated curriculum and assessment content bank.",
     )
     diag_qs = get_student_questions("diagnostic")
     prac_qs = get_student_questions("practice")
@@ -158,17 +271,33 @@ def main() -> None:
         [
             {"label": "Topics", "value": len(topics), "sub": "Related skill modules"},
             {"label": "Lessons", "value": len(lessons), "sub": "Prerequisite-gated"},
-            {"label": "Exercises", "value": len(exercises), "sub": "Tagged practice sets"},
-            {"label": "Diagnostic Questions", "value": len(diag_qs), "sub": "Initial baseline"},
-            {"label": "Practice Questions", "value": len(prac_qs), "sub": "Skill remediation"},
-            {"label": "Final Questions", "value": len(final_qs), "sub": "Outcome evaluation"},
+            {
+                "label": "Exercises",
+                "value": len(exercises),
+                "sub": "Tagged practice sets",
+            },
+            {
+                "label": "Diagnostic Questions",
+                "value": len(diag_qs),
+                "sub": "Initial baseline",
+            },
+            {
+                "label": "Practice Questions",
+                "value": len(prac_qs),
+                "sub": "Skill remediation",
+            },
+            {
+                "label": "Final Questions",
+                "value": len(final_qs),
+                "sub": "Outcome evaluation",
+            },
         ],
-        columns_per_row=3,
+        columns_per_row=6,
     )
 
     # Section 3 — Interactive Curriculum Roadmap
     render_section_header(
-        "Interactive Curriculum Roadmap",
+        "Topics",
         f"Live topic completion, prerequisites, and eligibility for learner {state['learner_id']}.",
     )
     completed_lessons = set(state.get("completed_lessons", []))
@@ -179,25 +308,37 @@ def main() -> None:
     for idx, topic in enumerate(topics, start=1):
         skill_id = topic["skill_id"]
         topic_lessons = [le for le in lessons if le["topic_id"] == topic["topic_id"]]
-        topic_exercises = [ex for ex in exercises if ex["topic_id"] == topic["topic_id"]]
+        topic_exercises = [
+            ex for ex in exercises if ex["topic_id"] == topic["topic_id"]
+        ]
         skill_info = skill_progress_map.get(skill_id, {})
 
-        done_lessons = sum(1 for le in topic_lessons if le["lesson_id"] in completed_lessons)
-        done_exercises = sum(1 for ex in topic_exercises if ex["exercise_id"] in completed_exercises)
+        done_lessons = sum(
+            1 for le in topic_lessons if le["lesson_id"] in completed_lessons
+        )
+        done_exercises = sum(
+            1 for ex in topic_exercises if ex["exercise_id"] in completed_exercises
+        )
         total_items = len(topic_lessons) + len(topic_exercises)
-        completion_pct = ((done_lessons + done_exercises) / total_items * 100.0) if total_items else 0.0
+        completion_pct = (
+            ((done_lessons + done_exercises) / total_items * 100.0)
+            if total_items
+            else 0.0
+        )
 
         any_lesson_eligible = any(
             check_eligibility(
                 {**le, "activity_id": le["lesson_id"], "activity_type": "lesson"},
                 state,
-                PREREQUISITES,
+                curriculum_settings()["prerequisites"],
                 lessons,
                 {},
             )
             for le in topic_lessons
         )
-        topic_completed = total_items > 0 and (done_lessons + done_exercises) == total_items
+        topic_completed = (
+            total_items > 0 and (done_lessons + done_exercises) == total_items
+        )
         badge_label, badge_tone = _topic_status_badge(
             topic_completed, any_lesson_eligible, bool(skill_info.get("has_evidence"))
         )
@@ -217,19 +358,19 @@ def main() -> None:
             <div class="pls-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
                     <div>
-                        <strong style="font-size:1.05rem;color:{PALETTE['primary']};">
-                            {idx:02d}. {html.escape(topic['name'])}
+                        <strong style="font-size:1.05rem;color:{PALETTE["primary"]};">
+                            {idx:02d}. {html.escape(topic["name"])}
                         </strong>
-                        <span style="color:{PALETTE['secondary_text']};font-size:0.85rem;margin-left:0.5rem;">
-                            Difficulty {topic['difficulty']}/{max_topic_diff} · Skill: <code>{html.escape(skill_id)}</code>
+                        <span style="color:{PALETTE["secondary_text"]};font-size:0.85rem;margin-left:0.5rem;">
+                            Difficulty {topic["difficulty"]}/{max_topic_diff} · Skill: <code>{html.escape(skill_id)}</code>
                         </span>
                     </div>
                     <div>{s_badge} {m_badge}</div>
                 </div>
-                <p style="margin:0.45rem 0;color:{PALETTE['secondary_text']};font-size:0.9rem;">
-                    {html.escape(topic['description'])}
+                <p style="margin:0.45rem 0;color:{PALETTE["secondary_text"]};font-size:0.9rem;">
+                    {html.escape(topic["description"])}
                 </p>
-                <div style="font-size:0.84rem;color:{PALETTE['primary_text']};">
+                <div style="font-size:0.84rem;color:{PALETTE["primary_text"]};">
                     <strong>Prerequisites:</strong> {html.escape(prereq_text)} &nbsp;|&nbsp;
                     <strong>Mastery:</strong> {html.escape(mastery_text)} &nbsp;|&nbsp;
                     <strong>Lessons:</strong> {done_lessons}/{len(topic_lessons)} &nbsp;|&nbsp;
@@ -250,12 +391,18 @@ def main() -> None:
                     is_elig = check_eligibility(
                         {**le, "activity_id": lid, "activity_type": "lesson"},
                         state,
-                        PREREQUISITES,
+                        curriculum_settings()["prerequisites"],
                         lessons,
                         {},
                     )
-                    tag = "Completed (Reviewable)" if is_done else ("Available" if is_elig else "Locked")
-                    st.write(f"- **{lid}** — {le['title']} (`Diff {le['difficulty']}`) · *{tag}*")
+                    tag = (
+                        "Completed (Reviewable)"
+                        if is_done
+                        else ("Available" if is_elig else "Locked")
+                    )
+                    st.write(
+                        f"- **{lid}** — {le['title']} (`Diff {le['difficulty']}`) · *{tag}*"
+                    )
             with c_e:
                 st.markdown("**Exercises**")
                 for ex in topic_exercises:
@@ -264,32 +411,40 @@ def main() -> None:
                     is_elig = check_eligibility(
                         {**ex, "activity_id": eid, "activity_type": "practice"},
                         state,
-                        PREREQUISITES,
+                        curriculum_settings()["prerequisites"],
                         lessons,
                         {},
                     )
-                    tag = "Completed (Retakable)" if is_done else ("Available" if is_elig else "Locked (Complete Lesson First)")
-                    st.write(f"- **{eid}** — {ex['title']} (`{len(ex.get('question_ids', []))} Qs`) · *{tag}*")
+                    tag = (
+                        "Completed (Retakable)"
+                        if is_done
+                        else (
+                            "Available" if is_elig else "Locked (Complete Lesson First)"
+                        )
+                    )
+                    st.write(
+                        f"- **{eid}** — {ex['title']} (`{len(ex.get('question_ids', []))} Qs`) · *{tag}*"
+                    )
 
     # Section 4 — Learning Workflow
     render_section_header(
-        "Learning Workflow",
-        "Learner evidence feeds the adaptive recommendation policy and subsequent decisions.",
+        "How a learning path works",
+        "Each answer updates the learner model, and the policy picks the next activity from it.",
     )
     st.markdown(
         """
         <div class="pls-workflow">
-            <div class="pls-workflow-step">1. Diagnostic Assessment</div>
+            <div class="pls-workflow-step">Diagnostic Assessment</div>
             <span class="pls-workflow-arrow">→</span>
-            <div class="pls-workflow-step">2. Learner Modeling</div>
+            <div class="pls-workflow-step">Learner Modeling</div>
             <span class="pls-workflow-arrow">→</span>
-            <div class="pls-workflow-step">3. Lessons</div>
+            <div class="pls-workflow-step">Lessons</div>
             <span class="pls-workflow-arrow">→</span>
-            <div class="pls-workflow-step">4. Practice</div>
+            <div class="pls-workflow-step">Practice</div>
             <span class="pls-workflow-arrow">→</span>
-            <div class="pls-workflow-step">5. Progress Evaluation</div>
+            <div class="pls-workflow-step">Progress Evaluation</div>
             <span class="pls-workflow-arrow">→</span>
-            <div class="pls-workflow-step">6. Final Assessment</div>
+            <div class="pls-workflow-step">Final Assessment</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -300,66 +455,11 @@ def main() -> None:
         "recommendation policy are connected in this application."
     )
 
-    # Section 5 — Policy recommendation
-    render_section_header(
-        "Recommended Next Activity",
-        "Selected by the trained Q-learning policy from activities currently allowed by prerequisites and budget.",
-    )
-    if DEFAULT_POLICY_PATH.exists():
-        policy, policy_error = load_policy_safely(DEFAULT_POLICY_PATH)
-        if policy is None:
-            st.error(f"The trained policy could not be loaded: {policy_error}")
-        else:
-            recommendation = recommend_next_activity(state, policy)
-            if recommendation is None:
-                st.info("No learning activity is currently eligible for this learner.")
-            else:
-                skill_label = html.escape(recommendation["skill_id"] or "Course")
-                st.markdown(
-                    f"**{html.escape(recommendation['title'])}** "
-                    f"(`{html.escape(recommendation['action_id'])}`) · "
-                    f"{skill_label}"
-                )
-                st.caption(recommendation["explanation"])
-    else:
-        st.error(
-            "The trained policy file is missing. Run "
-            "`python scripts/train_rl_policy.py` to generate `outputs/main_policy.json`."
-        )
-
-    # Section 6 — Current Learner Overview
-    render_section_header(
-        "Current Learner Overview",
-        f"Synchronized summary for {summary['learner_id']} ({snapshot['source_label']}).",
-    )
-    if not summary.get("overall_mastery_has_evidence") and summary.get("completed_activities", 0) == 0:
-        render_empty_state(
-            f"{summary['learner_id']} has not started yet",
-            "No mastery evidence or completed activities recorded yet. Open Assessment & Scoring Demo to begin with DIAG001 or Lesson 1.",
-        )
-
-    overall_display = (
-        f"{summary['evidence_based_overall_mastery'] * 100:.1f}%"
-        if summary.get("overall_mastery_has_evidence")
-        else "Not yet assessed"
-    )
-    budget = summary["activity_budget"]
-    render_kpi_grid(
-        [
-            {"label": "Learner ID", "value": summary["learner_id"], "sub": snapshot["source_label"]},
-            {"label": "Learning Status", "value": summary["learning_status"].title(), "sub": f"Schema v{summary.get('schema_version', '1.2.0')}"},
-            {"label": "Overall Mastery", "value": overall_display, "sub": "Evidenced skills mean"},
-            {"label": "Final Assessment", "value": _final_status_label(summary), "sub": f"Pass >= {int(FINAL_PASS_THRESHOLD * 100)}%"},
-            {"label": "Completed Lessons", "value": f"{summary['completed_lessons']} / {summary['total_lessons']}"},
-            {"label": "Completed Exercises", "value": f"{summary['completed_exercises']} / {summary['total_exercises']}"},
-            {"label": "Attempts Used", "value": f"{budget['used']} / {budget['limit']}"},
-            {"label": "Remaining Budget", "value": budget["remaining"], "sub": "Learning attempts left"},
-        ],
-        columns_per_row=4,
-    )
-
     # Section 7 — System Rules (Collapsible Panels)
-    render_section_header("System Rules & Policy Constants", "Retrieved dynamically from curriculum data and constants.")
+    render_section_header(
+        "Rules and settings",
+        "The learning outcome, mastery model and budget rules the app follows.",
+    )
     with st.expander("Learning Outcome (LO-01) & Measurement"):
         st.write(outcome["statement"])
         for b in outcome.get("observable_behaviours", []):
@@ -377,7 +477,9 @@ def main() -> None:
         )
 
     with st.expander("Activity Budget, Final Unlock & Retake Policies"):
-        min_prac = ", ".join(f"`{k}`: {v}" for k, v in MINIMUM_PRACTICE_PER_SKILL.items())
+        min_prac = ", ".join(
+            f"`{k}`: {v}" for k, v in MINIMUM_PRACTICE_PER_SKILL.items()
+        )
         st.markdown(
             f"""
             - **Learning Activity Budget:** `{MAX_LEARNING_ACTIVITY_ATTEMPTS}` counted attempts (first lesson completions + practice attempts/retakes)

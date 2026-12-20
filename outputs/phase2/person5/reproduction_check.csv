@@ -1,0 +1,27 @@
+source,policy,metric,reproduced,reference,match
+Person 4 test_summary.csv,rule_baseline,pass_rate,0.8166666666666667,0.8166666666666667,True
+Person 4 test_summary.csv,rule_baseline,mean_attempts,40.846666666666664,40.846666666666664,True
+Person 4 test_summary.csv,q_learning_default_1200,pass_rate,0.7911111111111111,0.7911111111111111,True
+Person 4 test_summary.csv,q_learning_default_1200,mean_attempts,43.282222222222224,43.282222222222224,True
+Person 4 test_summary.csv,sarsa_default_1200,pass_rate,0.7933333333333333,0.7933333333333333,True
+Person 4 test_summary.csv,sarsa_default_1200,mean_attempts,42.01444444444444,42.01444444444444,True
+Person 4 test_summary.csv,dqn_default_1200,pass_rate,0.7888888888888889,0.7888888888888889,True
+Person 4 test_summary.csv,dqn_default_1200,mean_attempts,37.68222222222222,37.68222222222222,True
+Person 4 test_summary.csv,q_learning_tuned_ql_high_decay_1200,pass_rate,0.8066666666666666,0.8066666666666666,True
+Person 4 test_summary.csv,q_learning_tuned_ql_high_decay_1200,mean_attempts,43.97666666666667,43.97666666666667,True
+Person 4 test_summary.csv,sarsa_tuned_sarsa_low_gamma_1200,pass_rate,0.8255555555555556,0.8255555555555556,True
+Person 4 test_summary.csv,sarsa_tuned_sarsa_low_gamma_1200,mean_attempts,43.836666666666666,43.836666666666666,True
+Person 4 test_summary.csv,dqn_tuned_dqn_lr5e4_1200,pass_rate,0.8122222222222222,0.8122222222222222,True
+Person 4 test_summary.csv,dqn_tuned_dqn_lr5e4_1200,mean_attempts,41.87111111111111,41.87111111111111,True
+Phase 1 outputs/evaluation/summary.csv,single_main_rl,pass_rate,0.77,0.77,True
+Phase 1 outputs/evaluation/summary.csv,single_main_rl,mean_attempts,42.13,42.13,True
+Phase 1 outputs/evaluation/summary.csv,single_main_rl,mean_steps,33.57222222222222,33.57222222222222,True
+Phase 1 outputs/evaluation/summary.csv,single_alternative_rl,pass_rate,0.8055555555555556,0.8055555555555556,True
+Phase 1 outputs/evaluation/summary.csv,single_alternative_rl,mean_attempts,42.40555555555556,42.40555555555556,True
+Phase 1 outputs/evaluation/summary.csv,single_alternative_rl,mean_steps,33.97222222222222,33.97222222222222,True
+Phase 1 outputs/evaluation/summary.csv,single_fixed_sequence,pass_rate,0.6744444444444444,0.6744444444444444,True
+Phase 1 outputs/evaluation/summary.csv,single_fixed_sequence,mean_attempts,35.714444444444446,35.714444444444446,True
+Phase 1 outputs/evaluation/summary.csv,single_fixed_sequence,mean_steps,27.74222222222222,27.74222222222222,True
+Phase 1 outputs/evaluation/summary.csv,single_rule_based,pass_rate,0.6911111111111111,0.6911111111111111,True
+Phase 1 outputs/evaluation/summary.csv,single_rule_based,mean_attempts,40.16444444444444,40.16444444444444,True
+Phase 1 outputs/evaluation/summary.csv,single_rule_based,mean_steps,30.313333333333333,30.313333333333333,True

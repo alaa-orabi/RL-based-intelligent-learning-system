@@ -5,6 +5,7 @@ the answer key). It is used to produce *plain answers* (strings). Answers are
 then scored by Person 1's `score_assessment_by_id`; nothing is executed and
 nothing here is ever placed into an agent observation.
 """
+
 from __future__ import annotations
 
 import math
@@ -20,7 +21,11 @@ from src.simulator.config import (
     SLIP_PROBABILITY,
     DynamicsConfig,
 )
-from src.simulator.profiles import LearnerProfile, sample_true_mastery, validate_true_mastery
+from src.simulator.profiles import (
+    LearnerProfile,
+    sample_true_mastery,
+    validate_true_mastery,
+)
 
 _QUESTION_CACHE: dict = {}
 
@@ -32,11 +37,13 @@ def _internal_questions(assessment_id: str) -> list:
     return _QUESTION_CACHE[assessment_id]
 
 
-def probability_correct(true_mastery: float, difficulty: int, guess: float) -> float:
+def probability_correct(
+    true_mastery: float, difficulty: int, guess: float, slip: float = SLIP_PROBABILITY
+) -> float:
     """Probability that a learner answers one question correctly (assumption A1)."""
     required = REQUIRED_MASTERY_BY_DIFFICULTY[int(difficulty)]
     logistic = 1.0 / (1.0 + math.exp(-ANSWER_STEEPNESS * (true_mastery - required)))
-    return guess + (1.0 - guess - SLIP_PROBABILITY) * logistic
+    return guess + (1.0 - guess - slip) * logistic
 
 
 class SimulatedStudent:
@@ -78,7 +85,12 @@ class SimulatedStudent:
         else:
             guess = OPEN_ANSWER_GUESS_PROBABILITY
         mastery = self._true_mastery[question["skill_id"]]
-        p_correct = probability_correct(mastery, question["difficulty"], guess)
+        p_correct = probability_correct(
+            mastery,
+            question["difficulty"],
+            guess * self.dynamics.guess_scale,
+            self.dynamics.slip,
+        )
         if self._rng.random() < p_correct:
             return question["correct_answer"]
         return self._wrong_answer(question)

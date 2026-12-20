@@ -1,0 +1,14 @@
+{
+  "main": "balanced",
+  "alternative": "efficient",
+  "representative_seed": 1200,
+  "training_seeds": [
+    1200,
+    21200,
+    41200
+  ],
+  "training_episodes": 600,
+  "validation_start": 1200000,
+  "validation_per_profile": 24,
+  "rule": "Highest mean validation completion, then fewer repeats, then fewer attempts. Seed 1200 is fixed before selection."
+}

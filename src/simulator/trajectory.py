@@ -37,6 +37,7 @@ Trajectory schema (version 1.0.0). All fields are plain JSON types.
 no hidden simulator information. `metadata.profile_name` is offline
 bookkeeping (for analysis) and must not be used as a model input.
 """
+
 from __future__ import annotations
 
 from copy import deepcopy
@@ -46,19 +47,51 @@ from pathlib import Path
 from src.simulator.config import SIMULATOR_SCHEMA_VERSION
 from src.simulator.observation import assert_no_hidden_information
 
-CONTRACT_VERSION = "1.2.0"
+from src.common.constants import SCHEMA_VERSION as CONTRACT_VERSION
 
-_REQUIRED_TOP = ("schema_version", "contract_version", "metadata", "initial_observation",
-                 "diagnostic", "steps", "outcome")
-_REQUIRED_STEP = ("step_index", "observation", "action_id", "action_type", "attempts",
-                  "result", "signals", "next_observation", "terminated", "truncated",
-                  "termination_reason")
-_REQUIRED_SIGNALS = ("score", "mastery_before", "mastery_after", "mastery_delta",
-                     "attempts_used_before", "attempts_used_after", "budget_cost",
-                     "newly_completed", "is_retake")
-_REQUIRED_OUTCOME = ("terminated", "truncated", "termination_reason", "num_steps",
-                     "attempts_used", "course_completed", "final_assessment",
-                     "final_mastery_estimates")
+_REQUIRED_TOP = (
+    "schema_version",
+    "contract_version",
+    "metadata",
+    "initial_observation",
+    "diagnostic",
+    "steps",
+    "outcome",
+)
+_REQUIRED_STEP = (
+    "step_index",
+    "observation",
+    "action_id",
+    "action_type",
+    "attempts",
+    "result",
+    "signals",
+    "next_observation",
+    "terminated",
+    "truncated",
+    "termination_reason",
+)
+_REQUIRED_SIGNALS = (
+    "score",
+    "mastery_before",
+    "mastery_after",
+    "mastery_delta",
+    "attempts_used_before",
+    "attempts_used_after",
+    "budget_cost",
+    "newly_completed",
+    "is_retake",
+)
+_REQUIRED_OUTCOME = (
+    "terminated",
+    "truncated",
+    "termination_reason",
+    "num_steps",
+    "attempts_used",
+    "course_completed",
+    "final_assessment",
+    "final_mastery_estimates",
+)
 
 
 class TrajectoryRecorder:
@@ -100,7 +133,7 @@ def validate_trajectory(trajectory: dict) -> None:
     for key in _REQUIRED_TOP:
         if key not in trajectory:
             raise ValueError(f"Trajectory is missing field: {key}")
-    if trajectory["schema_version"] != SIMULATOR_SCHEMA_VERSION:
+    if trajectory["schema_version"] not in (SIMULATOR_SCHEMA_VERSION, "1.0.0"):
         raise ValueError("Unsupported trajectory schema_version")
     if trajectory["outcome"] is None:
         raise ValueError("Trajectory is not finished (outcome is None)")
@@ -121,14 +154,22 @@ def validate_trajectory(trajectory: dict) -> None:
             if key not in step["signals"]:
                 raise ValueError(f"Step {index} signals are missing field: {key}")
         if step["observation"] != previous_next:
-            raise ValueError(f"Step {index} observation does not match the previous next_observation")
+            raise ValueError(
+                f"Step {index} observation does not match the previous next_observation"
+            )
         if step["action_id"] not in step["observation"]["eligible_actions"]:
             raise ValueError(f"Step {index} action was not eligible")
         previous_next = step["next_observation"]
     # Agent-visible parts must be free of hidden information.
     assert_no_hidden_information(trajectory["initial_observation"])
     for step in steps:
-        for part in ("observation", "attempts", "result", "signals", "next_observation"):
+        for part in (
+            "observation",
+            "attempts",
+            "result",
+            "signals",
+            "next_observation",
+        ):
             assert_no_hidden_information(step[part])
 
 

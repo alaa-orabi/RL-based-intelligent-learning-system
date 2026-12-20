@@ -6,12 +6,13 @@ in one place. None of these values exist in the Person 1 / Person 2 contract.
 
 Nothing here is visible to the RL agent.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
 
 # Version of the trajectory / observation format produced by this package.
-SIMULATOR_SCHEMA_VERSION = "1.0.0"
+SIMULATOR_SCHEMA_VERSION = "1.1.0"
 
 # --- Action identifiers -------------------------------------------------------
 # RL activity IDs are defined by integration_contract.md section 18.
@@ -54,6 +55,8 @@ class DynamicsConfig:
     enabled: bool = True
     lesson_gain: float = 0.25
     practice_gain: float = 0.05
+    slip: float = SLIP_PROBABILITY
+    guess_scale: float = 1.0
 
 
 DEFAULT_DYNAMICS = DynamicsConfig()

@@ -1,0 +1,51 @@
+{
+  "schema": "person4-delivery-manifest/1",
+  "training_script": "scripts/train_multiagent.py",
+  "configuration": "outputs/phase2/person4/training_config.json",
+  "shared_config_source": "configs/joint_training_config.json",
+  "best_config": "outputs/phase2/person4/best_config.json",
+  "policies_dir": "outputs/phase2/person4/policies",
+  "learning_curves_csv": "outputs/phase2/person4/learning_curves.csv",
+  "learning_curves_long_csv": "outputs/phase2/person4/learning_curves_long.csv",
+  "learning_curves_png": "outputs/phase2/person4/learning_curves.png",
+  "convergence_summary_csv": "outputs/phase2/person4/convergence_summary.csv",
+  "interaction_log_jsonl": "outputs/phase2/person4/interaction_log.jsonl",
+  "interaction_log_summary_json": "outputs/phase2/person4/interaction_log_summary.json",
+  "tuning_results_csv": "outputs/phase2/person4/tuning_results.csv",
+  "tuning_comparison_png": "outputs/phase2/person4/tuning_comparison.png",
+  "test_episodes_csv": "outputs/phase2/person4/test_episodes.csv",
+  "test_summary_csv": "outputs/phase2/person4/test_summary.csv",
+  "paired_comparisons_csv": "outputs/phase2/person4/paired_comparisons.csv",
+  "algorithm_comparison_png": "outputs/phase2/person4/algorithm_comparison.png",
+  "delivered_to": {
+    "person_1": [
+      "policies",
+      "learning_curves",
+      "training_config"
+    ],
+    "person_2": [
+      "policies",
+      "learning_curves",
+      "interaction_log"
+    ],
+    "person_5": [
+      "policies",
+      "learning_curves",
+      "test_episodes",
+      "test_summary",
+      "paired_comparisons"
+    ],
+    "person_6": [
+      "policies",
+      "learning_curves",
+      "interaction_log",
+      "algorithm_comparison_png"
+    ],
+    "whole_team": [
+      "scripts/train_multiagent.py",
+      "configs/joint_training_config.json",
+      "training_config.json"
+    ]
+  },
+  "note": "All results come from a simulator, not real students."
+}

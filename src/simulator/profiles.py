@@ -8,6 +8,7 @@ different learners of the same ability level.
 The numbers below are ASSUMPTIONS (A3) chosen so that the three profiles are
 clearly different; they are not project rules and need team confirmation.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -60,7 +61,13 @@ PROFILES: dict = {
     ),
 }
 
-PROFILE_NAMES = tuple(PROFILES)
+PROFILE_NAMES = tuple(PROFILES)  # Training distribution stays fixed.
+PROFILES["uneven"] = LearnerProfile(
+    "uneven",
+    {"variables_types": 0.91, "conditionals": 0.16, "loops": 0.80},
+    0.85,
+    "Held-out stress profile with nonmonotonic starting strengths.",
+)
 
 
 def get_profile(name: str) -> LearnerProfile:

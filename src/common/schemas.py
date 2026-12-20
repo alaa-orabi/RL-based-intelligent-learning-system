@@ -2,12 +2,12 @@
 
 TypedDict / dataclass definitions used by the implemented scoring,
 learner-state, eligibility, persistence, feedback, and progress modules.
-Contract version 1.2.0.
+Contract version 1.3.0.
 
-Conventions (contract v1.2.0):
+Conventions (contract v1.3.0):
 - Scores are normalized 0.0-1.0 internally; percentages 0-100 are display only.
 - mastery_status is Optional[str]: None when has_evidence is False.
-- Every public state/result object carries schema_version "1.2.0".
+- Every public state/result object carries schema_version "1.3.0".
 - Student-facing question views NEVER contain correct_answer or explanation.
 """
 
@@ -16,10 +16,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Literal, Optional, TypedDict
 
-SCHEMA_VERSION = "1.2.0"
+SCHEMA_VERSION = "1.3.0"
 
-ActivityType = Literal["lesson", "exercise", "diagnostic", "practice", "final"]
-AssessmentType = Literal["diagnostic", "practice", "final"]
+ActivityType = Literal[
+    "lesson", "exercise", "diagnostic", "practice", "final", "challenge", "checkpoint"
+]
+AssessmentType = Literal["diagnostic", "practice", "final", "challenge", "checkpoint"]
 QuestionType = Literal["mcq", "numeric", "code_trace"]
 MasteryStatus = Literal["Weak", "Developing", "Proficient", "Mastered"]
 FeedbackMode = Literal["aggregate_only", "full"]
@@ -76,6 +78,7 @@ class Question(TypedDict, total=False):
     skill_id: str
     difficulty: int
     question_type: QuestionType
+    output_type: Literal["text", "number"]  # code-trace answer key only
     question_text: str
     code: str
     options: list[str]
@@ -137,6 +140,11 @@ class LearnerState(TypedDict, total=False):
     assessment_attempts: dict[str, list[str]]
     submission_records: list[dict]
     course_completed: bool
+    goals: list[str]
+    preferences: dict[str, str]
+    onboarding: str
+    educator_audit: list[dict]
+    quality_flags: list[dict]
     persistence: dict
     learning_attempt_count: int
     learning_status: str  # "active" | "terminated"

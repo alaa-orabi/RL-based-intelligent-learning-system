@@ -1,0 +1,8 @@
+setting,role,differs_from_balanced,pilot_states,decisions_changed,share_changed,table_rows,changes_decisions
+balanced,reference,{},224,0,0.0,17,
+early_strict,existing,"{""early_penalty"": 6.0}",224,0,0.0,16,0
+delay_strict,existing,"{""delay_penalty"": 1.5}",224,0,0.0,17,0
+costly_attempts,new,"{""attempt_cost"": 0.5}",224,137,0.6116071428571429,14,1
+harsh_failure,new,"{""final_fail"": -14.0}",224,54,0.24107142857142858,18,1
+small_pass,new,"{""final_pass"": 3.0}",224,37,0.16517857142857142,18,1
+delay_extreme,rejected,"{""delay_penalty"": 5.0}",224,0,0.0,17,0

@@ -1,0 +1,125 @@
+Check of Person 3 documents: HANDOFF_PERSON3_TO_PERSON4.md, MULTIAGENT_ENV.md, PERSON3_DELIVERY.md
+
+== 1. paths mentioned in the documents
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: docs/phase2/HANDOFF_PERSON3_TO_PERSON4.md
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: docs/phase2/MULTIAGENT_ENV.md
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: outputs/phase2/multiagent/demo_summary.json
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: outputs/phase2/multiagent/docs_check.txt  [created by the full evaluation command]
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: outputs/phase2/multiagent/interaction_log.jsonl
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: outputs/phase2/multiagent/pytest_new_tests.txt
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: outputs/phase2/multiagent/trainer_hyperparameters.json
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: outputs/phase2/multiagent_eval/  [created by the full evaluation command]
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: outputs/phase2/multiagent_eval_smoke  [created by the full evaluation command]
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: scripts/_p3_sanity.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: scripts/assessor_harness.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: scripts/check_p3_docs.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: scripts/evaluate_multiagent.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: scripts/print_trainer_hyperparameters.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: scripts/run_multiagent_demo.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: scripts/evaluate_multiagent.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: scripts/print_trainer_hyperparameters.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: scripts/run_multiagent_demo.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: src/agents/tutor_training.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: src/multiagent/__init__.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: src/multiagent/env.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: src/multiagent/loop.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: src/multiagent/metrics.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: src/rl/training.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: tests/test_multiagent_env.py
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: tests/test_multiagent_env.py
+PASS  MULTIAGENT_ENV.md: outputs/phase2/multiagent/docs_check.txt  [created by the full evaluation command]
+PASS  MULTIAGENT_ENV.md: outputs/phase2/multiagent/interaction_log.jsonl
+PASS  MULTIAGENT_ENV.md: outputs/phase2/multiagent/pytest_new_tests.txt
+PASS  MULTIAGENT_ENV.md: outputs/phase2/tutor/policies/baseline_1200.json
+PASS  MULTIAGENT_ENV.md: scripts/assessor_harness.py
+PASS  MULTIAGENT_ENV.md: scripts/check_p3_docs.py
+PASS  MULTIAGENT_ENV.md: scripts/evaluate_multiagent.py
+PASS  MULTIAGENT_ENV.md: scripts/run_multiagent_demo.py
+PASS  MULTIAGENT_ENV.md: src/agents/assessor.py
+PASS  MULTIAGENT_ENV.md: src/agents/tutor.py
+PASS  MULTIAGENT_ENV.md: src/agents/tutor_training.py
+PASS  MULTIAGENT_ENV.md: src/common/constants.py
+PASS  MULTIAGENT_ENV.md: src/multiagent/env.py
+PASS  MULTIAGENT_ENV.md: src/multiagent/loop.py
+PASS  MULTIAGENT_ENV.md: src/multiagent/metrics.py
+PASS  MULTIAGENT_ENV.md: src/simulator/env.py
+PASS  MULTIAGENT_ENV.md: src/simulator/observation.py
+PASS  MULTIAGENT_ENV.md: tests/test_multiagent_env.py
+PASS  PERSON3_DELIVERY.md: docs/phase2/HANDOFF_PERSON3_TO_PERSON4.md
+PASS  PERSON3_DELIVERY.md: docs/phase2/MULTIAGENT_ENV.md
+PASS  PERSON3_DELIVERY.md: docs/phase2/PERSON3_DELIVERY.md
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent/
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent/demo_stdout.txt
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent/demo_summary.json
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent/docs_check.txt  [created by the full evaluation command]
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent/equivalence_count.txt
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent/interaction_log.jsonl
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent/pytest_before_packaging.txt
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent/pytest_new_tests.txt
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent/trainer_hyperparameters.json
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent_eval/  [created by the full evaluation command]
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent_eval_test30/
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent_eval_test30/convergence_by_seed.csv
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent_eval_test30/convergence_summary.csv
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent_eval_test30/episodes.csv
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent_eval_test30/learning_curves.png
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent_eval_test30/paired_comparisons.csv
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent_eval_test30/pass_rate.png
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent_eval_test30/results.md
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent_eval_test30/summary.csv
+PASS  PERSON3_DELIVERY.md: outputs/phase2/multiagent_eval_test30/summary.json
+PASS  PERSON3_DELIVERY.md: outputs/phase2/tutor/training_curves.csv
+PASS  PERSON3_DELIVERY.md: scripts/_p3_sanity.py
+PASS  PERSON3_DELIVERY.md: scripts/assessor_harness.py
+PASS  PERSON3_DELIVERY.md: scripts/check_p3_docs.py
+PASS  PERSON3_DELIVERY.md: scripts/evaluate_multiagent.py
+PASS  PERSON3_DELIVERY.md: scripts/print_trainer_hyperparameters.py
+PASS  PERSON3_DELIVERY.md: scripts/run_multiagent_demo.py
+PASS  PERSON3_DELIVERY.md: scripts/check_p3_docs.py
+PASS  PERSON3_DELIVERY.md: scripts/evaluate_multiagent.py
+PASS  PERSON3_DELIVERY.md: scripts/print_trainer_hyperparameters.py
+PASS  PERSON3_DELIVERY.md: scripts/run_multiagent_demo.py
+PASS  PERSON3_DELIVERY.md: src/agents
+PASS  PERSON3_DELIVERY.md: src/multiagent/__init__.py
+PASS  PERSON3_DELIVERY.md: src/multiagent/env.py
+PASS  PERSON3_DELIVERY.md: src/multiagent/loop.py
+PASS  PERSON3_DELIVERY.md: src/multiagent/metrics.py
+PASS  PERSON3_DELIVERY.md: src/rl
+PASS  PERSON3_DELIVERY.md: src/simulator
+PASS  PERSON3_DELIVERY.md: src/xai
+PASS  PERSON3_DELIVERY.md: tests/test_multiagent_env.py
+PASS  PERSON3_DELIVERY.md: tests/test_multiagent_env.py
+
+== 2. commands in PowerShell blocks (python lines run here with / separators; cwd = project root)
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: cd full_project  [NOT RUN: PowerShell-only line]
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass  [NOT RUN: PowerShell-only line]
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: .\.venv\Scripts\Activate.ps1  [NOT RUN: PowerShell-only line]
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: python scripts\run_multiagent_demo.py  [last line: wrote 183 events to outputs/phase2/multiagent/interaction_log.jsonl]
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: python scripts\print_trainer_hyperparameters.py  [last line: wrote outputs/phase2/multiagent/trainer_hyperparameters.json]
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: python scripts\evaluate_multiagent.py --episodes 3 --policy rule=rule,rule --policy learned=selected,learned --output-dir outputs\phase2\multiagent_eval_smoke  [shrunk to 3 episodes, temp output; last line: wrote /tmp/tmplbm4pozb]
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: python -m pytest tests\test_multiagent_env.py -q  [last line: 19 passed in 9.61s]
+PASS  HANDOFF_PERSON3_TO_PERSON4.md: python -m pytest tests -q  [NOT RUN here (use --full); the suite is run separately]
+PASS  PERSON3_DELIVERY.md: cd full_project  [NOT RUN: PowerShell-only line]
+PASS  PERSON3_DELIVERY.md: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass  [NOT RUN: PowerShell-only line]
+PASS  PERSON3_DELIVERY.md: .\.venv\Scripts\Activate.ps1  [NOT RUN: PowerShell-only line]
+PASS  PERSON3_DELIVERY.md: python -m pytest tests -q  [NOT RUN here (use --full); the suite is run separately]
+PASS  PERSON3_DELIVERY.md: python -m pytest tests\test_multiagent_env.py -q  [last line: 19 passed in 9.54s]
+PASS  PERSON3_DELIVERY.md: python scripts\run_multiagent_demo.py  [last line: wrote 183 events to outputs/phase2/multiagent/interaction_log.jsonl]
+PASS  PERSON3_DELIVERY.md: python scripts\print_trainer_hyperparameters.py  [last line: wrote outputs/phase2/multiagent/trainer_hyperparameters.json]
+PASS  PERSON3_DELIVERY.md: python scripts\evaluate_multiagent.py --episodes 300 --policy rule=rule,rule --policy learned=selected,learned  [shrunk to 3 episodes, temp output; last line: wrote /tmp/tmpnzdiy2wg]
+PASS  PERSON3_DELIVERY.md: python scripts\check_p3_docs.py  [this script itself]
+
+== 3. python code blocks
+PASS  HANDOFF 3.1 + 3.3 blocks run  [example Assessor key: 2,1,1,1,0,1,3,0,0]
+PASS  HANDOFF 3.5 recipe runs with stand-in policies  [{'assessor': 3, 'tutor': 68, 'tutor_bootstrapped': 67}]
+['CONTINUE'] {'agent': 'assessor', 'action': 'CONTINUE'} 1
+PASS  MULTIAGENT_ENV section 12 example runs  [printed above; passed flag of first row: 1]
+
+== 4. factual claims made in the documents
+PASS  the selected learned Assessor table has states with streak above 0  [streak values present: [0, 1, 2]]
+PASS  random.Random.choice on a one-element list consumes randomness (RandomTutor must be called when forced)
+PASS  interaction log events have 14 fields  [14]
+PASS  Assessor harness and shared trainer use different hyperparameters  [values: outputs/phase2/multiagent/trainer_hyperparameters.json]
+PASS  the 'main' baseline Tutor works on the projected observation and matches run_episode  [9 of 9 episodes identical]
+
+ALL CHECKS PASSED

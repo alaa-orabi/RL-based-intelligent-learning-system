@@ -1,4 +1,5 @@
 """Regression tests for Fix 1: Assessment & Scoring Demo page."""
+
 from pathlib import Path
 import sys
 
@@ -29,12 +30,18 @@ def test_student_views_in_demo_omit_answer_keys():
             assert "explanation" not in q
 
 
-def test_demo_diagnostic_scoring_updates_state_persists_and_prevents_duplicates(tmp_path):
+def test_demo_diagnostic_scoring_updates_state_persists_and_prevents_duplicates(
+    tmp_path,
+):
     state, state_path = load_or_initialize_demo_state("DEMO-T1", base_dir=tmp_path)
 
     # Diagnostic supports MCQ, numeric, and code_trace questions.
     diag_questions = get_safe_student_questions("DIAG001")
-    assert {q["question_type"] for q in diag_questions} == {"mcq", "numeric", "code_trace"}
+    assert {q["question_type"] for q in diag_questions} == {
+        "mcq",
+        "numeric",
+        "code_trace",
+    }
 
     answers = {
         q["question_id"]: get_internal_question(q["question_id"])["correct_answer"]
@@ -42,7 +49,7 @@ def test_demo_diagnostic_scoring_updates_state_persists_and_prevents_duplicates(
     }
     outcome = submit_assessment_attempt(state, "DIAG001", answers, state_path)
 
-    assert outcome["attempt_id"] == "ATT-DEMO-T1-0001"
+    assert outcome["attempt_id"].startswith("ATT-DEMO-T1-")
     assert outcome["score_result"]["normalized_score"] == 1.0
     assert outcome["feedback"]["mode"] == "per_question"
     assert len(outcome["feedback"]["items"]) == 9

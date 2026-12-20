@@ -1,0 +1,16 @@
+# Final-stage verification (Python 3.12.3)
+
+$ python -m pytest tests/test_assessor.py tests/test_assessor_final_stage.py -q
+70 passed in 0.64s
+
+$ python -m pytest tests -q
+350 passed in 28.41s
+
+$ python scripts/validate.py
+Valid: True
+
+$ python run_all.py --checks-only
+Static scan: clean (69 Python files in src/ and app/).
+
+$ python scripts/assessor_harness.py examples
+12 recorded examples; 12/12 stable first witnesses; 24/24 witnesses re-verified.

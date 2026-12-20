@@ -1,7 +1,7 @@
 {
   "learners": [
     {
-      "schema_version": "1.2.0",
+      "schema_version": "1.3.0",
       "learner_id": "STU001",
       "curriculum_id": "PYTHON001",
       "skills": {
@@ -47,12 +47,12 @@
       "submission_records": [],
       "course_completed": false,
       "persistence": {
-        "schema_version": "1.2.0",
+        "schema_version": "1.3.0",
         "persisted": false
       }
     },
     {
-      "schema_version": "1.2.0",
+      "schema_version": "1.3.0",
       "learner_id": "STU002",
       "curriculum_id": "PYTHON001",
       "skills": {
@@ -142,7 +142,7 @@
       "terminated_at": null,
       "final_assessment": null,
       "last_activity_at": null,
-      "note": "Weak sample learner for the v1.2.0 weak-learner scenario (30% / 20% / 10% mastery). Mastery values are computed as alpha/(alpha+beta); evidence_count = alpha+beta-2. Sample activity history is aligned to the single-question exercise EX003/PRAC005; mastery values represent preloaded evidence for the weak-learner integration scenario.",
+      "note": "Weak sample learner for the v1.3.0 weak-learner scenario (30% / 20% / 10% mastery). Mastery values are computed as alpha/(alpha+beta); evidence_count = alpha+beta-2. Sample activity history is aligned to the single-question exercise EX003/PRAC005; mastery values represent preloaded evidence for the weak-learner integration scenario.",
       "completed_exercises": [
         "EX003"
       ],
@@ -157,7 +157,7 @@
       "submission_records": [],
       "course_completed": false,
       "persistence": {
-        "schema_version": "1.2.0",
+        "schema_version": "1.3.0",
         "persisted": false
       }
     }

@@ -1,0 +1,4 @@
+900 identical released profile/seed cases per policy, 11 policies/configuration fits, 9900 scored rows.
+All per-fit metrics, sample means and sample SDs independently recalculated.
+9 observed decisions replayed from reset; 18 counterfactual witnesses independently checked for flip, evidence and budget.
+46 contiguous records in the demonstration log. All forced decisions carry zero Assessor reward.

@@ -423,9 +423,16 @@ def _validate_questions(
             elif qtype == "numeric" and valid_ans and not _is_finite_decimal(ans):
                 _err(errors, "INVALID_NUMERIC_ANSWER",
                      f"Numeric question {qid} has non-numeric correct_answer {ans!r}")
-            elif qtype == "code_trace" and not _is_nonempty_str(q.get("code")):
-                _err(errors, "MISSING_FIELD",
-                     f"Code-trace question {qid} must include non-empty code")
+            elif qtype == "code_trace":
+                if not _is_nonempty_str(q.get("code")):
+                    _err(errors, "MISSING_FIELD", f"Code-trace question {qid} must include non-empty code")
+                output_type = q.get("output_type")
+                if output_type not in (None, "text", "number"):
+                    _err(errors, "INVALID_OUTPUT_TYPE", f"Question {qid} has an unknown code-trace output type")
+                elif output_type == "text" and not _is_nonempty_str(ans):
+                    _err(errors, "INVALID_TEXT_ANSWER", f"Question {qid} requires a text answer key")
+                elif output_type == "number" and not _is_finite_decimal(ans):
+                    _err(errors, "INVALID_NUMERIC_ANSWER", f"Question {qid} requires a numeric answer key")
 
             text_key = " ".join(
                 (str(q.get("question_text", "")) + " || "

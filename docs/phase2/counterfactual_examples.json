@@ -1,0 +1,3988 @@
+[
+  {
+    "case": "budget_exhausted_official_final",
+    "profile": "beginner",
+    "seed": 1000000,
+    "policy": "early_strict_1200",
+    "step": 45,
+    "observation_hash": "df351dd55de7b5f35934ec38d18907e82fa71fcaf6c29f0f03b233ae6b7c9411",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.7222222222222222,
+          "evidence_count": 16
+        },
+        "conditionals": {
+          "mastery_estimate": 0.7333333333333333,
+          "evidence_count": 13
+        },
+        "loops": {
+          "mastery_estimate": 0.6578947368421053,
+          "evidence_count": 36
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          1.0
+        ],
+        "loops": [
+          1.0,
+          1.0
+        ]
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 0,
+      "final_eligible": true,
+      "study_available": false,
+      "exit_only": false,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": []
+    },
+    "decision": "TAKE_FINAL",
+    "xai": {
+      "action": "TAKE_FINAL",
+      "alternative_action": "CONTINUE",
+      "reason": "budget_exhausted_official_final",
+      "forced": true,
+      "horizon": 3,
+      "counterfactuals": [],
+      "examined": 0,
+      "boundary_warning": null,
+      "smallest_change": null,
+      "status": "forced",
+      "sentence": "The Assessor must take the final because the learning budget is exhausted and the official final is unlocked.",
+      "why_not": "The action mask offers no alternative because the learning budget is exhausted and the official final is unlocked."
+    }
+  },
+  {
+    "case": "beginner_CONTINUE",
+    "profile": "beginner",
+    "seed": 1000000,
+    "policy": "early_strict_1200",
+    "step": 33,
+    "observation_hash": "68f319ee0bec99c1bd23caf9018df27aa83ef1b6713ca4870cbf4ba122169c76",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.7222222222222222,
+          "evidence_count": 16
+        },
+        "conditionals": {
+          "mastery_estimate": 0.7333333333333333,
+          "evidence_count": 13
+        },
+        "loops": {
+          "mastery_estimate": 0.45,
+          "evidence_count": 18
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          1.0
+        ],
+        "loops": [
+          1.0,
+          1.0
+        ]
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 18,
+      "final_eligible": true,
+      "study_available": true,
+      "exit_only": false,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": [
+        {
+          "skill": "conditionals",
+          "items": 1,
+          "action_id": "ACT-E-EX007"
+        },
+        {
+          "skill": "conditionals",
+          "items": 2,
+          "action_id": "ACT-E-EX005"
+        },
+        {
+          "skill": "loops",
+          "items": 1,
+          "action_id": "ACT-E-EX011"
+        },
+        {
+          "skill": "loops",
+          "items": 2,
+          "action_id": "ACT-E-EX009"
+        },
+        {
+          "skill": "variables_types",
+          "items": 1,
+          "action_id": "ACT-E-EX003"
+        },
+        {
+          "skill": "variables_types",
+          "items": 2,
+          "action_id": "ACT-E-EX001"
+        }
+      ]
+    },
+    "decision": "CONTINUE",
+    "xai": {
+      "action": "CONTINUE",
+      "alternative_action": "TAKE_FINAL",
+      "reason": "policy_choice",
+      "forced": false,
+      "horizon": 3,
+      "counterfactuals": [
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.05791666666666666,
+          "changed_features": 4,
+          "changes": [
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7333333333333333,
+              "to": 0.6875,
+              "scaled": 0.04583333333333328
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.recent_mean",
+              "from": 1.0,
+              "to": 0.5,
+              "scaled": 0.5
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 18,
+              "to": 17,
+              "scaled": 0.016666666666666666
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                0
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.7222222222222222,
+                "evidence_count": 16
+              },
+              "conditionals": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.6875
+              },
+              "loops": {
+                "mastery_estimate": 0.45,
+                "evidence_count": 18
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                1.0,
+                0
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 17,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.06271198830409355,
+          "changed_features": 6,
+          "changes": [
+            {
+              "feature": "variables_types.mastery",
+              "from": 0.7222222222222222,
+              "to": 0.7368421052631579,
+              "scaled": 0.014619883040935644
+            },
+            {
+              "feature": "variables_types.evidence",
+              "from": 16,
+              "to": 17,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7333333333333333,
+              "to": 0.6875,
+              "scaled": 0.04583333333333328
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.recent_mean",
+              "from": 1.0,
+              "to": 0.5,
+              "scaled": 0.5
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 18,
+              "to": 16,
+              "scaled": 0.03333333333333333
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX003",
+              "skill": "variables_types",
+              "scores": [
+                1
+              ]
+            },
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                0
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "evidence_count": 17,
+                "mastery_estimate": 0.7368421052631579
+              },
+              "conditionals": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.6875
+              },
+              "loops": {
+                "mastery_estimate": 0.45,
+                "evidence_count": 18
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1
+              ],
+              "conditionals": [
+                1.0,
+                0
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 16,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.06386904761904762,
+          "changed_features": 6,
+          "changes": [
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7333333333333333,
+              "to": 0.6875,
+              "scaled": 0.04583333333333328
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.recent_mean",
+              "from": 1.0,
+              "to": 0.5,
+              "scaled": 0.5
+            },
+            {
+              "feature": "loops.mastery",
+              "from": 0.45,
+              "to": 0.47619047619047616,
+              "scaled": 0.026190476190476153
+            },
+            {
+              "feature": "loops.evidence",
+              "from": 18,
+              "to": 19,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 18,
+              "to": 16,
+              "scaled": 0.03333333333333333
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                0
+              ]
+            },
+            {
+              "activity": "ACT-E-EX011",
+              "skill": "loops",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.7222222222222222,
+                "evidence_count": 16
+              },
+              "conditionals": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.6875
+              },
+              "loops": {
+                "evidence_count": 19,
+                "mastery_estimate": 0.47619047619047616
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                1.0,
+                0
+              ],
+              "loops": [
+                1.0,
+                1
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 16,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        }
+      ],
+      "examined": 414,
+      "boundary_warning": {
+        "kind": "failed_item_moves_toward_final",
+        "witness_index": 0,
+        "failed_items": 1,
+        "skills_below_threshold": [
+          "conditionals",
+          "loops"
+        ],
+        "skills_short_of_evidence": [],
+        "untried_actions": [
+          "TAKE_FINAL"
+        ],
+        "text": "This switch after a failed item comes from sparse training data around this state; an educator may want to review it."
+      },
+      "smallest_change": "one more wrong answer in conditionals",
+      "status": "flipped",
+      "sentence": "The Assessor chose to continue learning. It would take the final instead after one more wrong answer in conditionals (hypothetical scores). Educator review suggested: the switch after a wrong answer is a boundary of the learned table.",
+      "why_not": "The learned values favour continue learning (continue 1.021, final -2.052). After additional practice (0/1 correct in conditionals), the same policy would take the final with 17 learning attempts left. This switch after a failed item comes from sparse training data around this state; an educator may want to review it."
+    },
+    "guarded_variant": {
+      "decision_on_original": "CONTINUE",
+      "decision_on_flagged_witness": "CONTINUE"
+    }
+  },
+  {
+    "case": "final_locked",
+    "profile": "beginner",
+    "seed": 1000000,
+    "policy": "early_strict_1200",
+    "step": 26,
+    "observation_hash": "a9b85a516580265627fbdf5e54207a422253a32366c4d889e7b007f28f369cd9",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.7222222222222222,
+          "evidence_count": 16
+        },
+        "conditionals": {
+          "mastery_estimate": 0.7333333333333333,
+          "evidence_count": 13
+        },
+        "loops": {
+          "mastery_estimate": 0.16666666666666666,
+          "evidence_count": 10
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          1.0
+        ],
+        "loops": [
+          0.0,
+          0.5
+        ]
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 27,
+      "final_eligible": false,
+      "study_available": true,
+      "exit_only": false,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": [
+        {
+          "skill": "conditionals",
+          "items": 1,
+          "action_id": "ACT-E-EX007"
+        },
+        {
+          "skill": "conditionals",
+          "items": 2,
+          "action_id": "ACT-E-EX005"
+        },
+        {
+          "skill": "loops",
+          "items": 1,
+          "action_id": "ACT-E-EX012"
+        },
+        {
+          "skill": "loops",
+          "items": 2,
+          "action_id": "ACT-E-EX009"
+        },
+        {
+          "skill": "variables_types",
+          "items": 1,
+          "action_id": "ACT-E-EX003"
+        },
+        {
+          "skill": "variables_types",
+          "items": 2,
+          "action_id": "ACT-E-EX001"
+        }
+      ]
+    },
+    "decision": "CONTINUE",
+    "xai": {
+      "action": "CONTINUE",
+      "alternative_action": "TAKE_FINAL",
+      "reason": "final_locked",
+      "forced": true,
+      "horizon": 3,
+      "counterfactuals": [],
+      "examined": 0,
+      "boundary_warning": null,
+      "smallest_change": null,
+      "status": "forced",
+      "sentence": "The Assessor must continue learning because the final is locked by the environment.",
+      "why_not": "The action mask offers no alternative because the final is locked by the environment."
+    }
+  },
+  {
+    "case": "intermediate_CONTINUE",
+    "profile": "intermediate",
+    "seed": 1000000,
+    "policy": "rule",
+    "step": 36,
+    "observation_hash": "337817dbeb921b3901ed40134d18756ffb2a503aef10d97905afaa35167bc3c4",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.8666666666666667,
+          "evidence_count": 13
+        },
+        "conditionals": {
+          "mastery_estimate": 0.7333333333333333,
+          "evidence_count": 13
+        },
+        "loops": {
+          "mastery_estimate": 0.6785714285714286,
+          "evidence_count": 26
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          0.0
+        ],
+        "loops": [
+          1.0,
+          1.0
+        ]
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 13,
+      "final_eligible": true,
+      "study_available": true,
+      "exit_only": false,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": [
+        {
+          "skill": "conditionals",
+          "items": 1,
+          "action_id": "ACT-E-EX007"
+        },
+        {
+          "skill": "conditionals",
+          "items": 2,
+          "action_id": "ACT-E-EX005"
+        },
+        {
+          "skill": "loops",
+          "items": 1,
+          "action_id": "ACT-E-EX011"
+        },
+        {
+          "skill": "loops",
+          "items": 2,
+          "action_id": "ACT-E-EX009"
+        },
+        {
+          "skill": "variables_types",
+          "items": 1,
+          "action_id": "ACT-E-EX003"
+        },
+        {
+          "skill": "variables_types",
+          "items": 2,
+          "action_id": "ACT-E-EX001"
+        }
+      ]
+    },
+    "decision": "CONTINUE",
+    "xai": {
+      "action": "CONTINUE",
+      "alternative_action": "TAKE_FINAL",
+      "reason": "policy_choice",
+      "forced": false,
+      "horizon": 3,
+      "counterfactuals": [
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.008809523809523802,
+          "changed_features": 3,
+          "changes": [
+            {
+              "feature": "loops.mastery",
+              "from": 0.6785714285714286,
+              "to": 0.7,
+              "scaled": 0.021428571428571352
+            },
+            {
+              "feature": "loops.evidence",
+              "from": 26,
+              "to": 28,
+              "scaled": 0.03333333333333333
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 13,
+              "to": 11,
+              "scaled": 0.03333333333333333
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX009",
+              "skill": "loops",
+              "scores": [
+                1,
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.8666666666666667,
+                "evidence_count": 13
+              },
+              "conditionals": {
+                "mastery_estimate": 0.7333333333333333,
+                "evidence_count": 13
+              },
+              "loops": {
+                "evidence_count": 28,
+                "mastery_estimate": 0.7
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                1.0,
+                0.0
+              ],
+              "loops": [
+                1,
+                1
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 11,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.012976190476190466,
+          "changed_features": 5,
+          "changes": [
+            {
+              "feature": "variables_types.mastery",
+              "from": 0.8666666666666667,
+              "to": 0.875,
+              "scaled": 0.008333333333333304
+            },
+            {
+              "feature": "variables_types.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "loops.mastery",
+              "from": 0.6785714285714286,
+              "to": 0.7,
+              "scaled": 0.021428571428571352
+            },
+            {
+              "feature": "loops.evidence",
+              "from": 26,
+              "to": 28,
+              "scaled": 0.03333333333333333
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 13,
+              "to": 10,
+              "scaled": 0.05
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX003",
+              "skill": "variables_types",
+              "scores": [
+                1
+              ]
+            },
+            {
+              "activity": "ACT-E-EX009",
+              "skill": "loops",
+              "scores": [
+                1,
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.875
+              },
+              "conditionals": {
+                "mastery_estimate": 0.7333333333333333,
+                "evidence_count": 13
+              },
+              "loops": {
+                "evidence_count": 28,
+                "mastery_estimate": 0.7
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1
+              ],
+              "conditionals": [
+                1.0,
+                0.0
+              ],
+              "loops": [
+                1,
+                1
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 10,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.013809523809523808,
+          "changed_features": 5,
+          "changes": [
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7333333333333333,
+              "to": 0.75,
+              "scaled": 0.01666666666666672
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "loops.mastery",
+              "from": 0.6785714285714286,
+              "to": 0.7,
+              "scaled": 0.021428571428571352
+            },
+            {
+              "feature": "loops.evidence",
+              "from": 26,
+              "to": 28,
+              "scaled": 0.03333333333333333
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 13,
+              "to": 10,
+              "scaled": 0.05
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                1
+              ]
+            },
+            {
+              "activity": "ACT-E-EX009",
+              "skill": "loops",
+              "scores": [
+                1,
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.8666666666666667,
+                "evidence_count": 13
+              },
+              "conditionals": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.75
+              },
+              "loops": {
+                "evidence_count": 28,
+                "mastery_estimate": 0.7
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                0.0,
+                1
+              ],
+              "loops": [
+                1,
+                1
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 10,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        }
+      ],
+      "examined": 414,
+      "boundary_warning": null,
+      "smallest_change": "two more correct answers in loops",
+      "status": "flipped",
+      "sentence": "The Assessor chose to continue learning. It would take the final instead after two more correct answers in loops (hypothetical scores).",
+      "why_not": "Readiness requires 70% mastery and 4 items in each skill. The remaining gaps are loops 0.679 mastery, 26 evidence items. After additional practice (2/2 correct in loops), the same policy would take the final with 11 learning attempts left."
+    }
+  },
+  {
+    "case": "intermediate_TAKE_FINAL",
+    "profile": "intermediate",
+    "seed": 1000000,
+    "policy": "early_strict_1200",
+    "step": 35,
+    "observation_hash": "950ecf446ad2fdcabf7790e8ee9655a8abdd1c771f04fad04061891903ec835f",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.8666666666666667,
+          "evidence_count": 13
+        },
+        "conditionals": {
+          "mastery_estimate": 0.7333333333333333,
+          "evidence_count": 13
+        },
+        "loops": {
+          "mastery_estimate": 0.6538461538461539,
+          "evidence_count": 24
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          0.0
+        ],
+        "loops": [
+          1.0,
+          1.0
+        ]
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 15,
+      "final_eligible": true,
+      "study_available": true,
+      "exit_only": false,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": [
+        {
+          "skill": "conditionals",
+          "items": 1,
+          "action_id": "ACT-E-EX007"
+        },
+        {
+          "skill": "conditionals",
+          "items": 2,
+          "action_id": "ACT-E-EX005"
+        },
+        {
+          "skill": "loops",
+          "items": 1,
+          "action_id": "ACT-E-EX011"
+        },
+        {
+          "skill": "loops",
+          "items": 2,
+          "action_id": "ACT-E-EX009"
+        },
+        {
+          "skill": "variables_types",
+          "items": 1,
+          "action_id": "ACT-E-EX003"
+        },
+        {
+          "skill": "variables_types",
+          "items": 2,
+          "action_id": "ACT-E-EX001"
+        }
+      ]
+    },
+    "decision": "TAKE_FINAL",
+    "xai": {
+      "action": "TAKE_FINAL",
+      "alternative_action": "CONTINUE",
+      "reason": "policy_choice",
+      "forced": false,
+      "horizon": 3,
+      "counterfactuals": [
+        {
+          "action": "CONTINUE",
+          "distance": 0.016666666666666666,
+          "changed_features": 3,
+          "changes": [
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7333333333333333,
+              "to": 0.6666666666666666,
+              "scaled": 0.06666666666666665
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 16,
+              "scaled": 0.05
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 15,
+              "to": 12,
+              "scaled": 0.05
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX005",
+              "skill": "conditionals",
+              "scores": [
+                0,
+                0
+              ]
+            },
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.8666666666666667,
+                "evidence_count": 13
+              },
+              "conditionals": {
+                "evidence_count": 16,
+                "mastery_estimate": 0.6666666666666666
+              },
+              "loops": {
+                "mastery_estimate": 0.6538461538461539,
+                "evidence_count": 24
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                0,
+                1
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 12,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "CONTINUE",
+          "distance": 0.062083333333333324,
+          "changed_features": 6,
+          "changes": [
+            {
+              "feature": "variables_types.mastery",
+              "from": 0.8666666666666667,
+              "to": 0.875,
+              "scaled": 0.008333333333333304
+            },
+            {
+              "feature": "variables_types.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7333333333333333,
+              "to": 0.6875,
+              "scaled": 0.04583333333333328
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.recent_mean",
+              "from": 0.5,
+              "to": 0.0,
+              "scaled": 0.5
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 15,
+              "to": 13,
+              "scaled": 0.03333333333333333
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX003",
+              "skill": "variables_types",
+              "scores": [
+                1
+              ]
+            },
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                0
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.875
+              },
+              "conditionals": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.6875
+              },
+              "loops": {
+                "mastery_estimate": 0.6538461538461539,
+                "evidence_count": 24
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1
+              ],
+              "conditionals": [
+                0.0,
+                0
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 13,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "CONTINUE",
+          "distance": 0.06253205128205128,
+          "changed_features": 6,
+          "changes": [
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7333333333333333,
+              "to": 0.6875,
+              "scaled": 0.04583333333333328
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.recent_mean",
+              "from": 0.5,
+              "to": 0.0,
+              "scaled": 0.5
+            },
+            {
+              "feature": "loops.mastery",
+              "from": 0.6538461538461539,
+              "to": 0.6666666666666666,
+              "scaled": 0.012820512820512775
+            },
+            {
+              "feature": "loops.evidence",
+              "from": 24,
+              "to": 25,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 15,
+              "to": 13,
+              "scaled": 0.03333333333333333
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                0
+              ]
+            },
+            {
+              "activity": "ACT-E-EX011",
+              "skill": "loops",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.8666666666666667,
+                "evidence_count": 13
+              },
+              "conditionals": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.6875
+              },
+              "loops": {
+                "evidence_count": 25,
+                "mastery_estimate": 0.6666666666666666
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                0.0,
+                0
+              ],
+              "loops": [
+                1.0,
+                1
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 13,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        }
+      ],
+      "examined": 414,
+      "boundary_warning": null,
+      "smallest_change": "one more correct and two more wrong answers in conditionals",
+      "status": "flipped",
+      "sentence": "The Assessor chose to take the final. It would continue learning instead after one more correct and two more wrong answers in conditionals (hypothetical scores).",
+      "why_not": "The learned values favour take the final (continue -0.254, final 1.409). After additional practice (1/3 correct in conditionals), the same policy would continue learning with 12 learning attempts left."
+    }
+  },
+  {
+    "case": "advanced_TAKE_FINAL",
+    "profile": "advanced",
+    "seed": 1000000,
+    "policy": "rule",
+    "step": 24,
+    "observation_hash": "d8c1fa8dc5e3de4f55fa0bd2cfef5bebe174effc66e6b9db01f02a60a4a3407e",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.7692307692307693,
+          "evidence_count": 11
+        },
+        "conditionals": {
+          "mastery_estimate": 0.8666666666666667,
+          "evidence_count": 13
+        },
+        "loops": {
+          "mastery_estimate": 0.7692307692307693,
+          "evidence_count": 11
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          1.0
+        ],
+        "loops": [
+          1.0,
+          1.0
+        ]
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 31,
+      "final_eligible": true,
+      "study_available": true,
+      "exit_only": false,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": [
+        {
+          "skill": "conditionals",
+          "items": 1,
+          "action_id": "ACT-E-EX007"
+        },
+        {
+          "skill": "conditionals",
+          "items": 2,
+          "action_id": "ACT-E-EX005"
+        },
+        {
+          "skill": "loops",
+          "items": 1,
+          "action_id": "ACT-E-EX011"
+        },
+        {
+          "skill": "loops",
+          "items": 2,
+          "action_id": "ACT-E-EX009"
+        },
+        {
+          "skill": "variables_types",
+          "items": 1,
+          "action_id": "ACT-E-EX003"
+        },
+        {
+          "skill": "variables_types",
+          "items": 2,
+          "action_id": "ACT-E-EX001"
+        }
+      ]
+    },
+    "decision": "TAKE_FINAL",
+    "xai": {
+      "action": "TAKE_FINAL",
+      "alternative_action": "CONTINUE",
+      "reason": "policy_choice",
+      "forced": false,
+      "horizon": 3,
+      "counterfactuals": [
+        {
+          "action": "CONTINUE",
+          "distance": 0.06817307692307692,
+          "changed_features": 4,
+          "changes": [
+            {
+              "feature": "variables_types.mastery",
+              "from": 0.7692307692307693,
+              "to": 0.6875,
+              "scaled": 0.08173076923076927
+            },
+            {
+              "feature": "variables_types.evidence",
+              "from": 11,
+              "to": 14,
+              "scaled": 0.05
+            },
+            {
+              "feature": "variables_types.recent_mean",
+              "from": 1.0,
+              "to": 0.5,
+              "scaled": 0.5
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 31,
+              "to": 28,
+              "scaled": 0.05
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX001",
+              "skill": "variables_types",
+              "scores": [
+                0,
+                0
+              ]
+            },
+            {
+              "activity": "ACT-E-EX003",
+              "skill": "variables_types",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.6875
+              },
+              "conditionals": {
+                "mastery_estimate": 0.8666666666666667,
+                "evidence_count": 13
+              },
+              "loops": {
+                "mastery_estimate": 0.7692307692307693,
+                "evidence_count": 11
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                0,
+                1
+              ],
+              "conditionals": [
+                1.0,
+                1.0
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 28,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "CONTINUE",
+          "distance": 0.06817307692307692,
+          "changed_features": 4,
+          "changes": [
+            {
+              "feature": "loops.mastery",
+              "from": 0.7692307692307693,
+              "to": 0.6875,
+              "scaled": 0.08173076923076927
+            },
+            {
+              "feature": "loops.evidence",
+              "from": 11,
+              "to": 14,
+              "scaled": 0.05
+            },
+            {
+              "feature": "loops.recent_mean",
+              "from": 1.0,
+              "to": 0.5,
+              "scaled": 0.5
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 31,
+              "to": 28,
+              "scaled": 0.05
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX009",
+              "skill": "loops",
+              "scores": [
+                0,
+                0
+              ]
+            },
+            {
+              "activity": "ACT-E-EX011",
+              "skill": "loops",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.7692307692307693,
+                "evidence_count": 11
+              },
+              "conditionals": {
+                "mastery_estimate": 0.8666666666666667,
+                "evidence_count": 13
+              },
+              "loops": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.6875
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                1.0,
+                1.0
+              ],
+              "loops": [
+                0,
+                1
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 28,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "CONTINUE",
+          "distance": 0.1210897435897436,
+          "changed_features": 6,
+          "changes": [
+            {
+              "feature": "variables_types.mastery",
+              "from": 0.7692307692307693,
+              "to": 0.6666666666666666,
+              "scaled": 0.10256410256410264
+            },
+            {
+              "feature": "variables_types.evidence",
+              "from": 11,
+              "to": 13,
+              "scaled": 0.03333333333333333
+            },
+            {
+              "feature": "variables_types.recent_mean",
+              "from": 1.0,
+              "to": 0,
+              "scaled": 1.0
+            },
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.8666666666666667,
+              "to": 0.875,
+              "scaled": 0.008333333333333304
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 31,
+              "to": 28,
+              "scaled": 0.05
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX001",
+              "skill": "variables_types",
+              "scores": [
+                0,
+                0
+              ]
+            },
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "evidence_count": 13,
+                "mastery_estimate": 0.6666666666666666
+              },
+              "conditionals": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.875
+              },
+              "loops": {
+                "mastery_estimate": 0.7692307692307693,
+                "evidence_count": 11
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                0,
+                0
+              ],
+              "conditionals": [
+                1.0,
+                1
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 28,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        }
+      ],
+      "examined": 414,
+      "boundary_warning": null,
+      "smallest_change": "one more correct and two more wrong answers in variables and types",
+      "status": "flipped",
+      "sentence": "The Assessor chose to take the final. It would continue learning instead after one more correct and two more wrong answers in variables and types (hypothetical scores).",
+      "why_not": "Every skill meets the mastery and evidence requirements. After additional practice (1/3 correct in variables types), the same policy would continue learning with 28 learning attempts left."
+    }
+  },
+  {
+    "case": "required_exit_evaluation",
+    "profile": "beginner",
+    "seed": 1000001,
+    "policy": "early_strict_1200",
+    "step": 44,
+    "observation_hash": "76c0c9d683a4857bdf65d676c004dda2b0e2192a56ea0758de0f066aad9ed5e6",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.7333333333333333,
+          "evidence_count": 28
+        },
+        "conditionals": {
+          "mastery_estimate": 0.7142857142857143,
+          "evidence_count": 33
+        },
+        "loops": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          1.0
+        ],
+        "loops": []
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 0,
+      "final_eligible": true,
+      "study_available": false,
+      "exit_only": true,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": []
+    },
+    "decision": "TAKE_FINAL",
+    "xai": {
+      "action": "TAKE_FINAL",
+      "alternative_action": "CONTINUE",
+      "reason": "required_exit_evaluation",
+      "forced": true,
+      "horizon": 3,
+      "counterfactuals": [],
+      "examined": 0,
+      "boundary_warning": null,
+      "smallest_change": null,
+      "status": "forced",
+      "sentence": "The Assessor must take the final because only the exit evaluation is available.",
+      "why_not": "The action mask offers no alternative because only the exit evaluation is available."
+    }
+  },
+  {
+    "case": "advanced_CONTINUE",
+    "profile": "advanced",
+    "seed": 1000002,
+    "policy": "early_strict_1200",
+    "step": 26,
+    "observation_hash": "6ad1e32253c2d9b3de53c8bf366adc0e7f1b2e8db94eea4af3a8098fa2970d37",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.9333333333333333,
+          "evidence_count": 13
+        },
+        "conditionals": {
+          "mastery_estimate": 0.8666666666666667,
+          "evidence_count": 13
+        },
+        "loops": {
+          "mastery_estimate": 0.6923076923076923,
+          "evidence_count": 11
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          1.0
+        ],
+        "loops": [
+          1.0,
+          1.0
+        ]
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 28,
+      "final_eligible": true,
+      "study_available": true,
+      "exit_only": false,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": [
+        {
+          "skill": "conditionals",
+          "items": 1,
+          "action_id": "ACT-E-EX007"
+        },
+        {
+          "skill": "conditionals",
+          "items": 2,
+          "action_id": "ACT-E-EX005"
+        },
+        {
+          "skill": "loops",
+          "items": 1,
+          "action_id": "ACT-E-EX011"
+        },
+        {
+          "skill": "loops",
+          "items": 2,
+          "action_id": "ACT-E-EX009"
+        },
+        {
+          "skill": "variables_types",
+          "items": 1,
+          "action_id": "ACT-E-EX003"
+        },
+        {
+          "skill": "variables_types",
+          "items": 2,
+          "action_id": "ACT-E-EX001"
+        }
+      ]
+    },
+    "decision": "CONTINUE",
+    "xai": {
+      "action": "CONTINUE",
+      "alternative_action": "TAKE_FINAL",
+      "reason": "policy_choice",
+      "forced": false,
+      "horizon": 3,
+      "counterfactuals": [
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.005531135531135534,
+          "changed_features": 3,
+          "changes": [
+            {
+              "feature": "loops.mastery",
+              "from": 0.6923076923076923,
+              "to": 0.7142857142857143,
+              "scaled": 0.02197802197802201
+            },
+            {
+              "feature": "loops.evidence",
+              "from": 11,
+              "to": 12,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 28,
+              "to": 27,
+              "scaled": 0.016666666666666666
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX011",
+              "skill": "loops",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.9333333333333333,
+                "evidence_count": 13
+              },
+              "conditionals": {
+                "mastery_estimate": 0.8666666666666667,
+                "evidence_count": 13
+              },
+              "loops": {
+                "evidence_count": 12,
+                "mastery_estimate": 0.7142857142857143
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                1.0,
+                1.0
+              ],
+              "loops": [
+                1.0,
+                1
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 27,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.009281135531135533,
+          "changed_features": 5,
+          "changes": [
+            {
+              "feature": "variables_types.mastery",
+              "from": 0.9333333333333333,
+              "to": 0.9375,
+              "scaled": 0.004166666666666652
+            },
+            {
+              "feature": "variables_types.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "loops.mastery",
+              "from": 0.6923076923076923,
+              "to": 0.7142857142857143,
+              "scaled": 0.02197802197802201
+            },
+            {
+              "feature": "loops.evidence",
+              "from": 11,
+              "to": 12,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 28,
+              "to": 26,
+              "scaled": 0.03333333333333333
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX003",
+              "skill": "variables_types",
+              "scores": [
+                1
+              ]
+            },
+            {
+              "activity": "ACT-E-EX011",
+              "skill": "loops",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.9375
+              },
+              "conditionals": {
+                "mastery_estimate": 0.8666666666666667,
+                "evidence_count": 13
+              },
+              "loops": {
+                "evidence_count": 12,
+                "mastery_estimate": 0.7142857142857143
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1
+              ],
+              "conditionals": [
+                1.0,
+                1.0
+              ],
+              "loops": [
+                1.0,
+                1
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 26,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.009697802197802198,
+          "changed_features": 5,
+          "changes": [
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.8666666666666667,
+              "to": 0.875,
+              "scaled": 0.008333333333333304
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "loops.mastery",
+              "from": 0.6923076923076923,
+              "to": 0.7142857142857143,
+              "scaled": 0.02197802197802201
+            },
+            {
+              "feature": "loops.evidence",
+              "from": 11,
+              "to": 12,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 28,
+              "to": 26,
+              "scaled": 0.03333333333333333
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                1
+              ]
+            },
+            {
+              "activity": "ACT-E-EX011",
+              "skill": "loops",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.9333333333333333,
+                "evidence_count": 13
+              },
+              "conditionals": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.875
+              },
+              "loops": {
+                "evidence_count": 12,
+                "mastery_estimate": 0.7142857142857143
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                1.0,
+                1
+              ],
+              "loops": [
+                1.0,
+                1
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 26,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        }
+      ],
+      "examined": 414,
+      "boundary_warning": null,
+      "smallest_change": "one more correct answer in loops",
+      "status": "flipped",
+      "sentence": "The Assessor chose to continue learning. It would take the final instead after one more correct answer in loops (hypothetical scores).",
+      "why_not": "The learned values favour continue learning (continue 3.005, final -1.496). After additional practice (1/1 correct in loops), the same policy would take the final with 27 learning attempts left."
+    }
+  },
+  {
+    "case": "beginner_TAKE_FINAL",
+    "profile": "beginner",
+    "seed": 1000003,
+    "policy": "rule",
+    "step": 40,
+    "observation_hash": "e7706820d9ec8c75151b0002ea2ef9057513fe068fe4fb03e0f9e0e5f2d7643d",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.7058823529411765,
+          "evidence_count": 15
+        },
+        "conditionals": {
+          "mastery_estimate": 0.7,
+          "evidence_count": 28
+        },
+        "loops": {
+          "mastery_estimate": 0.7058823529411765,
+          "evidence_count": 15
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          1.0
+        ],
+        "loops": [
+          1.0,
+          1.0
+        ]
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 7,
+      "final_eligible": true,
+      "study_available": true,
+      "exit_only": false,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": [
+        {
+          "skill": "conditionals",
+          "items": 1,
+          "action_id": "ACT-E-EX007"
+        },
+        {
+          "skill": "conditionals",
+          "items": 2,
+          "action_id": "ACT-E-EX005"
+        },
+        {
+          "skill": "loops",
+          "items": 1,
+          "action_id": "ACT-E-EX011"
+        },
+        {
+          "skill": "loops",
+          "items": 2,
+          "action_id": "ACT-E-EX009"
+        },
+        {
+          "skill": "variables_types",
+          "items": 1,
+          "action_id": "ACT-E-EX003"
+        },
+        {
+          "skill": "variables_types",
+          "items": 2,
+          "action_id": "ACT-E-EX001"
+        }
+      ]
+    },
+    "decision": "TAKE_FINAL",
+    "xai": {
+      "action": "TAKE_FINAL",
+      "alternative_action": "CONTINUE",
+      "reason": "policy_choice",
+      "forced": false,
+      "horizon": 3,
+      "counterfactuals": [
+        {
+          "action": "CONTINUE",
+          "distance": 0.010303030303030295,
+          "changed_features": 3,
+          "changes": [
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7,
+              "to": 0.696969696969697,
+              "scaled": 0.003030303030302939
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 28,
+              "to": 31,
+              "scaled": 0.05
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 7,
+              "to": 4,
+              "scaled": 0.05
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX005",
+              "skill": "conditionals",
+              "scores": [
+                0,
+                1
+              ]
+            },
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.7058823529411765,
+                "evidence_count": 15
+              },
+              "conditionals": {
+                "evidence_count": 31,
+                "mastery_estimate": 0.696969696969697
+              },
+              "loops": {
+                "mastery_estimate": 0.7058823529411765,
+                "evidence_count": 15
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                1,
+                1
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 4,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "CONTINUE",
+          "distance": 0.05559139784946236,
+          "changed_features": 4,
+          "changes": [
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7,
+              "to": 0.6774193548387096,
+              "scaled": 0.022580645161290325
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 28,
+              "to": 29,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.recent_mean",
+              "from": 1.0,
+              "to": 0.5,
+              "scaled": 0.5
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 7,
+              "to": 6,
+              "scaled": 0.016666666666666666
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                0
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.7058823529411765,
+                "evidence_count": 15
+              },
+              "conditionals": {
+                "evidence_count": 29,
+                "mastery_estimate": 0.6774193548387096
+              },
+              "loops": {
+                "mastery_estimate": 0.7058823529411765,
+                "evidence_count": 15
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                1.0,
+                0
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 6,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 1,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "CONTINUE",
+          "distance": 0.057254901960784324,
+          "changed_features": 4,
+          "changes": [
+            {
+              "feature": "variables_types.mastery",
+              "from": 0.7058823529411765,
+              "to": 0.6666666666666666,
+              "scaled": 0.03921568627450989
+            },
+            {
+              "feature": "variables_types.evidence",
+              "from": 15,
+              "to": 16,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "variables_types.recent_mean",
+              "from": 1.0,
+              "to": 0.5,
+              "scaled": 0.5
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 7,
+              "to": 6,
+              "scaled": 0.016666666666666666
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX003",
+              "skill": "variables_types",
+              "scores": [
+                0
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "evidence_count": 16,
+                "mastery_estimate": 0.6666666666666666
+              },
+              "conditionals": {
+                "mastery_estimate": 0.7,
+                "evidence_count": 28
+              },
+              "loops": {
+                "mastery_estimate": 0.7058823529411765,
+                "evidence_count": 15
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                0
+              ],
+              "conditionals": [
+                1.0,
+                1.0
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 6,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 1,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        }
+      ],
+      "examined": 414,
+      "boundary_warning": null,
+      "smallest_change": "two more correct and one more wrong answers in conditionals",
+      "status": "flipped",
+      "sentence": "The Assessor chose to take the final. It would continue learning instead after two more correct and one more wrong answers in conditionals (hypothetical scores).",
+      "why_not": "Every skill meets the mastery and evidence requirements. After additional practice (2/3 correct in conditionals), the same policy would continue learning with 4 learning attempts left."
+    }
+  },
+  {
+    "case": "boundary_warning_1",
+    "profile": "beginner",
+    "seed": 1000000,
+    "policy": "early_strict_1200",
+    "step": 32,
+    "observation_hash": "4125e5f28f30439044839d4c4c7c517b01d0f759ac829db527cf3814dd9cab89",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.7222222222222222,
+          "evidence_count": 16
+        },
+        "conditionals": {
+          "mastery_estimate": 0.7333333333333333,
+          "evidence_count": 13
+        },
+        "loops": {
+          "mastery_estimate": 0.42105263157894735,
+          "evidence_count": 17
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          1.0
+        ],
+        "loops": [
+          1.0,
+          1.0
+        ]
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 19,
+      "final_eligible": true,
+      "study_available": true,
+      "exit_only": false,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": [
+        {
+          "skill": "conditionals",
+          "items": 1,
+          "action_id": "ACT-E-EX007"
+        },
+        {
+          "skill": "conditionals",
+          "items": 2,
+          "action_id": "ACT-E-EX005"
+        },
+        {
+          "skill": "loops",
+          "items": 1,
+          "action_id": "ACT-E-EX011"
+        },
+        {
+          "skill": "loops",
+          "items": 2,
+          "action_id": "ACT-E-EX009"
+        },
+        {
+          "skill": "variables_types",
+          "items": 1,
+          "action_id": "ACT-E-EX003"
+        },
+        {
+          "skill": "variables_types",
+          "items": 2,
+          "action_id": "ACT-E-EX001"
+        }
+      ]
+    },
+    "decision": "CONTINUE",
+    "xai": {
+      "action": "CONTINUE",
+      "alternative_action": "TAKE_FINAL",
+      "reason": "policy_choice",
+      "forced": false,
+      "horizon": 3,
+      "counterfactuals": [
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.05791666666666666,
+          "changed_features": 4,
+          "changes": [
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7333333333333333,
+              "to": 0.6875,
+              "scaled": 0.04583333333333328
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.recent_mean",
+              "from": 1.0,
+              "to": 0.5,
+              "scaled": 0.5
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 19,
+              "to": 18,
+              "scaled": 0.016666666666666666
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                0
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.7222222222222222,
+                "evidence_count": 16
+              },
+              "conditionals": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.6875
+              },
+              "loops": {
+                "mastery_estimate": 0.42105263157894735,
+                "evidence_count": 17
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                1.0,
+                0
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 18,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.06271198830409355,
+          "changed_features": 6,
+          "changes": [
+            {
+              "feature": "variables_types.mastery",
+              "from": 0.7222222222222222,
+              "to": 0.7368421052631579,
+              "scaled": 0.014619883040935644
+            },
+            {
+              "feature": "variables_types.evidence",
+              "from": 16,
+              "to": 17,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7333333333333333,
+              "to": 0.6875,
+              "scaled": 0.04583333333333328
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.recent_mean",
+              "from": 1.0,
+              "to": 0.5,
+              "scaled": 0.5
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 19,
+              "to": 17,
+              "scaled": 0.03333333333333333
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX003",
+              "skill": "variables_types",
+              "scores": [
+                1
+              ]
+            },
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                0
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "evidence_count": 17,
+                "mastery_estimate": 0.7368421052631579
+              },
+              "conditionals": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.6875
+              },
+              "loops": {
+                "mastery_estimate": 0.42105263157894735,
+                "evidence_count": 17
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1
+              ],
+              "conditionals": [
+                1.0,
+                0
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 17,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.06414473684210527,
+          "changed_features": 6,
+          "changes": [
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7333333333333333,
+              "to": 0.6875,
+              "scaled": 0.04583333333333328
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 14,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "conditionals.recent_mean",
+              "from": 1.0,
+              "to": 0.5,
+              "scaled": 0.5
+            },
+            {
+              "feature": "loops.mastery",
+              "from": 0.42105263157894735,
+              "to": 0.45,
+              "scaled": 0.028947368421052666
+            },
+            {
+              "feature": "loops.evidence",
+              "from": 17,
+              "to": 18,
+              "scaled": 0.016666666666666666
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 19,
+              "to": 17,
+              "scaled": 0.03333333333333333
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                0
+              ]
+            },
+            {
+              "activity": "ACT-E-EX011",
+              "skill": "loops",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.7222222222222222,
+                "evidence_count": 16
+              },
+              "conditionals": {
+                "evidence_count": 14,
+                "mastery_estimate": 0.6875
+              },
+              "loops": {
+                "evidence_count": 18,
+                "mastery_estimate": 0.45
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                1.0,
+                0
+              ],
+              "loops": [
+                1.0,
+                1
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 17,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        }
+      ],
+      "examined": 414,
+      "boundary_warning": {
+        "kind": "failed_item_moves_toward_final",
+        "witness_index": 0,
+        "failed_items": 1,
+        "skills_below_threshold": [
+          "conditionals",
+          "loops"
+        ],
+        "skills_short_of_evidence": [],
+        "untried_actions": [
+          "TAKE_FINAL"
+        ],
+        "text": "This switch after a failed item comes from sparse training data around this state; an educator may want to review it."
+      },
+      "smallest_change": "one more wrong answer in conditionals",
+      "status": "flipped",
+      "sentence": "The Assessor chose to continue learning. It would take the final instead after one more wrong answer in conditionals (hypothetical scores). Educator review suggested: the switch after a wrong answer is a boundary of the learned table.",
+      "why_not": "The learned values favour continue learning (continue 1.021, final -2.052). After additional practice (0/1 correct in conditionals), the same policy would take the final with 18 learning attempts left. This switch after a failed item comes from sparse training data around this state; an educator may want to review it."
+    },
+    "guarded_variant": {
+      "decision_on_original": "CONTINUE",
+      "decision_on_flagged_witness": "CONTINUE"
+    }
+  },
+  {
+    "case": "boundary_warning_2",
+    "profile": "intermediate",
+    "seed": 1000000,
+    "policy": "early_strict_1200",
+    "step": 33,
+    "observation_hash": "073515580810fe5c1bab3e3caaf36ddb9b138aaba20acb58888a573044a22b61",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.8666666666666667,
+          "evidence_count": 13
+        },
+        "conditionals": {
+          "mastery_estimate": 0.7333333333333333,
+          "evidence_count": 13
+        },
+        "loops": {
+          "mastery_estimate": 0.6086956521739131,
+          "evidence_count": 21
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          0.0
+        ],
+        "loops": [
+          1.0,
+          1.0
+        ]
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 18,
+      "final_eligible": true,
+      "study_available": true,
+      "exit_only": false,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": [
+        {
+          "skill": "conditionals",
+          "items": 1,
+          "action_id": "ACT-E-EX007"
+        },
+        {
+          "skill": "conditionals",
+          "items": 2,
+          "action_id": "ACT-E-EX005"
+        },
+        {
+          "skill": "loops",
+          "items": 1,
+          "action_id": "ACT-E-EX011"
+        },
+        {
+          "skill": "loops",
+          "items": 2,
+          "action_id": "ACT-E-EX009"
+        },
+        {
+          "skill": "variables_types",
+          "items": 1,
+          "action_id": "ACT-E-EX003"
+        },
+        {
+          "skill": "variables_types",
+          "items": 2,
+          "action_id": "ACT-E-EX001"
+        }
+      ]
+    },
+    "decision": "CONTINUE",
+    "xai": {
+      "action": "CONTINUE",
+      "alternative_action": "TAKE_FINAL",
+      "reason": "policy_choice",
+      "forced": false,
+      "horizon": 3,
+      "counterfactuals": [
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.010668896321070234,
+          "changed_features": 3,
+          "changes": [
+            {
+              "feature": "loops.mastery",
+              "from": 0.6086956521739131,
+              "to": 0.6153846153846154,
+              "scaled": 0.006688963210702337
+            },
+            {
+              "feature": "loops.evidence",
+              "from": 21,
+              "to": 24,
+              "scaled": 0.05
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 18,
+              "to": 15,
+              "scaled": 0.05
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX009",
+              "skill": "loops",
+              "scores": [
+                0,
+                1
+              ]
+            },
+            {
+              "activity": "ACT-E-EX011",
+              "skill": "loops",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.8666666666666667,
+                "evidence_count": 13
+              },
+              "conditionals": {
+                "mastery_estimate": 0.7333333333333333,
+                "evidence_count": 13
+              },
+              "loops": {
+                "evidence_count": 24,
+                "mastery_estimate": 0.6153846153846154
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                1.0,
+                0.0
+              ],
+              "loops": [
+                1,
+                1
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 15,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.011111111111111108,
+          "changed_features": 3,
+          "changes": [
+            {
+              "feature": "conditionals.mastery",
+              "from": 0.7333333333333333,
+              "to": 0.7222222222222222,
+              "scaled": 0.011111111111111072
+            },
+            {
+              "feature": "conditionals.evidence",
+              "from": 13,
+              "to": 16,
+              "scaled": 0.05
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 18,
+              "to": 15,
+              "scaled": 0.05
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX005",
+              "skill": "conditionals",
+              "scores": [
+                1,
+                0
+              ]
+            },
+            {
+              "activity": "ACT-E-EX007",
+              "skill": "conditionals",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "mastery_estimate": 0.8666666666666667,
+                "evidence_count": 13
+              },
+              "conditionals": {
+                "evidence_count": 16,
+                "mastery_estimate": 0.7222222222222222
+              },
+              "loops": {
+                "mastery_estimate": 0.6086956521739131,
+                "evidence_count": 21
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1.0,
+                1.0
+              ],
+              "conditionals": [
+                0,
+                1
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 15,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        },
+        {
+          "action": "TAKE_FINAL",
+          "distance": 0.012222222222222214,
+          "changed_features": 3,
+          "changes": [
+            {
+              "feature": "variables_types.mastery",
+              "from": 0.8666666666666667,
+              "to": 0.8888888888888888,
+              "scaled": 0.022222222222222143
+            },
+            {
+              "feature": "variables_types.evidence",
+              "from": 13,
+              "to": 16,
+              "scaled": 0.05
+            },
+            {
+              "feature": "attempts_remaining",
+              "from": 18,
+              "to": 15,
+              "scaled": 0.05
+            }
+          ],
+          "steps": [
+            {
+              "activity": "ACT-E-EX001",
+              "skill": "variables_types",
+              "scores": [
+                1,
+                1
+              ]
+            },
+            {
+              "activity": "ACT-E-EX003",
+              "skill": "variables_types",
+              "scores": [
+                1
+              ]
+            }
+          ],
+          "observation": {
+            "schema": "assessor/1",
+            "skills": {
+              "variables_types": {
+                "evidence_count": 16,
+                "mastery_estimate": 0.8888888888888888
+              },
+              "conditionals": {
+                "mastery_estimate": 0.7333333333333333,
+                "evidence_count": 13
+              },
+              "loops": {
+                "mastery_estimate": 0.6086956521739131,
+                "evidence_count": 21
+              }
+            },
+            "recent_scores": {
+              "variables_types": [
+                1,
+                1
+              ],
+              "conditionals": [
+                1.0,
+                0.0
+              ],
+              "loops": [
+                1.0,
+                1.0
+              ]
+            },
+            "mastery_threshold": 0.7,
+            "attempts_remaining": 15,
+            "final_eligible": true,
+            "study_available": true,
+            "exit_only": false,
+            "finished": false,
+            "final_assessment": null,
+            "confident_continues": 0,
+            "practice_options": [
+              {
+                "skill": "conditionals",
+                "items": 1,
+                "action_id": "ACT-E-EX007"
+              },
+              {
+                "skill": "conditionals",
+                "items": 2,
+                "action_id": "ACT-E-EX005"
+              },
+              {
+                "skill": "loops",
+                "items": 1,
+                "action_id": "ACT-E-EX011"
+              },
+              {
+                "skill": "loops",
+                "items": 2,
+                "action_id": "ACT-E-EX009"
+              },
+              {
+                "skill": "variables_types",
+                "items": 1,
+                "action_id": "ACT-E-EX003"
+              },
+              {
+                "skill": "variables_types",
+                "items": 2,
+                "action_id": "ACT-E-EX001"
+              }
+            ]
+          }
+        }
+      ],
+      "examined": 414,
+      "boundary_warning": {
+        "kind": "failed_item_moves_toward_final",
+        "witness_index": 0,
+        "failed_items": 1,
+        "skills_below_threshold": [
+          "loops"
+        ],
+        "skills_short_of_evidence": [],
+        "untried_actions": [],
+        "text": "This switch after a failed item comes from the learned values around this state, which are not monotone in mastery; an educator may want to review it."
+      },
+      "smallest_change": "two more correct and one more wrong answers in loops",
+      "status": "flipped",
+      "sentence": "The Assessor chose to continue learning. It would take the final instead after two more correct and one more wrong answers in loops (hypothetical scores). Educator review suggested: the switch after a wrong answer is a boundary of the learned table.",
+      "why_not": "The learned values favour continue learning (continue 3.005, final -1.496). After additional practice (2/3 correct in loops), the same policy would take the final with 15 learning attempts left. This switch after a failed item comes from the learned values around this state, which are not monotone in mastery; an educator may want to review it."
+    },
+    "guarded_variant": {
+      "decision_on_original": "CONTINUE",
+      "decision_on_flagged_witness": "CONTINUE"
+    }
+  },
+  {
+    "case": "no_witness",
+    "profile": "beginner",
+    "seed": 1000000,
+    "policy": "early_strict_1200",
+    "step": 44,
+    "observation_hash": "a666590735f494ca994b0af070d8a1af4274cf80d182ed59c1daab1c4d505a92",
+    "observation": {
+      "schema": "assessor/1",
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.7222222222222222,
+          "evidence_count": 16
+        },
+        "conditionals": {
+          "mastery_estimate": 0.7333333333333333,
+          "evidence_count": 13
+        },
+        "loops": {
+          "mastery_estimate": 0.6486486486486487,
+          "evidence_count": 35
+        }
+      },
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [
+          1.0,
+          1.0
+        ],
+        "loops": [
+          1.0,
+          1.0
+        ]
+      },
+      "mastery_threshold": 0.7,
+      "attempts_remaining": 1,
+      "final_eligible": true,
+      "study_available": true,
+      "exit_only": false,
+      "finished": false,
+      "final_assessment": null,
+      "confident_continues": 0,
+      "practice_options": [
+        {
+          "skill": "conditionals",
+          "items": 1,
+          "action_id": "ACT-E-EX007"
+        },
+        {
+          "skill": "conditionals",
+          "items": 2,
+          "action_id": "ACT-E-EX005"
+        },
+        {
+          "skill": "loops",
+          "items": 1,
+          "action_id": "ACT-E-EX011"
+        },
+        {
+          "skill": "loops",
+          "items": 2,
+          "action_id": "ACT-E-EX009"
+        },
+        {
+          "skill": "variables_types",
+          "items": 1,
+          "action_id": "ACT-E-EX003"
+        },
+        {
+          "skill": "variables_types",
+          "items": 2,
+          "action_id": "ACT-E-EX001"
+        }
+      ]
+    },
+    "decision": "CONTINUE",
+    "xai": {
+      "action": "CONTINUE",
+      "alternative_action": "TAKE_FINAL",
+      "reason": "policy_choice",
+      "forced": false,
+      "horizon": 3,
+      "counterfactuals": [],
+      "examined": 0,
+      "boundary_warning": null,
+      "smallest_change": null,
+      "status": "no_witness",
+      "sentence": "The Assessor chose to continue learning. No practice outcome within 3 more attempts would change this choice (hypothetical scores tested).",
+      "why_not": "The learned values favour continue learning (continue 0.268, final -1.824). Every tested practice outcome kept the same decision."
+    }
+  }
+]

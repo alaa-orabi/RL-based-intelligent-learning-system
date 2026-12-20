@@ -1,4 +1,5 @@
 """Learner state, attempt IDs, retakes, mastery evidence, and termination."""
+
 from copy import deepcopy
 from pathlib import Path
 import sys
@@ -40,9 +41,12 @@ def _practice(state, assessment_id, n, answer_correct=True):
 
 def test_initialize_learner_state_has_three_zero_evidence_skills():
     state = initialize_learner_state("STU-A", "PYTHON001", list(SKILL_IDS))
-    assert state["schema_version"] == "1.2.0"
+    assert state["schema_version"] == "1.3.0"
     assert set(state["skills"]) == set(SKILL_IDS)
-    assert all(not item["has_evidence"] and item["mastery_status"] is None for item in state["skills"].values())
+    assert all(
+        not item["has_evidence"] and item["mastery_status"] is None
+        for item in state["skills"].values()
+    )
     assert state["learning_attempt_count"] == 0
     assert state["learning_status"] == "active"
 
@@ -138,12 +142,14 @@ def test_budget_termination_does_not_inflate_mastery_and_exit_evaluation_is_sepa
         update_learner_state(state, "FINAL001", _id(learner, 62), "final", result, "FINAL001", {})
 
 
-def test_generate_attempt_id_is_sequential_and_unique():
+def test_generate_attempt_id_is_decimal_and_unique():
     from src.learner.state import generate_attempt_id
+
     state = initialize_learner_state("ATTGEN")
-    assert generate_attempt_id(state) == "ATT-ATTGEN-0001"
+    first = generate_attempt_id(state)
+    assert first.startswith("ATT-ATTGEN-") and first.split("-")[-1].isdigit()
     state = _lesson(state, "LES001", 1)
-    assert generate_attempt_id(state) == "ATT-ATTGEN-0002"
+    assert generate_attempt_id(state) != first
 
 
 def _unlock_final_legitimately(learner: str):

@@ -1,0 +1,23 @@
+Extension forms: 6; extension items: 12
+=== Personalized Learning — content bank validation (contract v1.3.0) ===
+Topics: 3
+Lessons: 9
+Exercises: 12
+Diagnostic questions: 9
+Practice questions: 18
+Final questions: 12
+Sample learners: 2
+Exercise -> lesson/skill/questions mapping:
+  EX001 -> LES001 (variables_types) ['PR001', 'PR002']
+  EX002 -> LES002 (variables_types) ['PR003', 'PR004']
+  EX003 -> LES002 (variables_types) ['PR005']
+  EX004 -> LES003 (variables_types) ['PR006']
+  EX005 -> LES004 (conditionals) ['PR007', 'PR008']
+  EX006 -> LES005 (conditionals) ['PR009', 'PR010']
+  EX007 -> LES005 (conditionals) ['PR011']
+  EX008 -> LES006 (conditionals) ['PR012']
+  EX009 -> LES007 (loops) ['PR013', 'PR014']
+  EX010 -> LES008 (loops) ['PR015', 'PR016']
+  EX011 -> LES008 (loops) ['PR017']
+  EX012 -> LES009 (loops) ['PR018']
+Valid: True

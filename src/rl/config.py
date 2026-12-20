@@ -1,4 +1,5 @@
 """Shared reward configuration for RL training and evaluation."""
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
@@ -10,8 +11,9 @@ class RewardConfig:
     """Weights for observable learning signals; hidden mastery is never used."""
 
     mastery_gain: float = 10.0
-    score: float = 0.10
-    newly_completed: float = 1.0
+    score: float = 0.0
+    newly_completed: float = 0.0
+    repetition: float = 0.35
     budget_cost: float = 0.15
     final_pass: float = 12.0
     final_fail: float = -6.0
@@ -29,8 +31,13 @@ class RewardConfig:
     @classmethod
     def from_dict(cls, values: dict) -> "RewardConfig":
         expected = set(cls.__dataclass_fields__)
+        values = dict(values)
+        if set(values) == expected - {"repetition"}:
+            values["repetition"] = 0.0
         if set(values) != expected:
-            raise ValueError(f"Reward configuration must contain exactly: {sorted(expected)}")
+            raise ValueError(
+                f"Reward configuration must contain exactly: {sorted(expected)}"
+            )
         return cls(**values)
 
 

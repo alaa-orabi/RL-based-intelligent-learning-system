@@ -1,0 +1,23 @@
+{
+  "policy": "baseline_1200",
+  "profile": "intermediate",
+  "seed": 1000000,
+  "episode": {
+    "profile": "intermediate",
+    "seed": 1000000,
+    "official": 1,
+    "passed": 1,
+    "exit": 0,
+    "truncated": 0,
+    "steps": 36,
+    "assessor_decisions": 36,
+    "tutor_decisions": 35,
+    "voluntary": 27,
+    "forced": 8,
+    "repeats": 9,
+    "tutor_return": 40.89213663190779,
+    "mastery_gain": 19.70238095238095,
+    "attempts": 46
+  },
+  "events": 71
+}

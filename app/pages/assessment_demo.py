@@ -1,4 +1,5 @@
 """Redesigned Assessment & Scoring Demo page for Person 1 + Person 2."""
+
 from __future__ import annotations
 
 from copy import deepcopy
@@ -34,6 +35,7 @@ from app.ui.theme import (  # noqa: E402
     render_section_header,
     status_badge_html,
 )
+from src.content.settings import curriculum_settings
 from src.api import (  # noqa: E402
     check_eligibility,
     generate_attempt_id,
@@ -59,8 +61,6 @@ from src.common.constants import (  # noqa: E402
     FINAL_PASS_THRESHOLD,
     MAX_LEARNING_ACTIVITY_ATTEMPTS,
     MINIMUM_PRACTICE_PER_SKILL,
-    PREREQUISITES,
-    PREREQUISITE_MASTERY_THRESHOLD,
     SCHEMA_VERSION,
     SKILL_IDS,
 )
@@ -106,7 +106,11 @@ def get_eligible_assessment_options(
     lessons: list[dict] | None = None,
 ) -> list[dict]:
     """Return all currently eligible diagnostic, practice, and final assessments."""
-    prereqs = prerequisite_map if prerequisite_map is not None else PREREQUISITES
+    prereqs = (
+        prerequisite_map
+        if prerequisite_map is not None
+        else curriculum_settings()["prerequisites"]
+    )
     lesson_list = lessons if lessons is not None else get_lessons()
     return get_eligible_activities(
         build_assessment_catalog(),
@@ -123,7 +127,11 @@ def get_eligible_lesson_options(
     lessons: list[dict] | None = None,
 ) -> list[dict]:
     """Return eligible lessons tagged with whether they are new or passive review."""
-    prereqs = prerequisite_map if prerequisite_map is not None else PREREQUISITES
+    prereqs = (
+        prerequisite_map
+        if prerequisite_map is not None
+        else curriculum_settings()["prerequisites"]
+    )
     lesson_list = lessons if lessons is not None else get_lessons()
     catalog = [
         {**lesson, "activity_id": lesson["lesson_id"], "activity_type": "lesson"}
@@ -145,7 +153,13 @@ def complete_eligible_lesson(
     if lesson_id in learner_state.get("completed_lessons", []):
         raise DuplicateActivityError(lesson_id)
     lesson_activity = {**lesson, "activity_id": lesson_id, "activity_type": "lesson"}
-    if not check_eligibility(lesson_activity, learner_state, PREREQUISITES, lessons, {}):
+    if not check_eligibility(
+        lesson_activity,
+        learner_state,
+        curriculum_settings()["prerequisites"],
+        lessons,
+        {},
+    ):
         raise ValueError(f"Lesson {lesson_id} is locked by prerequisites or budget")
 
     attempt_id = generate_attempt_id(learner_state)
@@ -269,7 +283,9 @@ def submit_assessment_attempt(
             "activity_type": activity_type,
         }
 
-    if not check_eligibility(descriptor, learner_state, PREREQUISITES, lessons, {}):
+    if not check_eligibility(
+        descriptor, learner_state, curriculum_settings()["prerequisites"], lessons, {}
+    ):
         raise ValueError(f"Assessment {assessment_id} is not currently eligible")
 
     before_state = deepcopy(learner_state)
@@ -321,7 +337,7 @@ def submit_assessment_attempt(
     eligible_after = get_eligible_activities(
         build_full_activity_catalog(lessons, exercises),
         persisted_state,
-        PREREQUISITES,
+        curriculum_settings()["prerequisites"],
         lessons,
         {},
     )
@@ -387,7 +403,9 @@ def _describe_assessment_lock(descriptor: dict, state: dict) -> str:
     return "Locked."
 
 
-def _render_lessons_tab(state: dict, state_path: Path, topics: list[dict], lessons: list[dict]) -> None:
+def _render_lessons_tab(
+    state: dict, state_path: Path, topics: list[dict], lessons: list[dict]
+) -> None:
     import streamlit as st
 
     render_section_header(
@@ -400,10 +418,26 @@ def _render_lessons_tab(state: dict, state_path: Path, topics: list[dict], lesso
     learner_scope = state["learner_id"]
 
     f1, f2, f3, f4 = st.columns(4)
-    topic_filter = f1.selectbox("Filter by Topic", ["All"] + [t["topic_id"] for t in topics], key=f"lesson_filter_topic::{learner_scope}")
-    skill_filter = f2.selectbox("Filter by Skill", ["All"] + list(SKILL_IDS), key=f"lesson_filter_skill::{learner_scope}")
-    comp_filter = f3.selectbox("Completion", ["All", "Completed", "Incomplete"], key=f"lesson_filter_comp::{learner_scope}")
-    elig_filter = f4.selectbox("Eligibility", ["All", "Available", "Locked"], key=f"lesson_filter_elig::{learner_scope}")
+    topic_filter = f1.selectbox(
+        "Filter by Topic",
+        ["All"] + [t["topic_id"] for t in topics],
+        key=f"lesson_filter_topic::{learner_scope}",
+    )
+    skill_filter = f2.selectbox(
+        "Filter by Skill",
+        ["All"] + list(SKILL_IDS),
+        key=f"lesson_filter_skill::{learner_scope}",
+    )
+    comp_filter = f3.selectbox(
+        "Completion",
+        ["All", "Completed", "Incomplete"],
+        key=f"lesson_filter_comp::{learner_scope}",
+    )
+    elig_filter = f4.selectbox(
+        "Eligibility",
+        ["All", "Available", "Locked"],
+        key=f"lesson_filter_elig::{learner_scope}",
+    )
 
     filtered_count = 0
     for lesson in lessons:
@@ -412,7 +446,7 @@ def _render_lessons_tab(state: dict, state_path: Path, topics: list[dict], lesso
         is_eligible = check_eligibility(
             {**lesson, "activity_id": lid, "activity_type": "lesson"},
             state,
-            PREREQUISITES,
+            curriculum_settings()["prerequisites"],
             lessons,
             {},
         )
@@ -430,7 +464,7 @@ def _render_lessons_tab(state: dict, state_path: Path, topics: list[dict], lesso
             continue
 
         filtered_count += 1
-        prereqs = PREREQUISITES.get(lesson["skill_id"], [])
+        prereqs = curriculum_settings()["prerequisites"].get(lesson["skill_id"], [])
         prereq_text = ", ".join(prereqs) if prereqs else "None"
         status_html = (
             status_badge_html("Completed (Reviewable)", "success")
@@ -447,17 +481,17 @@ def _render_lessons_tab(state: dict, state_path: Path, topics: list[dict], lesso
             <div class="pls-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
                     <div>
-                        <strong style="color:{PALETTE['primary']};">{html.escape(lid)} — {html.escape(lesson['title'])}</strong>
-                        <span style="color:{PALETTE['secondary_text']};font-size:0.84rem;margin-left:0.5rem;">
-                            Topic: {html.escape(topic_name_map.get(lesson['topic_id'], lesson['topic_id']))} ·
-                            Skill: <code>{html.escape(lesson['skill_id'])}</code> ·
-                            Difficulty {lesson['difficulty']}/{max_lesson_diff} · ~{lesson['estimated_minutes']} min
+                        <strong style="color:{PALETTE["primary"]};">{html.escape(lid)} — {html.escape(lesson["title"])}</strong>
+                        <span style="color:{PALETTE["secondary_text"]};font-size:0.84rem;margin-left:0.5rem;">
+                            Topic: {html.escape(topic_name_map.get(lesson["topic_id"], lesson["topic_id"]))} ·
+                            Skill: <code>{html.escape(lesson["skill_id"])}</code> ·
+                            Difficulty {lesson["difficulty"]}/{max_lesson_diff} · ~{lesson["estimated_minutes"]} min
                         </span>
                     </div>
                     <div>{status_html}</div>
                 </div>
-                <div style="font-size:0.83rem;color:{PALETTE['secondary_text']};margin-top:0.35rem;">
-                    <strong>Prerequisites:</strong> {html.escape(prereq_text)} ({int(PREREQUISITE_MASTERY_THRESHOLD * 100)}% evidenced mastery)
+                <div style="font-size:0.83rem;color:{PALETTE["secondary_text"]};margin-top:0.35rem;">
+                    <strong>Prerequisites:</strong> {html.escape(prereq_text)} ({int(curriculum_settings()["mastery_threshold"] * 100)}% evidenced mastery)
                 </div>
             </div>
             """,
@@ -475,23 +509,35 @@ def _render_lessons_tab(state: dict, state_path: Path, topics: list[dict], lesso
                 st.caption(ex["explanation"])
 
             if is_completed:
-                st.info("Passive review mode: viewing a completed lesson does not consume budget or change mastery.")
+                st.info(
+                    "Passive review mode: viewing a completed lesson does not consume budget or change mastery."
+                )
             elif is_eligible:
-                if st.button(f"Complete {lid}", key=f"complete_btn::{state['learner_id']}::{lid}", type="primary"):
+                if st.button(
+                    f"Complete {lid}",
+                    key=f"complete_btn::{state['learner_id']}::{lid}",
+                    type="primary",
+                ):
                     try:
                         complete_eligible_lesson(state, lid, state_path)
                         st.success(f"Completed lesson {lid}.")
                         st.rerun()
-                    except (DuplicateActivityError, DuplicateAttemptError, ValueError) as exc:
+                    except (
+                        DuplicateActivityError,
+                        DuplicateAttemptError,
+                        ValueError,
+                    ) as exc:
                         st.error(str(exc))
             else:
                 st.warning(
-                    f"Locked: requires >= {int(PREREQUISITE_MASTERY_THRESHOLD * 100)}% evidenced mastery in [{prereq_text}] "
+                    f"Locked: requires >= {int(curriculum_settings()['mastery_threshold'] * 100)}% evidenced mastery in [{prereq_text}] "
                     f"and available attempt budget."
                 )
 
     if filtered_count == 0:
-        render_empty_state("No matching lessons", "Adjust the filters above to view lessons.")
+        render_empty_state(
+            "No matching lessons", "Adjust the filters above to view lessons."
+        )
 
 
 def _render_assessments_tab(state: dict, state_path: Path, lessons: list[dict]) -> None:
@@ -504,7 +550,9 @@ def _render_assessments_tab(state: dict, state_path: Path, lessons: list[dict]) 
     )
 
     catalog = build_assessment_catalog()
-    eligible_items = get_eligible_activities(catalog, state, PREREQUISITES, lessons, {})
+    eligible_items = get_eligible_activities(
+        catalog, state, curriculum_settings()["prerequisites"], lessons, {}
+    )
     eligible_keys = {
         (item["assessment_id"], item.get("assessment_mode", "official_final")): item
         for item in eligible_items
@@ -523,11 +571,14 @@ def _render_assessments_tab(state: dict, state_path: Path, lessons: list[dict]) 
             else:
                 status_text = f"Locked — {_describe_assessment_lock(entry, state)}"
             q_count = (
-                diag_count if aid == DIAGNOSTIC_ASSESSMENT_ID
+                diag_count
+                if aid == DIAGNOSTIC_ASSESSMENT_ID
                 else (final_count if aid == FINAL_ASSESSMENT_ID else 1)
             )
             skills_txt = ", ".join(entry.get("skill_ids", []))
-            st.write(f"- **{entry['title']}** | Skills: `{skills_txt}` | Questions: {q_count} | *{status_text}*")
+            st.write(
+                f"- **{entry['title']}** | Skills: `{skills_txt}` | Questions: {q_count} | *{status_text}*"
+            )
 
     if not eligible_items:
         render_empty_state(
@@ -557,7 +608,9 @@ def _render_assessments_tab(state: dict, state_path: Path, lessons: list[dict]) 
         st.session_state[attempt_key] = generate_attempt_id(state)
     pending_attempt_id = st.session_state[attempt_key]
 
-    recorded_attempts = {item.get("attempt_id") for item in state.get("attempt_history", [])}
+    recorded_attempts = {
+        item.get("attempt_id") for item in state.get("attempt_history", [])
+    }
     if pending_attempt_id in recorded_attempts:
         pending_attempt_id = generate_attempt_id(state)
         st.session_state[attempt_key] = pending_attempt_id
@@ -565,15 +618,33 @@ def _render_assessments_tab(state: dict, state_path: Path, lessons: list[dict]) 
     draft_key = f"draft_answers::{learner_id}::{assessment_id}::{assessment_mode}::{pending_attempt_id}"
     draft: dict[str, str | None] = st.session_state.setdefault(draft_key, {})
 
-    answered_count = sum(1 for q in questions if draft.get(q["question_id"]) not in (None, ""))
+    answered_count = sum(
+        1 for q in questions if draft.get(q["question_id"]) not in (None, "")
+    )
     unanswered_count = total_q - answered_count
 
     render_kpi_grid(
         [
-            {"label": "Assessment", "value": assessment_id, "sub": descriptor.get("eligibility_mode", "new").title()},
-            {"label": "Total Questions", "value": total_q, "sub": f"Attempt: {pending_attempt_id}"},
-            {"label": "Answered", "value": answered_count, "sub": "Saved in current draft"},
-            {"label": "Unanswered", "value": unanswered_count, "sub": "Blank answers earn 0"},
+            {
+                "label": "Assessment",
+                "value": assessment_id,
+                "sub": descriptor.get("eligibility_mode", "new").title(),
+            },
+            {
+                "label": "Total Questions",
+                "value": total_q,
+                "sub": f"Attempt: {pending_attempt_id}",
+            },
+            {
+                "label": "Answered",
+                "value": answered_count,
+                "sub": "Saved in current draft",
+            },
+            {
+                "label": "Unanswered",
+                "value": unanswered_count,
+                "sub": "Blank answers earn 0",
+            },
         ],
         columns_per_row=4,
     )
@@ -595,13 +666,19 @@ def _render_assessments_tab(state: dict, state_path: Path, lessons: list[dict]) 
     if view_mode == "Step-by-Step" and total_q > 1:
         nav_c1, nav_c2, nav_c3 = st.columns([1, 2, 1])
         with nav_c1:
-            if st.button("Previous Question", disabled=current_idx == 0, key=f"prev_q::{idx_key}"):
+            if st.button(
+                "Previous Question", disabled=current_idx == 0, key=f"prev_q::{idx_key}"
+            ):
                 st.session_state[idx_key] = current_idx - 1
                 st.rerun()
         with nav_c2:
             st.caption(f"Question {current_idx + 1} of {total_q}")
         with nav_c3:
-            if st.button("Next Question", disabled=current_idx >= total_q - 1, key=f"next_q::{idx_key}"):
+            if st.button(
+                "Next Question",
+                disabled=current_idx >= total_q - 1,
+                key=f"next_q::{idx_key}",
+            ):
                 st.session_state[idx_key] = current_idx + 1
                 st.rerun()
         visible_questions = [(current_idx + 1, questions[current_idx])]
@@ -615,11 +692,11 @@ def _render_assessments_tab(state: dict, state_path: Path, lessons: list[dict]) 
             <div class="pls-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
                     <strong>Question {q_num} of {total_q} · <code>{html.escape(qid)}</code></strong>
-                    <span>{status_badge_html(q['question_type'].upper(), 'accent')}
-                    {status_badge_html(f"Skill: {q['skill_id']}", 'neutral')}
-                    {status_badge_html(f"Diff {q['difficulty']} · {q['points']} pt", 'neutral')}</span>
+                    <span>{status_badge_html(q["question_type"].upper(), "accent")}
+                    {status_badge_html(f"Skill: {q['skill_id']}", "neutral")}
+                    {status_badge_html(f"Diff {q['difficulty']} · {q['points']} pt", "neutral")}</span>
                 </div>
-                <p style="margin:0.65rem 0 0.25rem 0;font-size:0.98rem;">{html.escape(q['question_text'])}</p>
+                <p style="margin:0.65rem 0 0.25rem 0;font-size:0.98rem;">{html.escape(q["question_text"])}</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -631,7 +708,9 @@ def _render_assessments_tab(state: dict, state_path: Path, lessons: list[dict]) 
         existing_val = draft.get(qid)
         if q["question_type"] == "mcq":
             options = q.get("options", [])
-            preset_idx = options.index(existing_val) if existing_val in options else None
+            preset_idx = (
+                options.index(existing_val) if existing_val in options else None
+            )
             selected_opt = st.radio(
                 f"Select answer for {qid}",
                 options=options,
@@ -650,7 +729,11 @@ def _render_assessments_tab(state: dict, state_path: Path, lessons: list[dict]) 
 
     full_answers = {q["question_id"]: draft.get(q["question_id"]) for q in questions}
 
-    if st.button("Submit & Score Answers", type="primary", key=f"submit_btn::{learner_id}::{assessment_id}::{assessment_mode}"):
+    if st.button(
+        "Submit & Score Answers",
+        type="primary",
+        key=f"submit_btn::{learner_id}::{assessment_id}::{assessment_mode}",
+    ):
         try:
             outcome = submit_assessment_attempt(
                 state,
@@ -672,7 +755,12 @@ def _render_assessments_tab(state: dict, state_path: Path, lessons: list[dict]) 
                 f"{outcome['score_result']['total_max_points']:.0f} points)"
             )
             st.rerun()
-        except (DuplicateAttemptError, DuplicateActivityError, ValueError, TypeError) as exc:
+        except (
+            DuplicateAttemptError,
+            DuplicateActivityError,
+            ValueError,
+            TypeError,
+        ) as exc:
             st.error(f"Submission rejected: {exc}")
 
 
@@ -708,7 +796,9 @@ def _render_results_and_feedback_tab(learner_state: dict) -> None:
                     format_func=lambda aid: labels.get(aid, aid),
                     key=f"persisted_attempt_select::{learner_id}",
                 )
-            outcome = build_persisted_submission_outcome(learner_state, selected_attempt_id)
+            outcome = build_persisted_submission_outcome(
+                learner_state, selected_attempt_id
+            )
             recovered_from_disk = outcome is not None
 
     if not outcome:
@@ -737,10 +827,18 @@ def _render_results_and_feedback_tab(learner_state: dict) -> None:
         breakdown_sub = f"{len(q_results)} total questions"
         breakdown_label = "Correct / Incorrect"
     else:
-        q_count = int(score_result.get("question_count") or len(score_result.get("skill_scores", {})) or 0)
+        q_count = int(
+            score_result.get("question_count")
+            or len(score_result.get("skill_scores", {}))
+            or 0
+        )
         breakdown_label = "Assessed Scope"
         breakdown_value = f"{q_count} questions"
-        breakdown_sub = "Aggregate summary only" if fb["mode"] == "aggregate_only" else "From persisted record"
+        breakdown_sub = (
+            "Aggregate summary only"
+            if fb["mode"] == "aggregate_only"
+            else "From persisted record"
+        )
 
     earned_pts = score_result.get("total_earned_points")
     max_pts = score_result.get("total_max_points")
@@ -778,11 +876,13 @@ def _render_results_and_feedback_tab(learner_state: dict) -> None:
         },
     ]
     if score_result.get("passed") is not None:
-        cards.append({
-            "label": "Pass / Fail",
-            "value": "Passed" if score_result["passed"] else "Not Passed",
-            "sub": f"Threshold {int(FINAL_PASS_THRESHOLD * 100)}%",
-        })
+        cards.append(
+            {
+                "label": "Pass / Fail",
+                "value": "Passed" if score_result["passed"] else "Not Passed",
+                "sub": f"Threshold {int(FINAL_PASS_THRESHOLD * 100)}%",
+            }
+        )
     render_kpi_grid(cards, columns_per_row=len(cards))
 
     skill_scores = score_result.get("skill_scores", {})
@@ -803,26 +903,42 @@ def _render_results_and_feedback_tab(learner_state: dict) -> None:
 
         chart_rows = []
         for d in affected:
-            before_label = f"{d['before_pct']:.1f}%" if d["before_has_evidence"] else f"{d['before_pct']:.1f}% (Prior)"
+            before_label = (
+                f"{d['before_pct']:.1f}%"
+                if d["before_has_evidence"]
+                else f"{d['before_pct']:.1f}% (Prior)"
+            )
             delta_str = f"{d['delta_pp']:+.1f} pp"
             st.markdown(
                 f"""
                 <div class="pls-card">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
-                        <strong><code>{html.escape(d['skill_id'])}</code></strong>
-                        <span>{mastery_badge_html(d['before_status'])} → {mastery_badge_html(d['after_status'])}</span>
+                        <strong><code>{html.escape(d["skill_id"])}</code></strong>
+                        <span>{mastery_badge_html(d["before_status"])} → {mastery_badge_html(d["after_status"])}</span>
                     </div>
                     <div style="font-size:0.88rem;margin-top:0.4rem;">
-                        <strong>Mastery:</strong> {before_label} → <strong>{d['after_pct']:.1f}%</strong>
+                        <strong>Mastery:</strong> {before_label} → <strong>{d["after_pct"]:.1f}%</strong>
                         (<strong>{delta_str}</strong>) &nbsp;|&nbsp;
-                        <strong>Evidence count:</strong> {d['before_evidence_count']} → {d['after_evidence_count']}
+                        <strong>Evidence count:</strong> {d["before_evidence_count"]} → {d["after_evidence_count"]}
                     </div>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
-            chart_rows.append({"Skill": d["skill_id"], "Stage": "Before", "Mastery (%)": round(d["before_pct"], 2)})
-            chart_rows.append({"Skill": d["skill_id"], "Stage": "After", "Mastery (%)": round(d["after_pct"], 2)})
+            chart_rows.append(
+                {
+                    "Skill": d["skill_id"],
+                    "Stage": "Before",
+                    "Mastery (%)": round(d["before_pct"], 2),
+                }
+            )
+            chart_rows.append(
+                {
+                    "Skill": d["skill_id"],
+                    "Stage": "After",
+                    "Mastery (%)": round(d["after_pct"], 2),
+                }
+            )
 
         if chart_rows:
             df = pd.DataFrame(chart_rows)
@@ -835,11 +951,17 @@ def _render_results_and_feedback_tab(learner_state: dict) -> None:
                     yOffset="Stage:N",
                     color=alt.Color(
                         "Stage:N",
-                        scale=alt.Scale(domain=["Before", "After"], range=[PALETTE["neutral"], PALETTE["accent"]]),
+                        scale=alt.Scale(
+                            domain=["Before", "After"],
+                            range=[PALETTE["neutral"], PALETTE["accent"]],
+                        ),
                     ),
                     tooltip=["Skill", "Stage", "Mastery (%)"],
                 )
-                .properties(height=max(140, 65 * len(affected)), title="Per-Skill Mastery Before vs After (%)")
+                .properties(
+                    height=max(140, 65 * len(affected)),
+                    title="Per-Skill Mastery Before vs After (%)",
+                )
             )
             st.altair_chart(chart, width="stretch")
 
@@ -861,7 +983,9 @@ def _render_results_and_feedback_tab(learner_state: dict) -> None:
             st.markdown("**Improved / Severity Changed**")
             if gc.get("severity_changes"):
                 for ch in gc["severity_changes"]:
-                    st.info(f"{ch['skill_id']}: {ch['from_severity']} → {ch['to_severity']}")
+                    st.info(
+                        f"{ch['skill_id']}: {ch['from_severity']} → {ch['to_severity']}"
+                    )
             elif gc.get("improved"):
                 for item in gc["improved"]:
                     st.info(f"{item['skill_id']} improved")
@@ -871,7 +995,9 @@ def _render_results_and_feedback_tab(learner_state: dict) -> None:
             st.markdown("**Remaining Gaps**")
             if gc.get("remaining"):
                 for item in gc["remaining"]:
-                    st.write(f"- **{item['skill_id']}** ({item['severity']} · {item['reason']})")
+                    st.write(
+                        f"- **{item['skill_id']}** ({item['severity']} · {item['reason']})"
+                    )
             else:
                 st.success("No remaining knowledge gaps.")
     else:
@@ -896,7 +1022,7 @@ def _render_results_and_feedback_tab(learner_state: dict) -> None:
                     </div>
                     <div style="font-size:0.88rem;margin-top:0.4rem;">
                         <strong>Mastery:</strong> {pct:.1f}% &nbsp;|&nbsp;
-                        <strong>Evidence count:</strong> {int(sdata.get('evidence_count', 0))}
+                        <strong>Evidence count:</strong> {int(sdata.get("evidence_count", 0))}
                     </div>
                 </div>
                 """,
@@ -910,66 +1036,80 @@ def _render_results_and_feedback_tab(learner_state: dict) -> None:
         current_gaps = outcome.get("gaps", [])
         if current_gaps:
             for item in current_gaps:
-                st.write(f"- **{item['skill_id']}** ({item['severity']} · {item['reason']})")
+                st.write(
+                    f"- **{item['skill_id']}** ({item['severity']} · {item['reason']})"
+                )
         else:
             st.success("No remaining knowledge gaps.")
 
     # Section 11 — Verified Feedback
-    render_section_header("Verified Feedback", "Authorized feedback retrieved from persisted state only.")
+    render_section_header(
+        "Verified Feedback", "Authorized feedback retrieved from persisted state only."
+    )
     if fb["mode"] == "aggregate_only":
         agg = fb["summary"]
-        st.info("Final assessment feedback is aggregate-only (individual answers and explanations are protected).")
+        st.info(
+            "Final assessment feedback is aggregate-only (individual answers and explanations are protected)."
+        )
         c1, c2, c3 = st.columns(3)
         c1.metric("Final Score", f"{agg['percentage']:.1f}%")
         c2.metric("Result", "Passed" if agg["passed"] else "Not Passed")
         c3.metric("Course Completed", "Yes" if agg["completion"] else "No")
         if agg.get("general_areas"):
-            st.warning(f"Areas needing improvement (<{int(FINAL_PASS_THRESHOLD * 100)}%): {', '.join(agg['general_areas'])}")
+            st.warning(
+                f"Areas needing improvement (<{int(FINAL_PASS_THRESHOLD * 100)}%): {', '.join(agg['general_areas'])}"
+            )
     else:
         for item in fb["items"]:
             if item["correct"]:
-                st.success(f"**{item['question_id']}** — Correct! Answer: `{item['correct_answer']}` — {item['explanation']}")
+                st.success(f"**{item['question_id']}** — Correct!")
             else:
-                st.error(f"**{item['question_id']}** — Incorrect. Correct answer: `{item['correct_answer']}` — {item['explanation']}")
+                st.error(f"**{item['question_id']}** — Revisit this skill.")
 
     # Section 12 — Developer Details
     with st.expander("Developer Details (Technical Inspection)"):
-        st.json({
-            "schema_version": SCHEMA_VERSION,
-            "learner_id": outcome["state"]["learner_id"],
-            "activity_id": outcome["activity_id"],
-            "assessment_id": outcome["assessment_id"],
-            "attempt_id": outcome["attempt_id"],
-            "persistence": outcome["state"].get("persistence"),
-            "learning_attempt_count": outcome["state"].get("learning_attempt_count"),
-            "learning_status": outcome["state"].get("learning_status"),
-            "skill_parameters": (
-                {
-                    d["skill_id"]: {
-                        "alpha": d["after_alpha"],
-                        "beta": d["after_beta"],
-                        "evidence_count": d["after_evidence_count"],
+        st.json(
+            {
+                "schema_version": SCHEMA_VERSION,
+                "learner_id": outcome["state"]["learner_id"],
+                "activity_id": outcome["activity_id"],
+                "assessment_id": outcome["assessment_id"],
+                "attempt_id": outcome["attempt_id"],
+                "persistence": outcome["state"].get("persistence"),
+                "learning_attempt_count": outcome["state"].get(
+                    "learning_attempt_count"
+                ),
+                "learning_status": outcome["state"].get("learning_status"),
+                "skill_parameters": (
+                    {
+                        d["skill_id"]: {
+                            "alpha": d["after_alpha"],
+                            "beta": d["after_beta"],
+                            "evidence_count": d["after_evidence_count"],
+                        }
+                        for d in deltas
                     }
-                    for d in deltas
-                }
-                if deltas
-                else {
-                    sid: {
-                        "alpha": sdata.get("alpha"),
-                        "beta": sdata.get("beta"),
-                        "evidence_count": sdata.get("evidence_count"),
+                    if deltas
+                    else {
+                        sid: {
+                            "alpha": sdata.get("alpha"),
+                            "beta": sdata.get("beta"),
+                            "evidence_count": sdata.get("evidence_count"),
+                        }
+                        for sid, sdata in outcome["state"].get("skills", {}).items()
                     }
-                    for sid, sdata in outcome["state"].get("skills", {}).items()
-                }
-            ),
-        })
+                ),
+            }
+        )
 
 
 def render_assessment_demo() -> None:
     """Render the redesigned interactive Assessment & Scoring Demo."""
     import streamlit as st
 
-    st.set_page_config(page_title="Assessment & Scoring Demo", page_icon="📝", layout="wide")
+    st.set_page_config(
+        page_title="Assessment & Scoring Demo", page_icon="📝", layout="wide"
+    )
     inject_global_styles()
 
     snapshot = render_shared_sidebar("assessment")
@@ -987,20 +1127,43 @@ def render_assessment_demo() -> None:
     )
 
     # Section 1 — Assessment Header KPIs
-    eligible_assessments = get_eligible_assessment_options(state, PREREQUISITES, lessons)
+    eligible_assessments = get_eligible_assessment_options(
+        state, curriculum_settings()["prerequisites"], lessons
+    )
     render_kpi_grid(
         [
-            {"label": "Selected Learner", "value": summary["learner_id"], "sub": snapshot["source_label"]},
-            {"label": "Learning Status", "value": summary["learning_status"].title(), "sub": f"Curriculum: {summary['curriculum_id']}"},
-            {"label": "Learning Budget", "value": f"{budget['used']} / {budget['limit']}", "sub": f"{budget['remaining']} attempts remaining"},
-            {"label": "Eligible Assessments", "value": len(eligible_assessments), "sub": "Ready to attempt"},
+            {
+                "label": "Selected Learner",
+                "value": summary["learner_id"],
+                "sub": snapshot["source_label"],
+            },
+            {
+                "label": "Learning Status",
+                "value": summary["learning_status"].title(),
+                "sub": f"Curriculum: {summary['curriculum_id']}",
+            },
+            {
+                "label": "Learning Budget",
+                "value": f"{budget['used']} / {budget['limit']}",
+                "sub": f"{budget['remaining']} attempts remaining",
+            },
+            {
+                "label": "Eligible Assessments",
+                "value": len(eligible_assessments),
+                "sub": "Ready to attempt",
+            },
         ],
         columns_per_row=4,
     )
 
     # Section 2 — Organized Workspace
     tab_lessons, tab_assessments, tab_results, tab_progress = st.tabs(
-        ["1. Lessons", "2. Assessments", "3. Results & Feedback", "4. Progress Overview"]
+        [
+            "1. Lessons",
+            "2. Assessments",
+            "3. Results & Feedback",
+            "4. Progress Overview",
+        ]
     )
     with tab_lessons:
         _render_lessons_tab(state, state_path, topics, lessons)

@@ -6,6 +6,7 @@ Usage (from the project root, .venv active):
 
 Writes outputs/final_results/results_table.{md,csv,json}.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -39,11 +40,24 @@ def _rerun_evaluation(episodes: int, output_dir: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--episodes-csv", type=Path, default=ROOT / "outputs" / "evaluation" / "episodes.csv")
-    parser.add_argument("--rerun", type=int, default=None, metavar="N",
-                        help="rerun the held-out evaluation with N learners per profile first")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs" / "final_results")
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "--episodes-csv",
+        type=Path,
+        default=ROOT / "outputs" / "evaluation" / "episodes.csv",
+    )
+    parser.add_argument(
+        "--rerun",
+        type=int,
+        default=None,
+        metavar="N",
+        help="rerun the held-out evaluation with N learners per profile first",
+    )
+    parser.add_argument(
+        "--output-dir", type=Path, default=ROOT / "outputs" / "final_results"
+    )
     args = parser.parse_args()
 
     if args.rerun is not None:
@@ -52,17 +66,31 @@ def main() -> None:
 
     rows = load_episodes(args.episodes_csv)
     meta = check_same_cases(rows)
-    meta["source"] = str(args.episodes_csv.relative_to(ROOT)) if args.episodes_csv.is_relative_to(ROOT) else str(args.episodes_csv)
+    meta["source"] = (
+        str(args.episodes_csv.relative_to(ROOT))
+        if args.episodes_csv.is_relative_to(ROOT)
+        else str(args.episodes_csv)
+    )
     table = build_results_table(rows)
     paths = write_table(table, args.output_dir, meta)
+    if "exercises" in rows[0]:
+        from scripts.research_outputs import build
+
+        build(rows, table, args.output_dir, ROOT)
 
     print(f"Policies: {', '.join(meta['policies'])}")
-    print(f"Same held-out learners for every policy: {meta['learners_per_profile']} per profile "
-          f"x {len(meta['profiles'])} profiles = {meta['learners_per_policy']} "
-          f"(seeds {meta['seed_min']}-{meta['seed_max']}), activity limit 60, success = final passed\n")
+    print(
+        f"Same held-out learners for every policy: {meta['learners_per_profile']} per profile "
+        f"x {len(meta['profiles'])} profiles = {meta['learners_per_policy']} "
+        f"(seeds {meta['seed_min']}-{meta['seed_max']}), activity limit 60, success = final passed\n"
+    )
     print(format_console(table))
-    print("\nActivities/attempts to goal are averaged over learners who reached the goal only.")
-    print(f"\nSaved: {paths['md'].relative_to(ROOT)}, {paths['csv'].name}, {paths['json'].name}")
+    print(
+        "\nActivities/attempts to goal are averaged over learners who reached the goal only."
+    )
+    print(
+        f"\nSaved: {paths['md'].relative_to(ROOT)}, {paths['csv'].name}, {paths['json'].name}"
+    )
 
 
 if __name__ == "__main__":
