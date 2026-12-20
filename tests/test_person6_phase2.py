@@ -141,7 +141,9 @@ def test_demo_page_runs_and_explains_the_default_case():
     assert not at.exception
     labels = [s.label for s in at.selectbox]
     assert {"RL technique", "Training seed", "Learner profile", "Decision to explain"} <= set(labels)
-    assert any("It would take the final instead" in i.value or "It would continue" in i.value for i in at.info)
+    page = " ".join(m.value for m in at.markdown)
+    assert "It would take the final instead" in page or "It would continue" in page
+    assert "What would change its mind" in page and "What pushed it toward this activity" in page
     at.radio(key="p6_ma_filter").set_value("Tutor explained by learned values").run(timeout=120)
     assert not at.exception
 
@@ -149,10 +151,11 @@ def test_demo_page_runs_and_explains_the_default_case():
 def test_demo_page_tells_the_story_and_steps_through_decisions(default_episode):
     at = _run_page("multiagent_demo.py")
     out = default_episode["outcome"]
-    assert any(f"for {out['steps']} steps" in s.value and "passed the official final" in s.value for s in at.success)
-    headers = " ".join(m.value for m in at.markdown)
-    for title in ("1. Choose", "2. What happened", "3. Why did the agents decide this?", "4. Same learner"):
-        assert title in headers
+    page = " ".join(m.value for m in at.markdown)
+    assert f"for {out['steps']} steps" in page and "Passed the official final" in page
+    for title in ("The episode, step by step", "Same learner, three techniques", "Assessor", "Tutor"):
+        assert title in page
+    assert page.count('class="p2-cell') == len(default_episode["steps"])  # one strip cell per step
     picker = at.selectbox(key="p6_ma_step_{algorithm}_{training_seed}_{profile}_{learner_seed}".format(**DEFAULT_CASE))
     start = picker.value
     next_button = next(b for b in at.button if b.label == "Next ▶")
@@ -170,7 +173,7 @@ def test_tie_note_only_for_equal_positive_signals():
     namespace = {}
     start = source.index("TIE_TOLERANCE = ")
     exec(source[start:source.index("\n", start)], namespace)
-    tie_src = source[source.index("def _tie_note"):source.index("def _tutor_card")]
+    tie_src = source[source.index("def _tie_note"):source.index("def _tutor_body")]
     exec(tie_src, namespace)
     tie = namespace["_tie_note"]
     assert "share the margin equally" in tie({"a": 0.2, "b": 0.2, "c": 0.0})

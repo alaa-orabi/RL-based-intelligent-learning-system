@@ -8,6 +8,7 @@ All results come from a simulator, not real students.
 |---|---|
 | Two-agent demo with both XAI methods (app page) | `app/pages/multiagent_demo.py` |
 | Phase 2 results page (Person 5's evaluation and the published XAI examples) | `app/pages/phase2_results.py` |
+| Shared look of both Phase 2 pages | `app/ui/phase2_style.py` |
 | Explained-episode engine used by the page and the script | `src/final_eval/joint_demo.py` |
 | Command-line demo | `scripts/run_phase2_demo.py` |
 | Tests (17) | `tests/test_person6_phase2.py` |
@@ -32,8 +33,10 @@ python -m venv .venv
 
 ## 3. What the demo shows
 
-The page is one learner's story in four numbered parts: 1. choose, 2. what happened, 3. why the agents
-decided each step (Previous / Next buttons), 4. the same learner with the three techniques. A glossary is at the bottom.
+The page shows one learner's episode: a learner card (result, attempt budget, mastery per skill, what each agent did),
+an episode strip with one cell per step, the Assessor (violet) and Tutor (teal) panels with both explanations for
+the selected step (Previous / Next), and the same learner with the three techniques. Both Phase 2 pages share the
+style in `app/ui/phase2_style.py`.
 
 - Pick a technique (Q-learning, SARSA, Double DQN), a training seed, a profile and a held-out test learner.
 - The two agents play the learner with Person 4's saved policies. Every Assessor decision gets a counterfactual
