@@ -1,0 +1,81 @@
+{
+  "actions": [
+    "CONTINUE",
+    "TAKE_FINAL"
+  ],
+  "q_values": {
+    "2,2,1,2,0,2,3,1,0": {
+      "CONTINUE": -0.09528000000000002,
+      "TAKE_FINAL": -1.6
+    },
+    "2,2,1,2,1,2,3,1,0": {
+      "CONTINUE": 0.5291340781476335,
+      "TAKE_FINAL": -1.6
+    },
+    "2,2,1,2,2,2,3,1,0": {
+      "CONTINUE": -0.020000000000000004,
+      "TAKE_FINAL": 1.2000000000000002
+    },
+    "2,2,2,2,0,2,1,1,0": {
+      "CONTINUE": -0.2224061971657233,
+      "TAKE_FINAL": -1.6
+    },
+    "2,2,2,2,0,2,2,1,0": {
+      "CONTINUE": -0.22075595859606006,
+      "TAKE_FINAL": 2.1088
+    },
+    "2,2,2,2,0,2,3,1,0": {
+      "CONTINUE": 0.17600000000000002,
+      "TAKE_FINAL": 0.25871880859820395
+    },
+    "2,2,2,2,1,2,1,1,0": {
+      "CONTINUE": -0.020000000000000004,
+      "TAKE_FINAL": 1.2000000000000002
+    },
+    "2,2,2,2,1,2,2,1,0": {
+      "CONTINUE": -0.036000000000000004,
+      "TAKE_FINAL": -1.6
+    },
+    "2,2,2,2,1,2,3,1,0": {
+      "CONTINUE": 3.8185952656321653,
+      "TAKE_FINAL": -2.4086064988160003
+    },
+    "2,2,2,2,2,2,1,1,0": {
+      "CONTINUE": -0.11000000000000001,
+      "TAKE_FINAL": 1.6
+    },
+    "2,2,2,2,2,2,1,1,1": {
+      "TAKE_FINAL": 1.6
+    },
+    "2,2,2,2,2,2,2,1,0": {
+      "TAKE_FINAL": 1.104
+    },
+    "2,2,2,2,2,2,3,1,0": {
+      "CONTINUE": 1.626896,
+      "TAKE_FINAL": 5.906147941887292
+    },
+    "2,2,2,2,2,2,3,1,1": {
+      "TAKE_FINAL": 5.37856
+    }
+  },
+  "reward_config": {
+    "attempt_cost": 0.1,
+    "delay_penalty": 0.45,
+    "early_penalty": 2.0,
+    "evidence_bonus": 0.15,
+    "final_fail": -6.0,
+    "final_pass": 8.0
+  },
+  "schema": "assessor/1",
+  "training_metadata": {
+    "algorithm": "q_learning",
+    "discount": 0.95,
+    "episodes": 120,
+    "epsilon_decay": 0.98,
+    "epsilon_floor": 0.05,
+    "epsilon_start": 0.6,
+    "learning_rate": 0.2,
+    "seed": 21200,
+    "source": "person1_fixed_tutor"
+  }
+}

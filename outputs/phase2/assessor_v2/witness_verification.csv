@@ -1,0 +1,13 @@
+case,policy,original_reproduced,witnesses,witnesses_flipped
+budget_exhausted_official_final,early_strict_1200,1,0,0
+beginner_CONTINUE,early_strict_1200,1,3,3
+final_locked,early_strict_1200,1,0,0
+intermediate_CONTINUE,rule,1,3,3
+intermediate_TAKE_FINAL,early_strict_1200,1,3,3
+advanced_TAKE_FINAL,rule,1,3,3
+required_exit_evaluation,early_strict_1200,1,0,0
+advanced_CONTINUE,early_strict_1200,1,3,3
+beginner_TAKE_FINAL,rule,1,3,3
+boundary_warning_1,early_strict_1200,1,3,3
+boundary_warning_2,early_strict_1200,1,3,3
+no_witness,early_strict_1200,1,0,0

@@ -1,0 +1,19 @@
+Clean-folder extraction of the rebuilt archive (full protocol, 2500 episodes per fit)
+=====================================================================================
+
+The archive was rebuilt with the same structure as the one received: Extract_Project.cmd,
+START_HERE.txt, __main__.py and Project.tar.xz (top folder Personalized_Learning_Final) at the
+zip root. It was then unzipped into an empty folder, Project.tar.xz extracted with tar, and the
+project's own checks were run from Personalized_Learning_Final/full_project with pytest 9.2.0 and
+Streamlit 1.65.0 installed:
+
+  python -m pytest tests -q --disable-warnings   -> 382 passed, 1 failed in 34.69s
+                                                    (the same Person 1 stale-artifact failure
+                                                     described in commands-summary.txt)
+  python scripts/validate.py                     -> Valid: True
+  python -m pytest tests/test_tutor.py tests/test_tutor_final_stage.py -q
+                                                 -> 33 passed
+
+The extracted tree also reports the full-protocol artifacts: selection.json says 2500 episodes per
+fit and selects the baseline representation, reproduction_check.csv says the baseline_1200 table was
+reproduced byte for byte, and table_stats.csv records final epsilon 0.05 in every fit.

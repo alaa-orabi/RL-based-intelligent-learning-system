@@ -1,0 +1,1586 @@
+{
+  "forced_mask": {
+    "policy": "baseline_1200",
+    "profile": "beginner",
+    "seed": 2000000,
+    "step": 5,
+    "observation": {
+      "learner_id": "SIM-f00069bd94eb77f4",
+      "step_index": 5,
+      "mastery_threshold": 0.7,
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [],
+        "loops": []
+      },
+      "exercise_visits": {
+        "EX003": 1,
+        "EX002": 1
+      },
+      "pace": 1.2,
+      "preferences": {},
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.75,
+          "evidence_count": 6,
+          "has_evidence": true,
+          "mastery_status": "Proficient"
+        },
+        "conditionals": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        },
+        "loops": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        }
+      },
+      "knowledge_gaps": [
+        {
+          "skill_id": "conditionals",
+          "severity": "medium",
+          "reason": "below threshold"
+        },
+        {
+          "skill_id": "loops",
+          "severity": "medium",
+          "reason": "below threshold"
+        }
+      ],
+      "diagnostic_skill_scores": {
+        "variables_types": 0.6666666666666666,
+        "conditionals": 0.25,
+        "loops": 0.25
+      },
+      "completed_lessons": [
+        "LES003",
+        "LES001",
+        "LES002"
+      ],
+      "completed_exercises": [
+        "EX003",
+        "EX002"
+      ],
+      "attempts_used": 6,
+      "attempts_remaining": 54,
+      "learning_status": "active",
+      "last_result": {
+        "action_id": "ACT-E-EX002",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "variables_types": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "final_assessment": null,
+      "eligible_actions": [
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-E-EX001",
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004",
+        "CP001",
+        "CH001"
+      ]
+    },
+    "action": "CH001",
+    "forced": true,
+    "action_type": "challenge",
+    "observation_hash": "cb221b113435a0368c232a3f4da2f3daa79fc8839986b2f1ce6f6e979081b9a1",
+    "xai": {
+      "schema": "tutor-xai/1",
+      "decision": "CH001",
+      "decision_source": "mask_only_one_action",
+      "forced": true,
+      "mask_reason": "only_one_action_survives_authoritative_mask",
+      "mask_actions": [
+        "CH001"
+      ],
+      "eligible_before_mask": [
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-E-EX001",
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004",
+        "CP001",
+        "CH001"
+      ],
+      "mask_narrowed": true,
+      "attributions": {},
+      "baselines": {},
+      "ablation": {},
+      "top_features": [],
+      "margin": 0.0,
+      "attribution_applicable": false,
+      "sparsity_warning": false,
+      "sparsity_sentence": null,
+      "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator.",
+      "educator_summary": "Trace assignment and conversion was the only eligible learning activity, so the learning rules decided this step and the learned table was not consulted. No feature attribution applies."
+    }
+  },
+  "mask_driven_choice": {
+    "policy": "baseline_1200",
+    "profile": "beginner",
+    "seed": 2000000,
+    "step": 7,
+    "observation": {
+      "learner_id": "SIM-f00069bd94eb77f4",
+      "step_index": 7,
+      "mastery_threshold": 0.7,
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [],
+        "loops": []
+      },
+      "exercise_visits": {
+        "EX003": 1,
+        "EX002": 1
+      },
+      "pace": 1.14,
+      "preferences": {},
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.8333333333333334,
+          "evidence_count": 10,
+          "has_evidence": true,
+          "mastery_status": "Proficient"
+        },
+        "conditionals": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        },
+        "loops": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        }
+      },
+      "knowledge_gaps": [
+        {
+          "skill_id": "conditionals",
+          "severity": "medium",
+          "reason": "below threshold"
+        },
+        {
+          "skill_id": "loops",
+          "severity": "medium",
+          "reason": "below threshold"
+        }
+      ],
+      "diagnostic_skill_scores": {
+        "variables_types": 0.6666666666666666,
+        "conditionals": 0.25,
+        "loops": 0.25
+      },
+      "completed_lessons": [
+        "LES003",
+        "LES001",
+        "LES002"
+      ],
+      "completed_exercises": [
+        "EX003",
+        "EX002"
+      ],
+      "attempts_used": 8,
+      "attempts_remaining": 52,
+      "learning_status": "active",
+      "last_result": {
+        "action_id": "CP001",
+        "action_type": "checkpoint",
+        "score": 1.0,
+        "skill_scores": {
+          "variables_types": 1.0
+        },
+        "questions_attempted": 1,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "final_assessment": null,
+      "eligible_actions": [
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-E-EX001",
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004"
+      ]
+    },
+    "action": "ACT-L-LES005",
+    "forced": false,
+    "action_type": "lesson",
+    "observation_hash": "287d28d22e7ae822f5596645400c0f5f3a0c5ed31e2ff27d00c793c89cc1c840",
+    "xai": {
+      "schema": "tutor-xai/1",
+      "decision": "ACT-L-LES005",
+      "decision_source": "mask_removed_higher_q_action",
+      "forced": false,
+      "mask_reason": null,
+      "mask_actions": [
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-E-EX001",
+        "ACT-E-EX004"
+      ],
+      "eligible_before_mask": [
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-E-EX001",
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004"
+      ],
+      "mask_narrowed": true,
+      "mask_removed_actions": [
+        "ACT-E-EX002",
+        "ACT-E-EX003"
+      ],
+      "q_values": {
+        "ACT-L-LES004": 0.38540774999999994,
+        "ACT-L-LES005": 3.775370862995563,
+        "ACT-L-LES006": 1.0837391037334096,
+        "ACT-E-EX001": 1.0488691428571426,
+        "ACT-E-EX004": 1.664101475369377
+      },
+      "tie_break": null,
+      "attributions": {
+        "mastery": 0.5278173469065466,
+        "evidence": 0.5278173469065466,
+        "recent_trend": 0.0,
+        "budget": 0.5278173469065466,
+        "repetition": 0.5278173469065466,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "baselines": {
+        "neutral": {
+          "baseline_value": 0.0,
+          "full_value": 2.1112693876261863,
+          "value_difference": 2.1112693876261863,
+          "shapley": {
+            "mastery": 0.5278173469065466,
+            "evidence": 0.5278173469065466,
+            "recent_trend": 0.0,
+            "budget": 0.5278173469065466,
+            "repetition": 0.5278173469065466,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": 0.0
+        },
+        "low_mastery": {
+          "baseline_value": 0.0,
+          "full_value": 2.1112693876261863,
+          "value_difference": 2.1112693876261863,
+          "shapley": {
+            "mastery": 1.0556346938130927,
+            "evidence": 1.0556346938130927,
+            "recent_trend": 0.0,
+            "budget": 0.0,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": -8.881784197001252e-16
+        }
+      },
+      "ablation": {
+        "mastery": 2.1112693876261863,
+        "evidence": 2.1112693876261863,
+        "recent_trend": 0.0,
+        "budget": 2.1112693876261863,
+        "repetition": 2.1112693876261863,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "top_features": [
+        "budget",
+        "evidence"
+      ],
+      "margin": 2.1112693876261863,
+      "attribution_applicable": false,
+      "sparsity_warning": false,
+      "sparsity_sentence": null,
+      "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator.",
+      "educator_summary": "The learning rules restricted the eligible activities before the table was read, and if / elif / else was the best of the remaining ones. These are model explanations, not causal claims."
+    }
+  },
+  "q_driven_lesson": {
+    "policy": "baseline_1200",
+    "profile": "beginner",
+    "seed": 2000000,
+    "step": 0,
+    "observation": {
+      "learner_id": "SIM-f00069bd94eb77f4",
+      "step_index": 0,
+      "mastery_threshold": 0.7,
+      "recent_scores": {
+        "variables_types": [],
+        "conditionals": [],
+        "loops": []
+      },
+      "exercise_visits": {},
+      "pace": 0.0,
+      "preferences": {},
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.6,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        },
+        "conditionals": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        },
+        "loops": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        }
+      },
+      "knowledge_gaps": [
+        {
+          "skill_id": "conditionals",
+          "severity": "medium",
+          "reason": "below threshold"
+        },
+        {
+          "skill_id": "loops",
+          "severity": "medium",
+          "reason": "below threshold"
+        },
+        {
+          "skill_id": "variables_types",
+          "severity": "medium",
+          "reason": "below threshold"
+        }
+      ],
+      "diagnostic_skill_scores": {
+        "variables_types": 0.6666666666666666,
+        "conditionals": 0.25,
+        "loops": 0.25
+      },
+      "completed_lessons": [],
+      "completed_exercises": [],
+      "attempts_used": 0,
+      "attempts_remaining": 60,
+      "learning_status": "active",
+      "last_result": null,
+      "final_assessment": null,
+      "eligible_actions": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003"
+      ]
+    },
+    "action": "ACT-L-LES003",
+    "forced": false,
+    "action_type": "lesson",
+    "observation_hash": "dd5dc3d7bf73806d51334911ce8e779e937b68f74094f9d41678a4137456974e",
+    "xai": {
+      "schema": "tutor-xai/1",
+      "decision": "ACT-L-LES003",
+      "decision_source": "learned_q_value",
+      "forced": false,
+      "mask_reason": null,
+      "mask_actions": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003"
+      ],
+      "eligible_before_mask": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003"
+      ],
+      "mask_narrowed": false,
+      "mask_removed_actions": [],
+      "q_values": {
+        "ACT-L-LES001": 9.188912003115753,
+        "ACT-L-LES002": 8.086212942426341,
+        "ACT-L-LES003": 10.186282416747236
+      },
+      "tie_break": null,
+      "attributions": {
+        "mastery": 0.3324568045438276,
+        "evidence": 0.3324568045438276,
+        "recent_trend": 0.0,
+        "budget": 0.3324568045438276,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "baselines": {
+        "neutral": {
+          "baseline_value": 0.0,
+          "full_value": 0.9973704136314829,
+          "value_difference": 0.9973704136314829,
+          "shapley": {
+            "mastery": 0.3324568045438276,
+            "evidence": 0.3324568045438276,
+            "recent_trend": 0.0,
+            "budget": 0.3324568045438276,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": -2.220446049250313e-16
+        },
+        "low_mastery": {
+          "baseline_value": 0.0,
+          "full_value": 0.9973704136314829,
+          "value_difference": 0.9973704136314829,
+          "shapley": {
+            "mastery": 0.6036852068157414,
+            "evidence": 0.3936852068157414,
+            "recent_trend": 0.0,
+            "budget": 0.0,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": -1.1102230246251565e-16
+        }
+      },
+      "ablation": {
+        "mastery": 0.9973704136314829,
+        "evidence": 0.9973704136314829,
+        "recent_trend": 0.0,
+        "budget": 0.9973704136314829,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "top_features": [
+        "budget",
+        "evidence"
+      ],
+      "margin": 0.9973704136314829,
+      "attribution_applicable": true,
+      "sparsity_warning": false,
+      "sparsity_sentence": null,
+      "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator.",
+      "educator_summary": "The Tutor selected Type Conversion because the learned values favour it in this state (margin +0.997 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims."
+    }
+  },
+  "q_driven_exercise": {
+    "policy": "baseline_1200",
+    "profile": "beginner",
+    "seed": 2000000,
+    "step": 3,
+    "observation": {
+      "learner_id": "SIM-f00069bd94eb77f4",
+      "step_index": 3,
+      "mastery_threshold": 0.7,
+      "recent_scores": {
+        "variables_types": [],
+        "conditionals": [],
+        "loops": []
+      },
+      "exercise_visits": {},
+      "pace": 1.0,
+      "preferences": {},
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.6,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        },
+        "conditionals": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        },
+        "loops": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        }
+      },
+      "knowledge_gaps": [
+        {
+          "skill_id": "conditionals",
+          "severity": "medium",
+          "reason": "below threshold"
+        },
+        {
+          "skill_id": "loops",
+          "severity": "medium",
+          "reason": "below threshold"
+        },
+        {
+          "skill_id": "variables_types",
+          "severity": "medium",
+          "reason": "below threshold"
+        }
+      ],
+      "diagnostic_skill_scores": {
+        "variables_types": 0.6666666666666666,
+        "conditionals": 0.25,
+        "loops": 0.25
+      },
+      "completed_lessons": [
+        "LES003",
+        "LES001",
+        "LES002"
+      ],
+      "completed_exercises": [],
+      "attempts_used": 3,
+      "attempts_remaining": 57,
+      "learning_status": "active",
+      "last_result": {
+        "action_id": "ACT-L-LES002",
+        "action_type": "lesson",
+        "score": null,
+        "skill_scores": {},
+        "questions_attempted": 0,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "final_assessment": null,
+      "eligible_actions": [
+        "ACT-E-EX001",
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004"
+      ]
+    },
+    "action": "ACT-E-EX003",
+    "forced": false,
+    "action_type": "exercise",
+    "observation_hash": "2a23b99624677e4abe0e1bceaff1661a6bc75e04686aa13731bb3797f13e3072",
+    "xai": {
+      "schema": "tutor-xai/1",
+      "decision": "ACT-E-EX003",
+      "decision_source": "learned_q_value",
+      "forced": false,
+      "mask_reason": null,
+      "mask_actions": [
+        "ACT-E-EX001",
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004"
+      ],
+      "eligible_before_mask": [
+        "ACT-E-EX001",
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004"
+      ],
+      "mask_narrowed": false,
+      "mask_removed_actions": [],
+      "q_values": {
+        "ACT-E-EX001": 1.1694642857142856,
+        "ACT-E-EX002": 1.6261875,
+        "ACT-E-EX003": 7.058667799578635,
+        "ACT-E-EX004": 4.497325573573738
+      },
+      "tie_break": null,
+      "attributions": {
+        "mastery": 0.8537807420016326,
+        "evidence": 0.8537807420016326,
+        "recent_trend": 0.0,
+        "budget": 0.8537807420016326,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "baselines": {
+        "neutral": {
+          "baseline_value": 0.0,
+          "full_value": 2.5613422260048972,
+          "value_difference": 2.5613422260048972,
+          "shapley": {
+            "mastery": 0.8537807420016326,
+            "evidence": 0.8537807420016326,
+            "recent_trend": 0.0,
+            "budget": 0.8537807420016326,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": 4.440892098500626e-16
+        },
+        "low_mastery": {
+          "baseline_value": 0.0,
+          "full_value": 2.5613422260048972,
+          "value_difference": 2.5613422260048972,
+          "shapley": {
+            "mastery": 1.2806711130024488,
+            "evidence": 1.2806711130024488,
+            "recent_trend": 0.0,
+            "budget": 0.0,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": 4.440892098500626e-16
+        }
+      },
+      "ablation": {
+        "mastery": 2.5613422260048972,
+        "evidence": 2.5613422260048972,
+        "recent_trend": 0.0,
+        "budget": 2.5613422260048972,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "top_features": [
+        "budget",
+        "evidence"
+      ],
+      "margin": 2.5613422260048972,
+      "attribution_applicable": true,
+      "sparsity_warning": false,
+      "sparsity_sentence": null,
+      "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator.",
+      "educator_summary": "The Tutor selected Boolean Values because the learned values favour it in this state (margin +2.561 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims."
+    }
+  },
+  "challenge_or_checkpoint": {
+    "policy": "baseline_1200",
+    "profile": "beginner",
+    "seed": 2000000,
+    "step": 5,
+    "observation": {
+      "learner_id": "SIM-f00069bd94eb77f4",
+      "step_index": 5,
+      "mastery_threshold": 0.7,
+      "recent_scores": {
+        "variables_types": [
+          1.0,
+          1.0
+        ],
+        "conditionals": [],
+        "loops": []
+      },
+      "exercise_visits": {
+        "EX003": 1,
+        "EX002": 1
+      },
+      "pace": 1.2,
+      "preferences": {},
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.75,
+          "evidence_count": 6,
+          "has_evidence": true,
+          "mastery_status": "Proficient"
+        },
+        "conditionals": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        },
+        "loops": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        }
+      },
+      "knowledge_gaps": [
+        {
+          "skill_id": "conditionals",
+          "severity": "medium",
+          "reason": "below threshold"
+        },
+        {
+          "skill_id": "loops",
+          "severity": "medium",
+          "reason": "below threshold"
+        }
+      ],
+      "diagnostic_skill_scores": {
+        "variables_types": 0.6666666666666666,
+        "conditionals": 0.25,
+        "loops": 0.25
+      },
+      "completed_lessons": [
+        "LES003",
+        "LES001",
+        "LES002"
+      ],
+      "completed_exercises": [
+        "EX003",
+        "EX002"
+      ],
+      "attempts_used": 6,
+      "attempts_remaining": 54,
+      "learning_status": "active",
+      "last_result": {
+        "action_id": "ACT-E-EX002",
+        "action_type": "exercise",
+        "score": 1.0,
+        "skill_scores": {
+          "variables_types": 1.0
+        },
+        "questions_attempted": 2,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "final_assessment": null,
+      "eligible_actions": [
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-E-EX001",
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004",
+        "CP001",
+        "CH001"
+      ]
+    },
+    "action": "CH001",
+    "forced": true,
+    "action_type": "challenge",
+    "observation_hash": "cb221b113435a0368c232a3f4da2f3daa79fc8839986b2f1ce6f6e979081b9a1",
+    "xai": {
+      "schema": "tutor-xai/1",
+      "decision": "CH001",
+      "decision_source": "mask_only_one_action",
+      "forced": true,
+      "mask_reason": "only_one_action_survives_authoritative_mask",
+      "mask_actions": [
+        "CH001"
+      ],
+      "eligible_before_mask": [
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-E-EX001",
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004",
+        "CP001",
+        "CH001"
+      ],
+      "mask_narrowed": true,
+      "attributions": {},
+      "baselines": {},
+      "ablation": {},
+      "top_features": [],
+      "margin": 0.0,
+      "attribution_applicable": false,
+      "sparsity_warning": false,
+      "sparsity_sentence": null,
+      "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator.",
+      "educator_summary": "Trace assignment and conversion was the only eligible learning activity, so the learning rules decided this step and the learned table was not consulted. No feature attribution applies."
+    }
+  },
+  "sparsity_warning": {
+    "policy": "baseline_1200",
+    "profile": "intermediate",
+    "seed": 2000001,
+    "step": 17,
+    "observation": {
+      "learner_id": "SIM-21746b106f3150db",
+      "step_index": 17,
+      "mastery_threshold": 0.7,
+      "recent_scores": {
+        "variables_types": [
+          0.5,
+          0.5
+        ],
+        "conditionals": [
+          1.0,
+          0.0
+        ],
+        "loops": [
+          1.0,
+          1.0
+        ]
+      },
+      "exercise_visits": {
+        "EX011": 1,
+        "EX009": 1,
+        "EX002": 1,
+        "EX004": 1,
+        "EX003": 1,
+        "EX006": 1
+      },
+      "pace": 1.18,
+      "preferences": {},
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.7692307692307693,
+          "evidence_count": 11,
+          "has_evidence": true,
+          "mastery_status": "Proficient"
+        },
+        "conditionals": {
+          "mastery_estimate": 0.7142857142857143,
+          "evidence_count": 5,
+          "has_evidence": true,
+          "mastery_status": "Proficient"
+        },
+        "loops": {
+          "mastery_estimate": 0.8333333333333334,
+          "evidence_count": 10,
+          "has_evidence": true,
+          "mastery_status": "Proficient"
+        }
+      },
+      "knowledge_gaps": [],
+      "diagnostic_skill_scores": {
+        "variables_types": 1.0,
+        "conditionals": 1.0,
+        "loops": 0.75
+      },
+      "completed_lessons": [
+        "LES003",
+        "LES005",
+        "LES007",
+        "LES002",
+        "LES008",
+        "LES009",
+        "LES001"
+      ],
+      "completed_exercises": [
+        "EX011",
+        "EX009",
+        "EX002",
+        "EX004",
+        "EX003",
+        "EX006"
+      ],
+      "attempts_used": 20,
+      "attempts_remaining": 40,
+      "learning_status": "active",
+      "last_result": {
+        "action_id": "CP001",
+        "action_type": "checkpoint",
+        "score": 0.5,
+        "skill_scores": {
+          "variables_types": 0.5
+        },
+        "questions_attempted": 1,
+        "passed": null,
+        "assessment_mode": null
+      },
+      "final_assessment": null,
+      "eligible_actions": [
+        "ACT-L-LES004",
+        "ACT-L-LES006",
+        "ACT-E-EX001",
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004",
+        "ACT-E-EX006",
+        "ACT-E-EX007",
+        "ACT-E-EX009",
+        "ACT-E-EX010",
+        "ACT-E-EX011",
+        "ACT-E-EX012"
+      ]
+    },
+    "action": "ACT-L-LES004",
+    "forced": false,
+    "action_type": "lesson",
+    "observation_hash": "110e6300000aea0c17df5d406c9d9abec7cd18c935f9c1a5a9e8cc5155979cf7",
+    "xai": {
+      "schema": "tutor-xai/1",
+      "decision": "ACT-L-LES004",
+      "decision_source": "untried_default_tie_break",
+      "forced": false,
+      "mask_reason": null,
+      "mask_actions": [
+        "ACT-L-LES004",
+        "ACT-L-LES006",
+        "ACT-E-EX001",
+        "ACT-E-EX007",
+        "ACT-E-EX010",
+        "ACT-E-EX012"
+      ],
+      "eligible_before_mask": [
+        "ACT-L-LES004",
+        "ACT-L-LES006",
+        "ACT-E-EX001",
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004",
+        "ACT-E-EX006",
+        "ACT-E-EX007",
+        "ACT-E-EX009",
+        "ACT-E-EX010",
+        "ACT-E-EX011",
+        "ACT-E-EX012"
+      ],
+      "mask_narrowed": true,
+      "mask_removed_actions": [
+        "ACT-E-EX002",
+        "ACT-E-EX003",
+        "ACT-E-EX004",
+        "ACT-E-EX006",
+        "ACT-E-EX009",
+        "ACT-E-EX011"
+      ],
+      "q_values": {
+        "ACT-L-LES004": 0.0,
+        "ACT-L-LES006": 0.0,
+        "ACT-E-EX001": 0.0,
+        "ACT-E-EX007": 0.0,
+        "ACT-E-EX010": 0.0,
+        "ACT-E-EX012": 0.0
+      },
+      "tie_break": {
+        "tied_actions": [
+          "ACT-L-LES004",
+          "ACT-L-LES006",
+          "ACT-E-EX001",
+          "ACT-E-EX007",
+          "ACT-E-EX010",
+          "ACT-E-EX012"
+        ],
+        "tied_value": 0.0,
+        "decided_by": "catalogue_order",
+        "components": {
+          "ACT-L-LES004": {
+            "preference": 0,
+            "uncompleted_content": 3,
+            "difficulty_fit": 1
+          },
+          "ACT-L-LES006": {
+            "preference": 0,
+            "uncompleted_content": 3,
+            "difficulty_fit": 1
+          },
+          "ACT-E-EX001": {
+            "preference": 0,
+            "uncompleted_content": 2,
+            "difficulty_fit": 2
+          },
+          "ACT-E-EX007": {
+            "preference": 0,
+            "uncompleted_content": 2,
+            "difficulty_fit": 2
+          },
+          "ACT-E-EX010": {
+            "preference": 0,
+            "uncompleted_content": 2,
+            "difficulty_fit": 2
+          },
+          "ACT-E-EX012": {
+            "preference": 0,
+            "uncompleted_content": 2,
+            "difficulty_fit": 3
+          }
+        }
+      },
+      "attributions": {
+        "mastery": 0.0,
+        "evidence": 0.0,
+        "recent_trend": 0.0,
+        "budget": 0.0,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "baselines": {
+        "neutral": {
+          "baseline_value": 0.0,
+          "full_value": 0.0,
+          "value_difference": 0.0,
+          "shapley": {
+            "mastery": 0.0,
+            "evidence": 0.0,
+            "recent_trend": 0.0,
+            "budget": 0.0,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": 0.0
+        },
+        "low_mastery": {
+          "baseline_value": 0.0,
+          "full_value": 0.0,
+          "value_difference": 0.0,
+          "shapley": {
+            "mastery": 0.0,
+            "evidence": 0.0,
+            "recent_trend": 0.0,
+            "budget": 0.0,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": 0.0
+        }
+      },
+      "ablation": {
+        "mastery": 0.0,
+        "evidence": 0.0,
+        "recent_trend": 0.0,
+        "budget": 0.0,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "top_features": [
+        "budget",
+        "evidence"
+      ],
+      "margin": 0.0,
+      "attribution_applicable": false,
+      "sparsity_warning": true,
+      "sparsity_sentence": "Boolean Logic has no learned value in this state; its default zero may have affected the choice.",
+      "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator.",
+      "educator_summary": "No eligible activity had a learned value here, so all of them scored zero and the deterministic rule chose Boolean Logic. These are model explanations, not causal claims."
+    }
+  },
+  "profile_beginner": {
+    "policy": "baseline_1200",
+    "profile": "beginner",
+    "seed": 2000000,
+    "step": 0,
+    "observation": {
+      "learner_id": "SIM-f00069bd94eb77f4",
+      "step_index": 0,
+      "mastery_threshold": 0.7,
+      "recent_scores": {
+        "variables_types": [],
+        "conditionals": [],
+        "loops": []
+      },
+      "exercise_visits": {},
+      "pace": 0.0,
+      "preferences": {},
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.6,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        },
+        "conditionals": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        },
+        "loops": {
+          "mastery_estimate": 0.4,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Developing"
+        }
+      },
+      "knowledge_gaps": [
+        {
+          "skill_id": "conditionals",
+          "severity": "medium",
+          "reason": "below threshold"
+        },
+        {
+          "skill_id": "loops",
+          "severity": "medium",
+          "reason": "below threshold"
+        },
+        {
+          "skill_id": "variables_types",
+          "severity": "medium",
+          "reason": "below threshold"
+        }
+      ],
+      "diagnostic_skill_scores": {
+        "variables_types": 0.6666666666666666,
+        "conditionals": 0.25,
+        "loops": 0.25
+      },
+      "completed_lessons": [],
+      "completed_exercises": [],
+      "attempts_used": 0,
+      "attempts_remaining": 60,
+      "learning_status": "active",
+      "last_result": null,
+      "final_assessment": null,
+      "eligible_actions": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003"
+      ]
+    },
+    "action": "ACT-L-LES003",
+    "forced": false,
+    "action_type": "lesson",
+    "observation_hash": "dd5dc3d7bf73806d51334911ce8e779e937b68f74094f9d41678a4137456974e",
+    "xai": {
+      "schema": "tutor-xai/1",
+      "decision": "ACT-L-LES003",
+      "decision_source": "learned_q_value",
+      "forced": false,
+      "mask_reason": null,
+      "mask_actions": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003"
+      ],
+      "eligible_before_mask": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003"
+      ],
+      "mask_narrowed": false,
+      "mask_removed_actions": [],
+      "q_values": {
+        "ACT-L-LES001": 9.188912003115753,
+        "ACT-L-LES002": 8.086212942426341,
+        "ACT-L-LES003": 10.186282416747236
+      },
+      "tie_break": null,
+      "attributions": {
+        "mastery": 0.3324568045438276,
+        "evidence": 0.3324568045438276,
+        "recent_trend": 0.0,
+        "budget": 0.3324568045438276,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "baselines": {
+        "neutral": {
+          "baseline_value": 0.0,
+          "full_value": 0.9973704136314829,
+          "value_difference": 0.9973704136314829,
+          "shapley": {
+            "mastery": 0.3324568045438276,
+            "evidence": 0.3324568045438276,
+            "recent_trend": 0.0,
+            "budget": 0.3324568045438276,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": -2.220446049250313e-16
+        },
+        "low_mastery": {
+          "baseline_value": 0.0,
+          "full_value": 0.9973704136314829,
+          "value_difference": 0.9973704136314829,
+          "shapley": {
+            "mastery": 0.6036852068157414,
+            "evidence": 0.3936852068157414,
+            "recent_trend": 0.0,
+            "budget": 0.0,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": -1.1102230246251565e-16
+        }
+      },
+      "ablation": {
+        "mastery": 0.9973704136314829,
+        "evidence": 0.9973704136314829,
+        "recent_trend": 0.0,
+        "budget": 0.9973704136314829,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "top_features": [
+        "budget",
+        "evidence"
+      ],
+      "margin": 0.9973704136314829,
+      "attribution_applicable": true,
+      "sparsity_warning": false,
+      "sparsity_sentence": null,
+      "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator.",
+      "educator_summary": "The Tutor selected Type Conversion because the learned values favour it in this state (margin +0.997 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims."
+    }
+  },
+  "profile_intermediate": {
+    "policy": "baseline_1200",
+    "profile": "intermediate",
+    "seed": 2000000,
+    "step": 0,
+    "observation": {
+      "learner_id": "SIM-3ed9554553134fda",
+      "step_index": 0,
+      "mastery_threshold": 0.7,
+      "recent_scores": {
+        "variables_types": [],
+        "conditionals": [],
+        "loops": []
+      },
+      "exercise_visits": {},
+      "pace": 0.0,
+      "preferences": {},
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.8,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Proficient"
+        },
+        "conditionals": {
+          "mastery_estimate": 0.8,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Proficient"
+        },
+        "loops": {
+          "mastery_estimate": 0.2,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Weak"
+        }
+      },
+      "knowledge_gaps": [
+        {
+          "skill_id": "loops",
+          "severity": "high",
+          "reason": "below threshold"
+        }
+      ],
+      "diagnostic_skill_scores": {
+        "variables_types": 1.0,
+        "conditionals": 1.0,
+        "loops": 0.0
+      },
+      "completed_lessons": [],
+      "completed_exercises": [],
+      "attempts_used": 0,
+      "attempts_remaining": 60,
+      "learning_status": "active",
+      "last_result": null,
+      "final_assessment": null,
+      "eligible_actions": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003",
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-L-LES007",
+        "ACT-L-LES008",
+        "ACT-L-LES009"
+      ]
+    },
+    "action": "ACT-L-LES005",
+    "forced": false,
+    "action_type": "lesson",
+    "observation_hash": "675c6e2081119260765b782f8c5faaf7752b764799cfbf3782fcdffe9940c948",
+    "xai": {
+      "schema": "tutor-xai/1",
+      "decision": "ACT-L-LES005",
+      "decision_source": "learned_q_value",
+      "forced": false,
+      "mask_reason": null,
+      "mask_actions": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003",
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-L-LES007",
+        "ACT-L-LES008",
+        "ACT-L-LES009"
+      ],
+      "eligible_before_mask": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003",
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-L-LES007",
+        "ACT-L-LES008",
+        "ACT-L-LES009"
+      ],
+      "mask_narrowed": false,
+      "mask_removed_actions": [],
+      "q_values": {
+        "ACT-L-LES001": 2.0449157327177296,
+        "ACT-L-LES002": 1.858010115546028,
+        "ACT-L-LES003": 0.33527896499999993,
+        "ACT-L-LES004": 0.9204088416414744,
+        "ACT-L-LES005": 5.297788127013518,
+        "ACT-L-LES006": 1.670745755253819,
+        "ACT-L-LES007": 1.0215098999514767,
+        "ACT-L-LES008": 1.044244820201477,
+        "ACT-L-LES009": 1.0240922585433945
+      },
+      "tie_break": null,
+      "attributions": {
+        "mastery": 1.084290798098596,
+        "evidence": 1.084290798098596,
+        "recent_trend": 0.0,
+        "budget": 1.084290798098596,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "baselines": {
+        "neutral": {
+          "baseline_value": 0.0,
+          "full_value": 3.252872394295788,
+          "value_difference": 3.252872394295788,
+          "shapley": {
+            "mastery": 1.084290798098596,
+            "evidence": 1.084290798098596,
+            "recent_trend": 0.0,
+            "budget": 1.084290798098596,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": 0.0
+        },
+        "low_mastery": {
+          "baseline_value": 0.0,
+          "full_value": 3.252872394295788,
+          "value_difference": 3.252872394295788,
+          "shapley": {
+            "mastery": 1.626436197147894,
+            "evidence": 1.626436197147894,
+            "recent_trend": 0.0,
+            "budget": 0.0,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": 0.0
+        }
+      },
+      "ablation": {
+        "mastery": 3.252872394295788,
+        "evidence": 3.252872394295788,
+        "recent_trend": 0.0,
+        "budget": 3.252872394295788,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "top_features": [
+        "budget",
+        "evidence"
+      ],
+      "margin": 3.252872394295788,
+      "attribution_applicable": true,
+      "sparsity_warning": false,
+      "sparsity_sentence": null,
+      "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator.",
+      "educator_summary": "The Tutor selected if / elif / else because the learned values favour it in this state (margin +3.253 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims."
+    }
+  },
+  "profile_advanced": {
+    "policy": "baseline_1200",
+    "profile": "advanced",
+    "seed": 2000000,
+    "step": 0,
+    "observation": {
+      "learner_id": "SIM-2014cc99814e91e6",
+      "step_index": 0,
+      "mastery_threshold": 0.7,
+      "recent_scores": {
+        "variables_types": [],
+        "conditionals": [],
+        "loops": []
+      },
+      "exercise_visits": {},
+      "pace": 0.0,
+      "preferences": {},
+      "skills": {
+        "variables_types": {
+          "mastery_estimate": 0.8,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Proficient"
+        },
+        "conditionals": {
+          "mastery_estimate": 0.8,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Proficient"
+        },
+        "loops": {
+          "mastery_estimate": 0.8,
+          "evidence_count": 3,
+          "has_evidence": true,
+          "mastery_status": "Proficient"
+        }
+      },
+      "knowledge_gaps": [],
+      "diagnostic_skill_scores": {
+        "variables_types": 1.0,
+        "conditionals": 1.0,
+        "loops": 1.0
+      },
+      "completed_lessons": [],
+      "completed_exercises": [],
+      "attempts_used": 0,
+      "attempts_remaining": 60,
+      "learning_status": "active",
+      "last_result": null,
+      "final_assessment": null,
+      "eligible_actions": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003",
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-L-LES007",
+        "ACT-L-LES008",
+        "ACT-L-LES009"
+      ]
+    },
+    "action": "ACT-L-LES007",
+    "forced": false,
+    "action_type": "lesson",
+    "observation_hash": "26335f6c93823d33675395a537d6c52874e0fce9ecc47133ce125e1872682a47",
+    "xai": {
+      "schema": "tutor-xai/1",
+      "decision": "ACT-L-LES007",
+      "decision_source": "learned_q_value",
+      "forced": false,
+      "mask_reason": null,
+      "mask_actions": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003",
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-L-LES007",
+        "ACT-L-LES008",
+        "ACT-L-LES009"
+      ],
+      "eligible_before_mask": [
+        "ACT-L-LES001",
+        "ACT-L-LES002",
+        "ACT-L-LES003",
+        "ACT-L-LES004",
+        "ACT-L-LES005",
+        "ACT-L-LES006",
+        "ACT-L-LES007",
+        "ACT-L-LES008",
+        "ACT-L-LES009"
+      ],
+      "mask_narrowed": false,
+      "mask_removed_actions": [],
+      "q_values": {
+        "ACT-L-LES001": 8.208198025018723,
+        "ACT-L-LES002": 10.52190609402227,
+        "ACT-L-LES003": 14.536557729048395,
+        "ACT-L-LES004": 13.708277783253754,
+        "ACT-L-LES005": 7.731626033046515,
+        "ACT-L-LES006": 12.884436374493404,
+        "ACT-L-LES007": 15.442898079161589,
+        "ACT-L-LES008": 8.404859030204516,
+        "ACT-L-LES009": 10.898555630734005
+      },
+      "tie_break": null,
+      "attributions": {
+        "mastery": 0.3021134500377312,
+        "evidence": 0.3021134500377312,
+        "recent_trend": 0.0,
+        "budget": 0.3021134500377312,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "baselines": {
+        "neutral": {
+          "baseline_value": 0.0,
+          "full_value": 0.9063403501131937,
+          "value_difference": 0.9063403501131937,
+          "shapley": {
+            "mastery": 0.3021134500377312,
+            "evidence": 0.3021134500377312,
+            "recent_trend": 0.0,
+            "budget": 0.3021134500377312,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": 0.0
+        },
+        "low_mastery": {
+          "baseline_value": 0.0,
+          "full_value": 0.9063403501131937,
+          "value_difference": 0.9063403501131937,
+          "shapley": {
+            "mastery": 0.453170175056597,
+            "evidence": 0.453170175056597,
+            "recent_trend": 0.0,
+            "budget": 0.0,
+            "repetition": 0.0,
+            "prerequisites_lessons": 0.0,
+            "preferences": 0.0
+          },
+          "coalitions_evaluated": 128,
+          "efficiency_residual": 3.3306690738754696e-16
+        }
+      },
+      "ablation": {
+        "mastery": 0.9063403501131937,
+        "evidence": 0.9063403501131937,
+        "recent_trend": 0.0,
+        "budget": 0.9063403501131937,
+        "repetition": 0.0,
+        "prerequisites_lessons": 0.0,
+        "preferences": 0.0
+      },
+      "top_features": [
+        "budget",
+        "evidence"
+      ],
+      "margin": 0.9063403501131937,
+      "attribution_applicable": true,
+      "sparsity_warning": false,
+      "sparsity_sentence": null,
+      "claim": "These are model explanations under the declared interventions, not causal claims about learning, and they say nothing about the hidden simulator.",
+      "educator_summary": "The Tutor selected for Loops because the learned values favour it in this state (margin +0.906 over the next eligible activity); the strongest model signals were budget and evidence. These are model explanations, not causal claims."
+    }
+  }
+}

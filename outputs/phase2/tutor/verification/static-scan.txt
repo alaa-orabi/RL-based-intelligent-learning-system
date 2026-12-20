@@ -1,0 +1,1 @@
+Static scan: clean (72 Python files in src/ and app/).

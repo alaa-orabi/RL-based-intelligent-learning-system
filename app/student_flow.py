@@ -11,6 +11,7 @@ by the tests. Every write goes through Person 1/2's public API and the shared
 helpers already used by the Assessment & Scoring Demo page, so attempt storage,
 budget accounting, eligibility, and feedback rules are never reimplemented.
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -21,6 +22,7 @@ from app.pages.assessment_demo import (
     get_safe_student_questions,
     submit_assessment_attempt,
 )
+from src.content.settings import curriculum_settings
 from src.api import (
     check_eligibility,
     get_eligible_activities,
@@ -32,9 +34,9 @@ from src.simulator.actions import build_eligibility_catalog
 from src.common.constants import (
     DIAGNOSTIC_ASSESSMENT_ID,
     FINAL_ASSESSMENT_ID,
-    PREREQUISITES,
     SKILL_IDS,
 )
+from src.learner.state import final_completed
 from src.rl import QLearningPolicy, load_policy_safely, recommend_next_activity
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,15 +63,11 @@ def diagnostic_completed(state: dict) -> bool:
     )
 
 
-def final_completed(state: dict) -> bool:
-    return state.get("final_assessment") is not None
-
-
 def current_stage(state: dict) -> str:
     """One of: diagnostic, learning, finished."""
     if final_completed(state):
         return "finished"
-    if not diagnostic_completed(state):
+    if not diagnostic_completed(state) and state.get("onboarding") != "default":
         return "diagnostic"
     return "learning"
 
@@ -146,17 +144,27 @@ def new_goal_activities(
         return []
     action_table = policy.action_table
     eligible = get_eligible_activities(
-        build_eligibility_catalog(action_table), state, PREREQUISITES,
-        get_lessons(), {}, exercises=get_exercises(),
+        build_eligibility_catalog(action_table),
+        state,
+        curriculum_settings()["prerequisites"],
+        get_lessons(),
+        {},
+        exercises=get_exercises(),
     )
-    done = set(state.get("completed_lessons", [])) | set(state.get("completed_exercises", []))
+    done = set(state.get("completed_lessons", [])) | set(
+        state.get("completed_exercises", [])
+    )
     result = []
     for item in eligible:
         action_id = item["activity_id"]
         meta = action_table.get(action_id)
-        if (item.get("eligibility_mode") != "review" and meta is not None
-                and meta["skill_id"] in goals and meta["content_id"] not in done
-                and action_id not in result):
+        if (
+            item.get("eligibility_mode") != "review"
+            and meta is not None
+            and meta["skill_id"] in goals
+            and meta["content_id"] not in done
+            and action_id not in result
+        ):
             result.append(action_id)
     return result
 
@@ -179,34 +187,26 @@ def next_recommendation(
     """
     if final_completed(state):
         return None
-    goals = validate_goals(goal_skill_ids)
+    goals = validate_goals(
+        state.get("goals", []) if goal_skill_ids is None else goal_skill_ids
+    )
     if set(goals) == set(SKILL_IDS):
         goals = []  # the whole course: identical to the evaluated policy behaviour
     focus = new_goal_activities(state, policy, goals)
     if focus:
-        recommendation = recommend_next_activity(state, _FocusedPolicy(policy, focus), goal_skill_ids=goals)
+        recommendation = recommend_next_activity(
+            state, _FocusedPolicy(policy, focus), goal_skill_ids=goals
+        )
     else:
         recommendation = recommend_next_activity(state, policy)
     if recommendation is not None:
         recommendation = dict(recommendation)
         recommendation["assessment_mode"] = (
-            "exit_evaluation" if state.get("learning_status") == "terminated" else "official_final"
+            "exit_evaluation"
+            if state.get("learning_status") == "terminated"
+            else "official_final"
         )
         return recommendation
-    if state.get("learning_status") == "terminated":
-        return {
-            "action_id": FINAL_ASSESSMENT_ID,
-            "action_type": "final",
-            "content_id": FINAL_ASSESSMENT_ID,
-            "skill_id": None,
-            "title": "Exit Evaluation",
-            "estimated_mastery": None,
-            "assessment_mode": "exit_evaluation",
-            "explanation": (
-                "The 60-attempt learning budget is used up before the final unlocked. "
-                "One exit evaluation is allowed; passing it does not grant course completion."
-            ),
-        }
     return None
 
 
@@ -260,28 +260,74 @@ def complete_lesson(state: dict, lesson_id: str, state_path: str | Path) -> dict
 def submit_exercise(
     state: dict,
     exercise_id: str,
-    answers: dict,
+    answers: dict | None,
     state_path: str | Path,
+    *,
+    answer_provider: Callable[[str], dict] | None = None,
+    on_practice_submitted: Callable[[str], None] | None = None,
 ) -> dict:
     """Submit every PRAC question of an exercise as its own attempt.
 
-    `answers` maps question_id -> answer. Submission stops early if the
+    UI forms provide an answer map. Simulations request each answer only when its
+    question is eligible and update the student after the attempt is stored.
+    Submission stops early if the
     activity budget runs out in the middle of the exercise (same rule as the
     simulator). Returns the persisted state and the per-question outcomes.
     """
     outcomes = []
     current = state
+    skill_id = get_exercise(exercise_id)["skill_id"]
     for assessment_id in exercise_assessment_ids(exercise_id):
-        descriptor = {"activity_id": f"ACT-P-{assessment_id}", "activity_type": "practice"}
-        if not check_eligibility(descriptor, current, PREREQUISITES, exercises=get_exercises()):
+        descriptor = {
+            "activity_id": f"ACT-P-{assessment_id}",
+            "activity_type": "practice",
+        }
+        if not check_eligibility(
+            descriptor,
+            current,
+            curriculum_settings()["prerequisites"],
+            exercises=get_exercises(),
+        ):
             break
-        question_ids = [q["question_id"] for q in get_safe_student_questions(assessment_id)]
-        payload = {qid: answers.get(qid) for qid in question_ids}
+        question_ids = [
+            q["question_id"] for q in get_safe_student_questions(assessment_id)
+        ]
+        supplied = answers
+        if supplied is None:
+            supplied = answer_provider(assessment_id) if answer_provider else {}
+        payload = {qid: supplied.get(qid) for qid in question_ids}
         outcome = submit_assessment_attempt(current, assessment_id, payload, state_path)
         outcomes.append(outcome)
         current = outcome["state"]
+        if on_practice_submitted is not None:
+            on_practice_submitted(skill_id)
     if not outcomes:
         raise ValueError(f"Exercise {exercise_id} is not currently eligible")
+    if len(outcomes) > 1:
+        from src.learner.privacy import engagement_flag
+        from app.ui.state_manager import commit_learner_state
+
+        grouped = {
+            q: a
+            for r in current["attempt_history"][-len(outcomes) :]
+            for q, a in (r.get("submitted_answers") or {}).items()
+        }
+        flag = engagement_flag(
+            {q: answers.get(q) for q in grouped} if answers is not None else grouped
+        )
+        if flag:
+            event = {
+                "activity_id": exercise_id,
+                "attempt_id": current["attempt_history"][-1]["attempt_id"],
+                "flag": flag,
+            }
+            current = commit_learner_state(
+                {
+                    **current,
+                    "quality_flags": [*current.get("quality_flags", []), event],
+                },
+                state_path,
+            )
     scores = [o["score_result"]["normalized_score"] for o in outcomes]
     return {
         "state": current,
@@ -313,6 +359,8 @@ def perform_recommendation(
     state_path: str | Path,
     answer_provider: Callable[[str], dict] | None = None,
     answers: dict | None = None,
+    *,
+    on_practice_submitted: Callable[[str], None] | None = None,
 ) -> dict:
     """Execute a recommended activity. Returns {'state', 'kind', 'score', ...}.
 
@@ -320,22 +368,53 @@ def perform_recommendation(
     (assessment_id -> {question_id: answer}, used by the scripted demo).
     """
     kind = recommendation["action_type"]
+    if kind in ("challenge", "checkpoint"):
+        from src.api import (
+            generate_attempt_id,
+            update_learner_state,
+            score_assessment_by_id,
+        )
+        from app.ui.state_manager import commit_learner_state
+
+        aid = recommendation["content_id"]
+        response = answer_provider(aid) if answer_provider else (answers or {})
+        scored = score_assessment_by_id(aid, response)
+        updated = update_learner_state(
+            state, aid, generate_attempt_id(state), kind, scored, aid, response
+        )
+        saved = commit_learner_state(updated, state_path)
+        if kind == "challenge" and on_practice_submitted:
+            on_practice_submitted(recommendation["skill_id"])
+        return {"kind": kind, "state": saved, "score": scored["score"]}
     if kind == "lesson":
         new_state = complete_lesson(state, recommendation["content_id"], state_path)
         return {"state": new_state, "kind": kind, "score": None}
     if kind in ("exercise", "practice_question"):
         exercise_id = recommendation["content_id"]
-        if answers is None:
-            answers = {}
-            for assessment_id in exercise_assessment_ids(exercise_id):
-                answers.update(answer_provider(assessment_id) if answer_provider else {})
-        result = submit_exercise(state, exercise_id, answers, state_path)
-        return {"state": result["state"], "kind": "exercise", "score": result["score"],
-                "questions_submitted": result["questions_submitted"]}
+        result = submit_exercise(
+            state,
+            exercise_id,
+            answers,
+            state_path,
+            answer_provider=answer_provider,
+            on_practice_submitted=on_practice_submitted,
+        )
+        return {
+            "state": result["state"],
+            "kind": "exercise",
+            "score": result["score"],
+            "questions_submitted": result["questions_submitted"],
+        }
     if kind == "final":
         if answers is None:
             answers = answer_provider(FINAL_ASSESSMENT_ID) if answer_provider else {}
-        outcome = submit_final(state, answers, state_path, recommendation.get("assessment_mode"))
-        return {"state": outcome["state"], "kind": kind,
-                "score": outcome["score_result"]["normalized_score"], "outcome": outcome}
+        outcome = submit_final(
+            state, answers, state_path, recommendation.get("assessment_mode")
+        )
+        return {
+            "state": outcome["state"],
+            "kind": kind,
+            "score": outcome["score_result"]["normalized_score"],
+            "outcome": outcome,
+        }
     raise ValueError(f"Unsupported action type: {kind}")

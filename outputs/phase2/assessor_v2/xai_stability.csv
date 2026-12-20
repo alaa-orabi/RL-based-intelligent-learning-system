@@ -1,0 +1,13 @@
+case,perturbation,same_action,same_status,same_top_witness
+budget_exhausted_official_final,loops mastery 1e-9,True,True,True
+beginner_CONTINUE,loops mastery 1e-9,True,True,True
+final_locked,loops mastery 1e-9,True,True,True
+intermediate_CONTINUE,loops mastery 1e-9,True,True,True
+intermediate_TAKE_FINAL,loops mastery 1e-9,True,True,True
+advanced_TAKE_FINAL,loops mastery 1e-9,True,True,True
+required_exit_evaluation,loops mastery 1e-9,True,True,True
+advanced_CONTINUE,loops mastery 1e-9,True,True,True
+beginner_TAKE_FINAL,loops mastery 1e-9,True,True,True
+boundary_warning_1,loops mastery 1e-9,True,True,True
+boundary_warning_2,loops mastery 1e-9,True,True,True
+no_witness,loops mastery 1e-9,True,True,True

@@ -16,6 +16,7 @@ Metrics per (policy, profile):
                             60) among learners who reached the goal
   * exit evaluations      = learners who used up the budget before the final
 """
+
 from __future__ import annotations
 
 import csv
@@ -59,7 +60,7 @@ def load_episodes(path: str | Path) -> list[dict]:
     rows = []
     with Path(path).open(newline="", encoding="utf-8") as handle:
         for raw in csv.DictReader(handle):
-            rows.append({
+            row = {
                 "policy": raw["policy"],
                 "profile": raw["profile"],
                 "seed": int(raw["seed"]),
@@ -69,7 +70,27 @@ def load_episodes(path: str | Path) -> list[dict]:
                 "final_mode": raw.get("final_mode") or None,
                 "attempts_used": int(raw["attempts_used"]),
                 "num_steps": int(raw["num_steps"]),
-            })
+            }
+            if "exercises" in raw:
+                for key in (
+                    "exercises",
+                    "repeats",
+                    "repeats_after_mastery",
+                    "max_same_exercise",
+                    "difficulty_matches",
+                    "premature",
+                    "premature_at_budget",
+                    "sparse_official",
+                    "official",
+                ):
+                    row[key] = int(raw.get(key, 0))
+                for key, value in raw.items():
+                    if key.startswith(
+                        ("pre_", "post_", "gain_", "mastery_", "hidden_gain")
+                    ):
+                        row[key] = _to_float(value)
+                row["exercise_curve"] = raw["exercise_curve"]
+            rows.append(row)
     if not rows:
         raise ValueError(f"No episodes found in {path}")
     return rows
@@ -80,18 +101,29 @@ def check_same_cases(rows: list[dict]) -> dict:
     and that nobody exceeded the activity limit. Raises on violation."""
     cases: dict[str, set] = {}
     for row in rows:
-        cases.setdefault(row["policy"], set()).add((row["profile"], row["seed"]))
+        keys = cases.setdefault(row["policy"], set())
+        key = (row["profile"], row["seed"])
+        if key in keys:
+            raise ValueError("Duplicate policy/profile/seed case")
+        keys.add(key)
         if row["attempts_used"] > ACTIVITY_LIMIT:
-            raise ValueError(f"{row['policy']} exceeded the {ACTIVITY_LIMIT}-attempt limit")
+            raise ValueError(
+                f"{row['policy']} exceeded the {ACTIVITY_LIMIT}-attempt limit"
+            )
     reference = next(iter(cases.values()))
     for policy, policy_cases in cases.items():
         if policy_cases != reference:
             raise ValueError(f"Policy {policy} was not evaluated on the same learners")
     seeds = sorted({seed for _, seed in reference})
     profiles = sorted({profile for profile, _ in reference})
-    return {"policies": sorted(cases), "learners_per_policy": len(reference),
-            "profiles": profiles, "learners_per_profile": len(reference) // len(profiles),
-            "seed_min": seeds[0], "seed_max": seeds[-1]}
+    return {
+        "policies": sorted(cases),
+        "learners_per_policy": len(reference),
+        "profiles": profiles,
+        "learners_per_profile": len(reference) // len(profiles),
+        "seed_min": seeds[0],
+        "seed_max": seeds[-1],
+    }
 
 
 def _activities(row: dict) -> int:
@@ -105,18 +137,29 @@ def summarise(rows: list[dict]) -> dict:
     reached = [r for r in rows if r["course_completed"]]
     low, high = wilson_interval(len(reached), n)
     scores = [r["final_score"] for r in rows if r["final_score"] is not None]
+    from src.final_eval.metrics import extra_summary
+
     return {
+        **(extra_summary(rows) if rows and "exercises" in rows[0] else {}),
         "learners": n,
         "goal_completion_rate": len(reached) / n if n else 0.0,
         "ci_low": low,
         "ci_high": high,
         "mean_final_score": mean(scores) if scores else None,
-        "mean_activities_to_goal": mean(_activities(r) for r in reached) if reached else None,
-        "median_activities_to_goal": median(_activities(r) for r in reached) if reached else None,
-        "mean_attempts_to_goal": mean(r["attempts_used"] for r in reached) if reached else None,
+        "mean_activities_to_goal": mean(_activities(r) for r in reached)
+        if reached
+        else None,
+        "median_activities_to_goal": median(_activities(r) for r in reached)
+        if reached
+        else None,
+        "mean_attempts_to_goal": mean(r["attempts_used"] for r in reached)
+        if reached
+        else None,
         "mean_attempts_all": mean(r["attempts_used"] for r in rows) if rows else None,
         "final_failed": sum(r["termination_reason"] == "final_failed" for r in rows),
-        "exit_evaluations": sum(r["termination_reason"] == "exit_evaluation_completed" for r in rows),
+        "exit_evaluations": sum(
+            r["termination_reason"] == "exit_evaluation_completed" for r in rows
+        ),
     }
 
 
@@ -179,7 +222,9 @@ def format_console(table: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def write_table(table: list[dict], output_dir: str | Path, meta: dict) -> dict[str, Path]:
+def write_table(
+    table: list[dict], output_dir: str | Path, meta: dict
+) -> dict[str, Path]:
     import json
 
     out = Path(output_dir)
@@ -190,7 +235,9 @@ def write_table(table: list[dict], output_dir: str | Path, meta: dict) -> dict[s
         writer.writeheader()
         writer.writerows(table)
     json_path = out / "results_table.json"
-    json_path.write_text(json.dumps({"meta": meta, "rows": table}, indent=2), encoding="utf-8")
+    json_path.write_text(
+        json.dumps({"meta": meta, "rows": table}, indent=2), encoding="utf-8"
+    )
     md_path = out / "results_table.md"
     md_path.write_text(
         "# Final comparison: RL policies vs baselines\n\n"
@@ -199,10 +246,12 @@ def write_table(table: list[dict], output_dir: str | Path, meta: dict) -> dict[s
         f"(seeds {meta['seed_min']:,}-{meta['seed_max']:,}, never used in training), "
         f"activity limit {ACTIVITY_LIMIT} attempts, success = official final passed (>= 70%).\n\n"
         "## Overall\n\n" + format_markdown(table, ("all",)) + "\n\n"
-        "## By learner profile\n\n" + format_markdown(table, PROFILE_ORDER[:-1]) + "\n\n"
+        "## By learner profile\n\n"
+        + format_markdown(table, PROFILE_ORDER[:-1])
+        + "\n\n"
         "*Activities to goal* and *attempts to goal* are averaged over learners who reached the "
-        "goal only. *Activities* are recommended lessons/exercises; *attempts* are budget units "
-        "(each lesson and each practice question counts 1).\n",
+        "goal only. *Activities* include lessons, exercises, challenges and checkpoints. *Attempts* are budget units "
+        "(one per lesson, ordinary practice item, checkpoint form or challenge form).\n",
         encoding="utf-8",
     )
     return {"csv": csv_path, "json": json_path, "md": md_path}

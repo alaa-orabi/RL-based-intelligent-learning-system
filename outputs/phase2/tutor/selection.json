@@ -1,0 +1,68 @@
+{
+  "declared_before_training": true,
+  "rule": "Highest mean validation official pass rate across the three fits; ties broken by (1) lower mean attempts, (2) higher mean mastery gain, (3) higher mean Tutor episode return, (4) the fixed representation order baseline, trend, uncertainty, difficulty, rich.",
+  "criterion_order": [
+    "pass_rate_mean",
+    "attempts_mean",
+    "mastery_gain_mean",
+    "tutor_return_mean"
+  ],
+  "representation_order": [
+    "baseline",
+    "uncertainty",
+    "rich"
+  ],
+  "representations": [
+    "baseline",
+    "uncertainty",
+    "rich"
+  ],
+  "training_seeds": [
+    1200,
+    21200,
+    41200
+  ],
+  "pilot": {
+    "start": 3000000,
+    "seeds": 10
+  },
+  "validation": {
+    "start": 2000000,
+    "seeds": 30
+  },
+  "test": {
+    "start": 1000000,
+    "seeds": 300
+  },
+  "episodes_per_fit": 2500,
+  "reward_config": {
+    "mastery_gain": 8.0,
+    "score": 2.0,
+    "newly_completed": 1.5,
+    "repetition": 0.75,
+    "budget_cost": 0.1,
+    "forced_decision": 0.0
+  },
+  "hyperparameters": {
+    "learning_rate": 0.15,
+    "discount_factor": 0.98,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay": 0.9988
+  },
+  "baselines": [
+    "rule",
+    "first",
+    "random",
+    "main"
+  ],
+  "assessor": "fixed_rule_assessor",
+  "test_set_policy": "scored once, after the selection is frozen",
+  "selected_representation": "baseline",
+  "representative_seed": 1200,
+  "selected_fit": "baseline_1200",
+  "selected_on": "validation",
+  "test_scored_after_selection": true,
+  "validation_cases": 90,
+  "test_cases": 900
+}

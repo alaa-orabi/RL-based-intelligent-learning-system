@@ -33,7 +33,8 @@ def test_numeric_scoring_accepts_equivalent_number_formats():
 
 def test_code_trace_scoring_compares_output_as_plain_text_or_number():
     assert score_answer(get_internal_question("PR002"), " 53 ")["correct"] is True
-    assert score_answer(get_internal_question("DG006"), "WARM")["correct"] is True
+    assert score_answer(get_internal_question("DG006"), "warm")["correct"] is True
+    assert score_answer(get_internal_question("DG006"), "WARM")["correct"] is False
     assert score_answer(get_internal_question("DG006"), "cold")["correct"] is False
 
 

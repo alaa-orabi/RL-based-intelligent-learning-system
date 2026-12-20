@@ -1,0 +1,77 @@
+{
+  "schema_version": "joint-training-config/1",
+  "carry_streak": true,
+  "tutor_representation": "baseline",
+  "train_seeds": [1200, 21200, 41200],
+  "representative_seed": 1200,
+  "episodes": 600,
+  "dqn_episodes": 450,
+  "profiles": ["beginner", "intermediate", "advanced"],
+  "validation_start": 2000000,
+  "validation_episodes_per_profile": 30,
+  "test_start": 1000000,
+  "test_episodes_per_profile": 300,
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 42,
+  "workers": 8,
+  "output_dir": "outputs/phase2/person4",
+  "assessor_reward_config": {
+    "final_pass": 8.0,
+    "final_fail": -6.0,
+    "attempt_cost": 0.1,
+    "early_penalty": 6.0,
+    "delay_penalty": 0.45,
+    "evidence_bonus": 0.15
+  },
+  "tutor_reward_config": {
+    "mastery_gain": 8.0,
+    "score": 2.0,
+    "newly_completed": 1.5,
+    "repetition": 0.75,
+    "budget_cost": 0.1,
+    "forced_decision": 0.0
+  },
+  "tabular_defaults": {
+    "learning_rate": 0.15,
+    "discount_factor": 0.98,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay": 0.992
+  },
+  "dqn_defaults": {
+    "learning_rate": 0.001,
+    "discount_factor": 0.98,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay": 0.99,
+    "hidden_sizes": [64, 64],
+    "batch_size": 32,
+    "buffer_capacity": 8000,
+    "target_update_steps": 150,
+    "min_replay_size": 128,
+    "double_dqn": true
+  },
+  "tuning_grid": {
+    "q_learning": [
+      {"name": "ql_default", "learning_rate": 0.15, "discount_factor": 0.98, "epsilon_start": 1.0, "epsilon_end": 0.05, "epsilon_decay": 0.992},
+      {"name": "ql_fast_lr", "learning_rate": 0.25, "discount_factor": 0.98, "epsilon_start": 1.0, "epsilon_end": 0.05, "epsilon_decay": 0.992},
+      {"name": "ql_slow_lr", "learning_rate": 0.10, "discount_factor": 0.98, "epsilon_start": 1.0, "epsilon_end": 0.05, "epsilon_decay": 0.992},
+      {"name": "ql_low_gamma", "learning_rate": 0.15, "discount_factor": 0.95, "epsilon_start": 1.0, "epsilon_end": 0.05, "epsilon_decay": 0.992},
+      {"name": "ql_high_decay", "learning_rate": 0.20, "discount_factor": 0.95, "epsilon_start": 0.6, "epsilon_end": 0.05, "epsilon_decay": 0.985}
+    ],
+    "sarsa": [
+      {"name": "sarsa_default", "learning_rate": 0.15, "discount_factor": 0.98, "epsilon_start": 1.0, "epsilon_end": 0.05, "epsilon_decay": 0.992},
+      {"name": "sarsa_fast_lr", "learning_rate": 0.25, "discount_factor": 0.98, "epsilon_start": 1.0, "epsilon_end": 0.05, "epsilon_decay": 0.992},
+      {"name": "sarsa_slow_lr", "learning_rate": 0.10, "discount_factor": 0.98, "epsilon_start": 1.0, "epsilon_end": 0.05, "epsilon_decay": 0.992},
+      {"name": "sarsa_low_gamma", "learning_rate": 0.15, "discount_factor": 0.95, "epsilon_start": 1.0, "epsilon_end": 0.05, "epsilon_decay": 0.992},
+      {"name": "sarsa_high_decay", "learning_rate": 0.20, "discount_factor": 0.95, "epsilon_start": 0.6, "epsilon_end": 0.05, "epsilon_decay": 0.985}
+    ],
+    "dqn": [
+      {"name": "dqn_default", "learning_rate": 0.001, "discount_factor": 0.98, "epsilon_start": 1.0, "epsilon_end": 0.05, "epsilon_decay": 0.99, "hidden_sizes": [64, 64]},
+      {"name": "dqn_lr5e4", "learning_rate": 0.0005, "discount_factor": 0.98, "epsilon_start": 1.0, "epsilon_end": 0.05, "epsilon_decay": 0.99, "hidden_sizes": [64, 64]},
+      {"name": "dqn_low_gamma", "learning_rate": 0.001, "discount_factor": 0.95, "epsilon_start": 1.0, "epsilon_end": 0.05, "epsilon_decay": 0.985, "hidden_sizes": [64, 64]}
+    ]
+  },
+  "selection_criterion": "highest validation pass_rate, then lowest chosen_too_early_rate, forced_at_budget_rate, repetition_rate, mean_attempts",
+  "interaction_log_episodes_per_profile": 2
+}

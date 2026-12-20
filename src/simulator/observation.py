@@ -7,6 +7,7 @@ it also stores per-question final-assessment results (see handoff notes).
 Hidden simulator information (true mastery, answer keys, explanations) is
 never an input to this module.
 """
+
 from __future__ import annotations
 
 import json
@@ -18,11 +19,22 @@ from src.common.constants import (
 )
 
 # Keys that must never appear anywhere inside an agent-visible payload.
-FORBIDDEN_KEYS = frozenset({
-    "true_mastery", "hidden", "hidden_debug", "correct_answer", "explanation",
-    "answer_key", "profile", "profile_name", "base_mastery", "learning_rate",
-    "question_results", "question_correct_final",
-})
+FORBIDDEN_KEYS = frozenset(
+    {
+        "true_mastery",
+        "hidden",
+        "hidden_debug",
+        "correct_answer",
+        "explanation",
+        "answer_key",
+        "profile",
+        "profile_name",
+        "base_mastery",
+        "learning_rate",
+        "question_results",
+        "question_correct_final",
+    }
+)
 
 
 def build_observation(
@@ -33,6 +45,10 @@ def build_observation(
     diagnostic_skill_scores: dict | None,
 ) -> dict:
     """Project learner state into the agent-visible observation (JSON-safe)."""
+    from src.rl.adaptive import interaction_features
+    from src.content.settings import curriculum_settings
+
+    threshold = curriculum_settings()["mastery_threshold"]
     skills = {}
     for skill_id in SKILL_IDS:
         skill = learner_state["skills"][skill_id]
@@ -55,12 +71,20 @@ def build_observation(
     return {
         "learner_id": learner_state["learner_id"],
         "step_index": int(step_index),
+        "mastery_threshold": threshold,
+        **interaction_features(learner_state),
         "skills": skills,
         "knowledge_gaps": [
-            {"skill_id": g["skill_id"], "severity": g["severity"], "reason": g["reason"]}
-            for g in identify_gaps(learner_state)
+            {
+                "skill_id": g["skill_id"],
+                "severity": g["severity"],
+                "reason": g["reason"],
+            }
+            for g in identify_gaps(learner_state, threshold)
         ],
-        "diagnostic_skill_scores": dict(diagnostic_skill_scores) if diagnostic_skill_scores else None,
+        "diagnostic_skill_scores": dict(diagnostic_skill_scores)
+        if diagnostic_skill_scores
+        else None,
         "completed_lessons": list(learner_state["completed_lessons"]),
         "completed_exercises": list(learner_state.get("completed_exercises", [])),
         "attempts_used": used,

@@ -1,0 +1,69 @@
+Person 2 final stage — commands run and what they produced (full protocol, 2500 episodes per fit)
+==================================================================================================
+
+Interpreter: Python 3.10.12 with pytest 9.2.0 and streamlit 1.65.0 installed with pip.
+All commands run from full_project (the project root inside the archive), one CPU.
+
+Harness (each command is resumable; finished work is kept in outputs/phase2/tutor/parts/):
+
+  python scripts/tutor_harness.py declare --episodes 2500
+      Wrote outputs/phase2/tutor/selection.json with the selection rule BEFORE any fit existed.
+
+  python scripts/tutor_harness.py pilot --episodes 2500 --workers 1
+      Trained the three seed-1200 fits, then compared greedy decisions on 639 voluntary pilot states.
+      baseline 0/639 changed, uncertainty 6/639 (0.94%), rich 430/639 (67.29%). Gate passed.
+
+  python scripts/tutor_harness.py study --episodes 2500 --workers 1
+      9 fits (3 representations x 3 seeds, 2500 episodes each, final epsilon 0.05 in every fit),
+      90 validation cases per policy, selection on validation (baseline, 82.59% +- 3.90 pp),
+      then 900 test cases per policy scored once.
+      Test pass: baseline 78.52% +- 0.17 pp, uncertainty 78.44% +- 0.38, rich 79.37% +- 1.85;
+      rule 81.67%, first-eligible 83.89%, random 80.11%, supplied main policy 77.22%.
+
+  python scripts/tutor_harness.py reproduce --episodes 2500 --workers 1
+      Re-trained baseline_1200 and compared bytes: policy_bytes_identical = 1.
+
+  python scripts/tutor_harness.py audit --validation-seeds 30
+      Replayed each of the 9 fits on the 90 validation cases. Per fit: 9892-21873 table rows,
+      174-1583 rows whose best tried value is negative, 3-62 untried-default wins out of 1722-1776
+      logged decisions, 113-140 non-monotone decisions.
+
+  python scripts/tutor_harness.py examples --validation-seeds 30
+      900 logged decisions (300 per selected fit, 682 voluntary), stability, faithfulness,
+      randomization, Shapley efficiency, baseline sensitivity, global importance, and
+      docs/phase2/feature_importance_examples.{md,json} with all nine required cases.
+
+  python scripts/tutor_harness.py partition --validation-seeds 30
+      On 600 logged observations the uncertainty key gives the same 237 states as the baseline key
+      (0 split, 0 merged); the rich key gives 382.
+
+  python scripts/tutor_harness.py demo
+      One traced episode (both agents) in outputs/phase2/tutor/interaction_example.jsonl: 71 events,
+      official final passed, 36 steps, 46 attempts used.
+
+  python scripts/tutor_harness.py report
+      Rendered outputs/phase2/tutor/results.md from the saved tables.
+
+Verification (this folder):
+
+  python scripts/validate.py                       -> "Valid: True"  (validate-output-final.txt)
+  python -m pytest tests -q --disable-warnings     -> 382 passed, 1 failed in 33.89 s (pytest-final.txt)
+  python run_all.py --checks-only                  -> exit 1 at the pytest stage (run_all-checks-only-final.txt);
+                                                      the validation stage inside it passed.
+  static scan (run_all.scan)                       -> "Static scan: clean (72 Python files in src/ and app/)"
+                                                      (static-scan.txt)
+
+The single failing test is Person 1's own stale-artifact check,
+tests/test_assessor_final_stage.py::test_every_published_witness_flips_the_labelled_policy_and_the_text_is_current.
+It fails identically on the untouched archive (pristine-archive-same-test.txt): one stored Person 1
+counterfactual has distance 0.05791666666666666 while the current code recomputes 0.05791666666666667
+(1 ulp), because the stored examples were generated when the distance divided each change by 10 before
+summing. Person 1 files and results are out of scope for this round, so it is reported, not changed.
+
+Restoration: outputs/verification/static-scan.txt and final-tests.txt were restored to their Phase 1
+content (67 Python files, 280 passed) after run_all.py rewrote them; final-validation.txt was rewritten
+with identical content. static-scan.txt in this folder records the current tree.
+
+Mutation sanity (mutation-sanity.txt): four deliberate breaks were each caught by at least one test and
+then restored — mask returning the final assessment, reward paying a forced decision, Shapley weights set
+to zero, and a stored example carrying the wrong decision. Baseline after restore: 33 passed.

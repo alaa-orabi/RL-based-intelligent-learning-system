@@ -1,4 +1,5 @@
 """Shared schema and constant compatibility tests."""
+
 import json
 import sys
 from pathlib import Path
@@ -12,9 +13,9 @@ from src.common import constants as C  # noqa: E402
 from src.common import schemas  # noqa: E402
 
 
-def test_schema_version_is_1_2_0():
-    assert C.SCHEMA_VERSION == "1.2.0"
-    assert schemas.SCHEMA_VERSION == "1.2.0"
+def test_schema_version_is_1_3_0():
+    assert C.SCHEMA_VERSION == "1.3.0"
+    assert schemas.SCHEMA_VERSION == "1.3.0"
 
 
 def test_constants():
@@ -51,10 +52,15 @@ def test_sample_learner_zero_evidence():
     data = json.loads((ROOT / "data/learners/sample_learner.json").read_text())
     assert data["learners"][0]["learner_id"] == "STU001"
     for skill, state in data["learners"][0]["skills"].items():
-        assert state == {"alpha": 1.0, "beta": 1.0, "mastery": 0.5,
-                         "evidence_count": 0, "has_evidence": False,
-                         "mastery_status": None}, skill
-    assert data["learners"][0]["schema_version"] == "1.2.0"
+        assert state == {
+            "alpha": 1.0,
+            "beta": 1.0,
+            "mastery": 0.5,
+            "evidence_count": 0,
+            "has_evidence": False,
+            "mastery_status": None,
+        }, skill
+    assert data["learners"][0]["schema_version"] == "1.3.0"
     assert data["learners"][0]["learning_attempt_count"] == 0
 
 

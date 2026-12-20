@@ -1,0 +1,20 @@
+[PASS] Alternative policy: algorithm, episodes, seed and all hyperparameters equal the main policy  (9 settings compared)
+[PASS] Alternative policy: reward weights differ  (changed: ['budget_cost', 'repetition'])
+[PASS] Alternative policy: reward stored in the file equals the reward used in training metadata
+[PASS] Alternative policy: same action space as the main policy
+[PASS] Alternative policy: reward config is valid
+[PASS] Baseline fixed_sequence: no hidden-information names in its code
+[PASS] Baseline rule_based: no hidden-information names in its code
+[PASS] Policy main_rl: 9 episodes finished, only eligible actions chosen
+[PASS] Policy alternative_rl: 9 episodes finished, only eligible actions chosen
+[PASS] Policy fixed_sequence: 9 episodes finished, only eligible actions chosen
+[PASS] Policy rule_based: 9 episodes finished, only eligible actions chosen
+[PASS] Evaluation: the 4 expected policies are present  (['alternative_rl', 'fixed_sequence', 'main_rl', 'rule_based'])
+[PASS] Evaluation: every policy ran on exactly the same (profile, seed) learners
+[PASS] Evaluation: every evaluation seed is >= 1,000,000 (training seeds below 100,000)
+[PASS] Evaluation: same number of episodes for every policy  (episodes per policy: {900})
+[PASS] summary.csv equals a recomputation from episodes.csv
+[PASS] Generated results table reports every pass rate from summary.csv
+[PASS] Retraining with the documented settings reproduces the saved alternative policy exactly
+
+18 of 18 checks passed

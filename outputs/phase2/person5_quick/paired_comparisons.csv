@@ -1,0 +1,57 @@
+comparison,policy_a,policy_b,profile,cases,pass_rate_a,pass_rate_b,diff,diff_ci_low,diff_ci_high,only_a_passed,only_b_passed,mcnemar_p
+"Q-learning vs SARSA (default, representative seed)",q_learning_default_1200,sarsa_default_1200,beginner,20,0.75,0.7,0.05,-0.15,0.25,3,2,1.0
+"Q-learning vs SARSA (default, representative seed)",q_learning_default_1200,sarsa_default_1200,intermediate,20,0.9,0.85,0.05,-0.15,0.3,3,2,1.0
+"Q-learning vs SARSA (default, representative seed)",q_learning_default_1200,sarsa_default_1200,advanced,20,0.8,0.8,0.0,-0.2,0.2,2,2,1.0
+"Q-learning vs SARSA (default, representative seed)",q_learning_default_1200,sarsa_default_1200,all,60,0.8166666666666667,0.7833333333333333,0.03333333333333333,-0.08333333333333333,0.15,8,6,0.79052734375
+"Q-learning vs SARSA (default, training seed 1200)",q_learning_default_1200,sarsa_default_1200,beginner,20,0.75,0.7,0.05,-0.15,0.25,3,2,1.0
+"Q-learning vs SARSA (default, training seed 1200)",q_learning_default_1200,sarsa_default_1200,intermediate,20,0.9,0.85,0.05,-0.15,0.3,3,2,1.0
+"Q-learning vs SARSA (default, training seed 1200)",q_learning_default_1200,sarsa_default_1200,advanced,20,0.8,0.8,0.0,-0.2,0.2,2,2,1.0
+"Q-learning vs SARSA (default, training seed 1200)",q_learning_default_1200,sarsa_default_1200,all,60,0.8166666666666667,0.7833333333333333,0.03333333333333333,-0.08333333333333333,0.15,8,6,0.79052734375
+"Q-learning vs SARSA (default, training seed 21200)",q_learning_default_21200,sarsa_default_21200,beginner,20,0.9,0.7,0.2,0.0,0.45,5,1,0.21875
+"Q-learning vs SARSA (default, training seed 21200)",q_learning_default_21200,sarsa_default_21200,intermediate,20,0.9,0.7,0.2,0.0,0.4,5,1,0.21875
+"Q-learning vs SARSA (default, training seed 21200)",q_learning_default_21200,sarsa_default_21200,advanced,20,1.0,0.75,0.25,0.09875000000000007,0.45,5,0,0.0625
+"Q-learning vs SARSA (default, training seed 21200)",q_learning_default_21200,sarsa_default_21200,all,60,0.9333333333333333,0.7166666666666667,0.21666666666666667,0.1,0.3333333333333333,15,2,0.002349853515625
+"Q-learning vs SARSA (default, training seed 41200)",q_learning_default_41200,sarsa_default_41200,beginner,20,0.55,0.5,0.05,-0.2,0.3,4,3,1.0
+"Q-learning vs SARSA (default, training seed 41200)",q_learning_default_41200,sarsa_default_41200,intermediate,20,1.0,0.85,0.15,0.0,0.3,3,0,0.25
+"Q-learning vs SARSA (default, training seed 41200)",q_learning_default_41200,sarsa_default_41200,advanced,20,0.95,0.8,0.15,-0.05,0.35,4,1,0.375
+"Q-learning vs SARSA (default, training seed 41200)",q_learning_default_41200,sarsa_default_41200,all,60,0.8333333333333334,0.7166666666666667,0.11666666666666667,0.0,0.23333333333333334,11,4,0.11846923828125
+Q-learning default vs rule baseline,q_learning_default_1200,rule_baseline,beginner,20,0.75,0.65,0.1,-0.2,0.45,6,4,0.75390625
+Q-learning default vs rule baseline,q_learning_default_1200,rule_baseline,intermediate,20,0.9,0.8,0.1,-0.1,0.3,3,1,0.625
+Q-learning default vs rule baseline,q_learning_default_1200,rule_baseline,advanced,20,0.8,1.0,-0.2,-0.4,-0.05,0,4,0.125
+Q-learning default vs rule baseline,q_learning_default_1200,rule_baseline,all,60,0.8166666666666667,0.8166666666666667,0.0,-0.13333333333333333,0.13333333333333333,9,9,1.0
+SARSA default vs rule baseline,sarsa_default_1200,rule_baseline,beginner,20,0.7,0.65,0.05,-0.25,0.35,5,4,1.0
+SARSA default vs rule baseline,sarsa_default_1200,rule_baseline,intermediate,20,0.85,0.8,0.05,-0.2,0.3,4,3,1.0
+SARSA default vs rule baseline,sarsa_default_1200,rule_baseline,advanced,20,0.8,1.0,-0.2,-0.4,-0.05,0,4,0.125
+SARSA default vs rule baseline,sarsa_default_1200,rule_baseline,all,60,0.7833333333333333,0.8166666666666667,-0.03333333333333333,-0.16666666666666666,0.11666666666666667,9,11,0.8238029479980469
+DQN default vs rule baseline,dqn_default_1200,rule_baseline,beginner,20,0.7,0.65,0.05,-0.2,0.3,4,3,1.0
+DQN default vs rule baseline,dqn_default_1200,rule_baseline,intermediate,20,0.7,0.8,-0.1,-0.35,0.15,2,4,0.6875
+DQN default vs rule baseline,dqn_default_1200,rule_baseline,advanced,20,0.95,1.0,-0.05,-0.15,0.0,0,1,1.0
+DQN default vs rule baseline,dqn_default_1200,rule_baseline,all,60,0.7833333333333333,0.8166666666666667,-0.03333333333333333,-0.15,0.08333333333333333,6,8,0.79052734375
+DQN (extra) tuned vs default (training seed 1200),dqn_tuned_dqn_lr5e4_1200,dqn_default_1200,beginner,20,0.8,0.7,0.1,-0.1,0.35,4,2,0.6875
+DQN (extra) tuned vs default (training seed 1200),dqn_tuned_dqn_lr5e4_1200,dqn_default_1200,intermediate,20,0.95,0.7,0.25,0.05,0.45,5,0,0.0625
+DQN (extra) tuned vs default (training seed 1200),dqn_tuned_dqn_lr5e4_1200,dqn_default_1200,advanced,20,0.9,0.95,-0.05,-0.25,0.1,1,2,1.0
+DQN (extra) tuned vs default (training seed 1200),dqn_tuned_dqn_lr5e4_1200,dqn_default_1200,all,60,0.8833333333333333,0.7833333333333333,0.1,-0.016666666666666666,0.21666666666666667,10,4,0.1795654296875
+Q-learning tuned vs default (training seed 1200),q_learning_tuned_ql_high_decay_1200,q_learning_default_1200,beginner,20,0.6,0.75,-0.15,-0.45,0.15,3,6,0.5078125
+Q-learning tuned vs default (training seed 1200),q_learning_tuned_ql_high_decay_1200,q_learning_default_1200,intermediate,20,0.8,0.9,-0.1,-0.35,0.15,2,4,0.6875
+Q-learning tuned vs default (training seed 1200),q_learning_tuned_ql_high_decay_1200,q_learning_default_1200,advanced,20,0.95,0.8,0.15,0.0,0.3,3,0,0.25
+Q-learning tuned vs default (training seed 1200),q_learning_tuned_ql_high_decay_1200,q_learning_default_1200,all,60,0.7833333333333333,0.8166666666666667,-0.03333333333333333,-0.16666666666666666,0.1,8,10,0.8145294189453125
+SARSA tuned vs default (training seed 1200),sarsa_tuned_sarsa_low_gamma_1200,sarsa_default_1200,beginner,20,0.75,0.7,0.05,-0.1,0.25,2,1,1.0
+SARSA tuned vs default (training seed 1200),sarsa_tuned_sarsa_low_gamma_1200,sarsa_default_1200,intermediate,20,0.85,0.85,0.0,-0.25,0.25,3,3,1.0
+SARSA tuned vs default (training seed 1200),sarsa_tuned_sarsa_low_gamma_1200,sarsa_default_1200,advanced,20,0.9,0.8,0.1,0.0,0.25,2,0,0.5
+SARSA tuned vs default (training seed 1200),sarsa_tuned_sarsa_low_gamma_1200,sarsa_default_1200,all,60,0.8333333333333334,0.7833333333333333,0.05,-0.06666666666666667,0.16666666666666666,7,4,0.548828125
+Q-learning default (two agents) vs single-agent main_rl,q_learning_default_1200,single_main_rl,beginner,20,0.75,0.5,0.25,0.0,0.5,6,1,0.125
+Q-learning default (two agents) vs single-agent main_rl,q_learning_default_1200,single_main_rl,intermediate,20,0.9,0.9,0.0,-0.2,0.2,2,2,1.0
+Q-learning default (two agents) vs single-agent main_rl,q_learning_default_1200,single_main_rl,advanced,20,0.8,0.85,-0.05,-0.25,0.1,1,2,1.0
+Q-learning default (two agents) vs single-agent main_rl,q_learning_default_1200,single_main_rl,all,60,0.8166666666666667,0.75,0.06666666666666667,-0.05,0.18333333333333332,9,5,0.4239501953125
+SARSA default (two agents) vs single-agent main_rl,sarsa_default_1200,single_main_rl,beginner,20,0.7,0.5,0.2,0.0,0.4012499999999932,5,1,0.21875
+SARSA default (two agents) vs single-agent main_rl,sarsa_default_1200,single_main_rl,intermediate,20,0.85,0.9,-0.05,-0.3,0.15,2,3,1.0
+SARSA default (two agents) vs single-agent main_rl,sarsa_default_1200,single_main_rl,advanced,20,0.8,0.85,-0.05,-0.25,0.2,2,3,1.0
+SARSA default (two agents) vs single-agent main_rl,sarsa_default_1200,single_main_rl,all,60,0.7833333333333333,0.75,0.03333333333333333,-0.08374999999999998,0.16666666666666666,9,7,0.803619384765625
+DQN default (two agents) vs single-agent main_rl,dqn_default_1200,single_main_rl,beginner,20,0.7,0.5,0.2,-0.05,0.45,6,2,0.2890625
+DQN default (two agents) vs single-agent main_rl,dqn_default_1200,single_main_rl,intermediate,20,0.7,0.9,-0.2,-0.4,0.0,1,5,0.21875
+DQN default (two agents) vs single-agent main_rl,dqn_default_1200,single_main_rl,advanced,20,0.95,0.85,0.1,0.0,0.25,2,0,0.5
+DQN default (two agents) vs single-agent main_rl,dqn_default_1200,single_main_rl,all,60,0.7833333333333333,0.75,0.03333333333333333,-0.1,0.16666666666666666,9,7,0.803619384765625
+rule baseline (two agents) vs single-agent main_rl,rule_baseline,single_main_rl,beginner,20,0.65,0.5,0.15,-0.2,0.45,7,4,0.548828125
+rule baseline (two agents) vs single-agent main_rl,rule_baseline,single_main_rl,intermediate,20,0.8,0.9,-0.1,-0.35,0.15,2,4,0.6875
+rule baseline (two agents) vs single-agent main_rl,rule_baseline,single_main_rl,advanced,20,1.0,0.85,0.15,0.0,0.3,3,0,0.25
+rule baseline (two agents) vs single-agent main_rl,rule_baseline,single_main_rl,all,60,0.8166666666666667,0.75,0.06666666666666667,-0.08333333333333333,0.21666666666666667,12,8,0.5034446716308594

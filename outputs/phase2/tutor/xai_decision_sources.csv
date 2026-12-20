@@ -1,0 +1,13 @@
+policy,decision_source,count,decisions
+baseline_1200,learned_q_value,129,300
+baseline_1200,mask_only_one_action,72,300
+baseline_1200,mask_removed_higher_q_action,98,300
+baseline_1200,untried_default_tie_break,1,300
+baseline_21200,learned_q_value,118,300
+baseline_21200,mask_only_one_action,73,300
+baseline_21200,mask_removed_higher_q_action,108,300
+baseline_21200,untried_default_tie_break,1,300
+baseline_41200,learned_q_value,121,300
+baseline_41200,mask_only_one_action,73,300
+baseline_41200,mask_removed_higher_q_action,105,300
+baseline_41200,untried_default_tie_break,1,300

@@ -13,6 +13,7 @@ Outputs (in --output-dir):
   summary.csv / summary.json   one row per (policy, profile) + an "all" row per policy
   episodes.csv                 one row per episode (full detail, for checking)
 """
+
 from __future__ import annotations
 
 import argparse
@@ -27,14 +28,20 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.final_eval.metrics import measure_episode, extra_summary
 from src.baselines import FixedSequencePolicy, RuleBasedPolicy  # noqa: E402
 from src.rl import QLearningPolicy  # noqa: E402
 from src.simulator import PROFILE_NAMES, LearningEnv  # noqa: E402
 
 DEFAULT_EVAL_SEED = 1_000_000
-MIN_EVAL_SEED = 100_000  # training uses seeds 0..99999 at most (handoff proposal D5)
-REASONS = ("course_completed", "final_failed", "exit_evaluation_completed",
-           "no_eligible_actions", "max_steps_reached")
+MIN_EVAL_SEED = 1_000_000  # training uses seeds 0..99999 at most (handoff proposal D5)
+REASONS = (
+    "course_completed",
+    "final_failed",
+    "exit_evaluation_completed",
+    "no_eligible_actions",
+    "max_steps_reached",
+)
 
 
 def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -61,23 +68,7 @@ def build_policies(main_path: Path, alternative_path: Path) -> dict:
 
 
 def run_one(env: LearningEnv, policy, profile: str, seed: int) -> dict:
-    observation, _ = env.reset(profile=profile, seed=seed)
-    done = False
-    while not done:
-        observation, _, terminated, truncated, _ = env.step(policy(observation))
-        done = terminated or truncated
-    outcome = env.get_trajectory()["outcome"]
-    final = outcome["final_assessment"]
-    return {
-        "profile": profile,
-        "seed": seed,
-        "termination_reason": outcome["termination_reason"],
-        "course_completed": bool(outcome["course_completed"]),
-        "final_score": final["score"] if final else None,
-        "final_mode": final["mode"] if final else None,
-        "attempts_used": outcome["attempts_used"],
-        "num_steps": outcome["num_steps"],
-    }
+    return measure_episode(env, policy, profile, seed)
 
 
 def summarise(rows: list[dict]) -> dict:
@@ -88,6 +79,7 @@ def summarise(rows: list[dict]) -> dict:
     reasons = Counter(r["termination_reason"] for r in rows)
     summary = {
         "episodes": n,
+        **extra_summary(rows),
         "pass_rate": passed / n,
         "pass_rate_ci_low": low,
         "pass_rate_ci_high": high,
@@ -100,7 +92,9 @@ def summarise(rows: list[dict]) -> dict:
     return summary
 
 
-def evaluate(policies: dict, episodes: int, start_seed: int, profiles=PROFILE_NAMES) -> tuple[list, list]:
+def evaluate(
+    policies: dict, episodes: int, start_seed: int, profiles=PROFILE_NAMES
+) -> tuple[list, list]:
     if episodes < 1:
         raise ValueError("episodes must be a positive integer")
     if start_seed < MIN_EVAL_SEED:
@@ -108,7 +102,7 @@ def evaluate(policies: dict, episodes: int, start_seed: int, profiles=PROFILE_NA
             f"Evaluation seeds must start at {MIN_EVAL_SEED} or more so they never overlap "
             f"with the training seeds (got {start_seed})."
         )
-    env = LearningEnv()
+    env = LearningEnv(record_trajectory=False)
     episode_rows: list = []
     for name, factory in policies.items():
         for profile in profiles:
@@ -120,8 +114,14 @@ def evaluate(policies: dict, episodes: int, start_seed: int, profiles=PROFILE_NA
     for name in policies:
         mine = [r for r in episode_rows if r["policy"] == name]
         for profile in list(profiles) + ["all"]:
-            subset = mine if profile == "all" else [r for r in mine if r["profile"] == profile]
-            summary_rows.append({"policy": name, "profile": profile, **summarise(subset)})
+            subset = (
+                mine
+                if profile == "all"
+                else [r for r in mine if r["profile"] == profile]
+            )
+            summary_rows.append(
+                {"policy": name, "profile": profile, **summarise(subset)}
+            )
     return summary_rows, episode_rows
 
 
@@ -146,14 +146,38 @@ def format_table(summary_rows: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def _segment(job):
+    name, profile, start, n, main, alt = job
+    if name in ("main_rl", "alternative_rl"):
+        policy = QLearningPolicy.load(main if name == "main_rl" else alt)
+    else:
+        policy = (
+            FixedSequencePolicy if name == "fixed_sequence" else RuleBasedPolicy
+        )()
+    env = LearningEnv(record_trajectory=False)
+    return [
+        dict(policy=name, **run_one(env, policy, profile, start + i)) for i in range(n)
+    ]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--episodes", type=int, default=300, help="learners per profile and policy")
+    parser.add_argument(
+        "--episodes", type=int, default=300, help="learners per profile and policy"
+    )
     parser.add_argument("--start-seed", type=int, default=DEFAULT_EVAL_SEED)
-    parser.add_argument("--main-policy", type=Path, default=ROOT / "outputs" / "main_policy.json")
-    parser.add_argument("--alternative-policy", type=Path,
-                        default=ROOT / "outputs" / "alternative_policy.json")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs" / "evaluation")
+    parser.add_argument(
+        "--main-policy", type=Path, default=ROOT / "outputs" / "main_policy.json"
+    )
+    parser.add_argument(
+        "--alternative-policy",
+        type=Path,
+        default=ROOT / "outputs" / "alternative_policy.json",
+    )
+    parser.add_argument(
+        "--output-dir", type=Path, default=ROOT / "outputs" / "evaluation"
+    )
+    parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
 
     for path in (args.main_policy, args.alternative_policy):
@@ -161,17 +185,60 @@ def main() -> int:
             parser.error(f"Policy file not found: {path}")
 
     policies = build_policies(args.main_policy, args.alternative_policy)
-    summary_rows, episode_rows = evaluate(policies, args.episodes, args.start_seed)
+    if args.start_seed < MIN_EVAL_SEED or args.episodes < 1:
+        parser.error("Choose evaluation seeds >= 1,000,000 and at least one learner.")
+    if args.workers == 1:
+        summary_rows, episode_rows = evaluate(policies, args.episodes, args.start_seed)
+    else:
+        from concurrent.futures import ProcessPoolExecutor
+
+        jobs = [
+            (
+                n,
+                p,
+                args.start_seed + i,
+                min(50, args.episodes - i),
+                args.main_policy,
+                args.alternative_policy,
+            )
+            for n in policies
+            for p in PROFILE_NAMES
+            for i in range(0, args.episodes, 50)
+        ]
+        with ProcessPoolExecutor(args.workers) as pool:
+            episode_rows = [r for part in pool.map(_segment, jobs) for r in part]
+        summary_rows = []
+        for name in policies:
+            for profile in (*PROFILE_NAMES, "all"):
+                subset = [
+                    r
+                    for r in episode_rows
+                    if r["policy"] == name
+                    and (r["profile"] == profile or profile == "all")
+                ]
+                summary_rows.append(
+                    {"policy": name, "profile": profile, **summarise(subset)}
+                )
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     write_csv(args.output_dir / "summary.csv", summary_rows)
     write_csv(args.output_dir / "episodes.csv", episode_rows)
     (args.output_dir / "summary.json").write_text(
-        json.dumps({"episodes_per_profile": args.episodes, "start_seed": args.start_seed,
-                    "results": summary_rows}, indent=2), encoding="utf-8")
+        json.dumps(
+            {
+                "episodes_per_profile": args.episodes,
+                "start_seed": args.start_seed,
+                "results": summary_rows,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
 
-    print(f"Learners per profile and policy: {args.episodes} "
-          f"(seeds {args.start_seed}..{args.start_seed + args.episodes - 1})\n")
+    print(
+        f"Learners per profile and policy: {args.episodes} "
+        f"(seeds {args.start_seed}..{args.start_seed + args.episodes - 1})\n"
+    )
     print(format_table(summary_rows))
     print(f"\nSaved to: {args.output_dir}")
     return 0

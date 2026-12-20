@@ -1,0 +1,33 @@
+{
+  "episodes_per_fit": 2500,
+  "workers": 1,
+  "training_seeds": [
+    1200,
+    21200,
+    41200
+  ],
+  "representations": [
+    "baseline",
+    "uncertainty",
+    "rich"
+  ],
+  "hyperparameters": {
+    "learning_rate": 0.15,
+    "discount_factor": 0.98,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay": 0.9988
+  },
+  "reward_config": {
+    "mastery_gain": 8.0,
+    "score": 2.0,
+    "newly_completed": 1.5,
+    "repetition": 0.75,
+    "budget_cost": 0.1,
+    "forced_decision": 0.0
+  },
+  "selection_rule": "Highest mean validation official pass rate across the three fits; ties broken by (1) lower mean attempts, (2) higher mean mastery gain, (3) higher mean Tutor episode return, (4) the fixed representation order baseline, trend, uncertainty, difficulty, rich.",
+  "assessor": "fixed_rule_assessor",
+  "validation_seeds": 30,
+  "test_seeds": 300
+}

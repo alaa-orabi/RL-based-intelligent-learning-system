@@ -1,0 +1,15 @@
+{
+  "objective": "By the end of the learning experience, the learner will be able to identify Python variables and data types, interpret conditional statements, trace loops, and predict the results of small, structured Python programs.",
+  "prerequisites": {
+    "variables_types": [],
+    "conditionals": [
+      "variables_types"
+    ],
+    "loops": [
+      "variables_types",
+      "conditionals"
+    ]
+  },
+  "mastery_threshold": 0.7,
+  "confirmed_by_educator": false
+}

@@ -1,0 +1,1294 @@
+[
+  {
+    "profile": "beginner",
+    "seed": 2300000,
+    "first_conditional_review": 18,
+    "first_conditional_challenge": 23,
+    "events": [
+      {
+        "step": 1,
+        "action": "ACT-L-LES001",
+        "kind": "lesson",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "PREREQUISITE"
+        ],
+        "mastery": 0.8,
+        "items": 3,
+        "difficulty": 1,
+        "practice_target": 2,
+        "preceding_scores": [],
+        "score": null
+      },
+      {
+        "step": 2,
+        "action": "ACT-L-LES003",
+        "kind": "lesson",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "PREREQUISITE"
+        ],
+        "mastery": 0.8,
+        "items": 3,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [],
+        "score": null
+      },
+      {
+        "step": 3,
+        "action": "ACT-E-EX004",
+        "kind": "exercise",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "PROGRESSION"
+        ],
+        "mastery": 0.8,
+        "items": 3,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [],
+        "score": 1.0
+      },
+      {
+        "step": 4,
+        "action": "CH001",
+        "kind": "challenge",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "READY_FOR_CHALLENGE"
+        ],
+        "mastery": 0.8333333333333334,
+        "items": 4,
+        "difficulty": 3,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0
+        ],
+        "score": 0.5
+      },
+      {
+        "step": 5,
+        "action": "ACT-E-EX001",
+        "kind": "exercise",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "PROGRESSION"
+        ],
+        "mastery": 0.75,
+        "items": 6,
+        "difficulty": 1,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0,
+          0.5
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 6,
+        "action": "CP001",
+        "kind": "checkpoint",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "CHECKPOINT"
+        ],
+        "mastery": 0.8,
+        "items": 8,
+        "difficulty": 2,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 7,
+        "action": "ACT-L-LES004",
+        "kind": "lesson",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "GAP",
+          "PREREQUISITE"
+        ],
+        "mastery": 0.4,
+        "items": 3,
+        "difficulty": 2,
+        "practice_target": 1,
+        "preceding_scores": [],
+        "score": null
+      },
+      {
+        "step": 8,
+        "action": "ACT-E-EX005",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.4,
+        "items": 3,
+        "difficulty": 1,
+        "practice_target": 1,
+        "preceding_scores": [],
+        "score": 1.0
+      },
+      {
+        "step": 9,
+        "action": "CP002",
+        "kind": "checkpoint",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "CHECKPOINT"
+        ],
+        "mastery": 0.5714285714285714,
+        "items": 5,
+        "difficulty": 2,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 0.5
+      },
+      {
+        "step": 10,
+        "action": "ACT-L-LES002",
+        "kind": "lesson",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "PREREQUISITE"
+        ],
+        "mastery": 0.8333333333333334,
+        "items": 10,
+        "difficulty": 1,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": null
+      },
+      {
+        "step": 11,
+        "action": "ACT-E-EX003",
+        "kind": "exercise",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "PROGRESSION"
+        ],
+        "mastery": 0.8333333333333334,
+        "items": 10,
+        "difficulty": 1,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 12,
+        "action": "ACT-E-EX002",
+        "kind": "exercise",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "PROGRESSION"
+        ],
+        "mastery": 0.8461538461538461,
+        "items": 11,
+        "difficulty": 1,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 13,
+        "action": "ACT-L-LES005",
+        "kind": "lesson",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PREREQUISITE"
+        ],
+        "mastery": 0.5555555555555556,
+        "items": 7,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0,
+          0.5
+        ],
+        "score": null
+      },
+      {
+        "step": 14,
+        "action": "ACT-E-EX007",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.5555555555555556,
+        "items": 7,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0,
+          0.5
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 15,
+        "action": "ACT-E-EX006",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6,
+        "items": 8,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [
+          0.5,
+          1.0
+        ],
+        "score": 0.5
+      },
+      {
+        "step": 16,
+        "action": "ACT-L-LES006",
+        "kind": "lesson",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PREREQUISITE"
+        ],
+        "mastery": 0.5833333333333334,
+        "items": 10,
+        "difficulty": 3,
+        "practice_target": 2,
+        "preceding_scores": [
+          0.0,
+          1.0
+        ],
+        "score": null
+      },
+      {
+        "step": 17,
+        "action": "ACT-E-EX008",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.5833333333333334,
+        "items": 10,
+        "difficulty": 3,
+        "practice_target": 2,
+        "preceding_scores": [
+          0.0,
+          1.0
+        ],
+        "score": 0.0
+      },
+      {
+        "step": 18,
+        "action": "ACT-E-EX006",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": "LES005",
+        "reason": [
+          "GAP",
+          "REMEDIATION"
+        ],
+        "mastery": 0.5384615384615384,
+        "items": 11,
+        "difficulty": 2,
+        "practice_target": 1,
+        "preceding_scores": [
+          1.0,
+          0.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 19,
+        "action": "ACT-E-EX008",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6,
+        "items": 13,
+        "difficulty": 3,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 20,
+        "action": "ACT-E-EX005",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.625,
+        "items": 14,
+        "difficulty": 1,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 21,
+        "action": "ACT-E-EX007",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6666666666666666,
+        "items": 16,
+        "difficulty": 2,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 22,
+        "action": "ACT-E-EX008",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6842105263157895,
+        "items": 17,
+        "difficulty": 3,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 23,
+        "action": "CH002",
+        "kind": "challenge",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "READY_FOR_CHALLENGE"
+        ],
+        "mastery": 0.7,
+        "items": 18,
+        "difficulty": 3,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 0.5
+      },
+      {
+        "step": 24,
+        "action": "ACT-E-EX005",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6818181818181818,
+        "items": 20,
+        "difficulty": 1,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0,
+          0.5
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 25,
+        "action": "ACT-L-LES007",
+        "kind": "lesson",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.2,
+        "items": 3,
+        "difficulty": 2,
+        "practice_target": 1,
+        "preceding_scores": [],
+        "score": null
+      },
+      {
+        "step": 26,
+        "action": "ACT-L-LES009",
+        "kind": "lesson",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.2,
+        "items": 3,
+        "difficulty": 3,
+        "practice_target": 1,
+        "preceding_scores": [],
+        "score": null
+      },
+      {
+        "step": 27,
+        "action": "ACT-E-EX009",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.2,
+        "items": 3,
+        "difficulty": 2,
+        "practice_target": 1,
+        "preceding_scores": [],
+        "score": 0.5
+      },
+      {
+        "step": 28,
+        "action": "CP003",
+        "kind": "checkpoint",
+        "skill": "loops",
+        "review": "LES007",
+        "reason": [
+          "GAP",
+          "CHECKPOINT"
+        ],
+        "mastery": 0.2857142857142857,
+        "items": 5,
+        "difficulty": 2,
+        "practice_target": 1,
+        "preceding_scores": [
+          1.0,
+          0.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 29,
+        "action": "ACT-L-LES008",
+        "kind": "lesson",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.4444444444444444,
+        "items": 7,
+        "difficulty": 3,
+        "practice_target": 1,
+        "preceding_scores": [
+          0.0,
+          1.0
+        ],
+        "score": null
+      },
+      {
+        "step": 30,
+        "action": "ACT-E-EX011",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.4444444444444444,
+        "items": 7,
+        "difficulty": 1,
+        "practice_target": 1,
+        "preceding_scores": [
+          0.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 31,
+        "action": "ACT-E-EX010",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.5,
+        "items": 8,
+        "difficulty": 2,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 32,
+        "action": "ACT-E-EX012",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.5833333333333334,
+        "items": 10,
+        "difficulty": 3,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 0.0
+      },
+      {
+        "step": 33,
+        "action": "ACT-E-EX009",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": "LES007",
+        "reason": [
+          "GAP",
+          "REMEDIATION"
+        ],
+        "mastery": 0.5384615384615384,
+        "items": 11,
+        "difficulty": 2,
+        "practice_target": 1,
+        "preceding_scores": [
+          1.0,
+          0.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 34,
+        "action": "ACT-E-EX010",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6,
+        "items": 13,
+        "difficulty": 2,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 0.5
+      },
+      {
+        "step": 35,
+        "action": "ACT-E-EX012",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.5882352941176471,
+        "items": 15,
+        "difficulty": 3,
+        "practice_target": 2,
+        "preceding_scores": [
+          0.0,
+          1.0
+        ],
+        "score": 0.0
+      },
+      {
+        "step": 36,
+        "action": "ACT-E-EX011",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": "LES008",
+        "reason": [
+          "GAP",
+          "REMEDIATION"
+        ],
+        "mastery": 0.5555555555555556,
+        "items": 16,
+        "difficulty": 1,
+        "practice_target": 1,
+        "preceding_scores": [
+          1.0,
+          0.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 37,
+        "action": "ACT-E-EX009",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.5789473684210527,
+        "items": 17,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [
+          0.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 38,
+        "action": "ACT-E-EX010",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6190476190476191,
+        "items": 19,
+        "difficulty": 2,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 0.5
+      },
+      {
+        "step": 39,
+        "action": "ACT-E-EX012",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": "LES009",
+        "reason": [
+          "GAP",
+          "REMEDIATION"
+        ],
+        "mastery": 0.6086956521739131,
+        "items": 21,
+        "difficulty": 3,
+        "practice_target": 1,
+        "preceding_scores": [
+          1.0,
+          0.0
+        ],
+        "score": 0.0
+      },
+      {
+        "step": 40,
+        "action": "ACT-E-EX011",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": "LES008",
+        "reason": [
+          "GAP",
+          "REMEDIATION"
+        ],
+        "mastery": 0.5833333333333334,
+        "items": 22,
+        "difficulty": 1,
+        "practice_target": 1,
+        "preceding_scores": [
+          0.0,
+          0.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 41,
+        "action": "ACT-E-EX009",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6,
+        "items": 23,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [
+          0.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 42,
+        "action": "ACT-E-EX010",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6296296296296297,
+        "items": 25,
+        "difficulty": 2,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 0.5
+      },
+      {
+        "step": 43,
+        "action": "ACT-E-EX012",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": "LES009",
+        "reason": [
+          "GAP",
+          "REMEDIATION"
+        ],
+        "mastery": 0.6206896551724138,
+        "items": 27,
+        "difficulty": 3,
+        "practice_target": 1,
+        "preceding_scores": [
+          1.0,
+          0.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 44,
+        "action": "ACT-E-EX011",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6333333333333333,
+        "items": 28,
+        "difficulty": 1,
+        "practice_target": 2,
+        "preceding_scores": [
+          0.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 45,
+        "action": "ACT-E-EX009",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6451612903225806,
+        "items": 29,
+        "difficulty": 2,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 46,
+        "action": "FINAL001",
+        "kind": "final",
+        "skill": null,
+        "review": null,
+        "reason": [
+          "BUDGET"
+        ],
+        "mastery": null,
+        "items": 13,
+        "difficulty": null,
+        "practice_target": null,
+        "preceding_scores": [],
+        "score": 0.6956521739130435
+      }
+    ]
+  },
+  {
+    "profile": "advanced",
+    "seed": 2300001,
+    "first_conditional_review": null,
+    "first_conditional_challenge": 3,
+    "events": [
+      {
+        "step": 1,
+        "action": "ACT-L-LES004",
+        "kind": "lesson",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "GAP",
+          "PREREQUISITE"
+        ],
+        "mastery": 0.6,
+        "items": 3,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [],
+        "score": null
+      },
+      {
+        "step": 2,
+        "action": "ACT-E-EX005",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6,
+        "items": 3,
+        "difficulty": 1,
+        "practice_target": 2,
+        "preceding_scores": [],
+        "score": 1.0
+      },
+      {
+        "step": 3,
+        "action": "CH002",
+        "kind": "challenge",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "READY_FOR_CHALLENGE"
+        ],
+        "mastery": 0.7142857142857143,
+        "items": 5,
+        "difficulty": 3,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 0.5
+      },
+      {
+        "step": 4,
+        "action": "CP002",
+        "kind": "checkpoint",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "GAP",
+          "CHECKPOINT"
+        ],
+        "mastery": 0.6666666666666666,
+        "items": 7,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0,
+          0.5
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 5,
+        "action": "ACT-L-LES008",
+        "kind": "lesson",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6,
+        "items": 3,
+        "difficulty": 3,
+        "practice_target": 2,
+        "preceding_scores": [],
+        "score": null
+      },
+      {
+        "step": 6,
+        "action": "ACT-E-EX011",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6,
+        "items": 3,
+        "difficulty": 1,
+        "practice_target": 2,
+        "preceding_scores": [],
+        "score": 1.0
+      },
+      {
+        "step": 7,
+        "action": "ACT-L-LES003",
+        "kind": "lesson",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "PREREQUISITE"
+        ],
+        "mastery": 0.8,
+        "items": 3,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [],
+        "score": null
+      },
+      {
+        "step": 8,
+        "action": "ACT-E-EX004",
+        "kind": "exercise",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "LOW_CONFIDENCE",
+          "PROGRESSION"
+        ],
+        "mastery": 0.8,
+        "items": 3,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [],
+        "score": 1.0
+      },
+      {
+        "step": 9,
+        "action": "ACT-L-LES001",
+        "kind": "lesson",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "PREREQUISITE"
+        ],
+        "mastery": 0.8333333333333334,
+        "items": 4,
+        "difficulty": 1,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0
+        ],
+        "score": null
+      },
+      {
+        "step": 10,
+        "action": "CH001",
+        "kind": "challenge",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "READY_FOR_CHALLENGE"
+        ],
+        "mastery": 0.8333333333333334,
+        "items": 4,
+        "difficulty": 3,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 11,
+        "action": "ACT-L-LES002",
+        "kind": "lesson",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "PREREQUISITE"
+        ],
+        "mastery": 0.875,
+        "items": 6,
+        "difficulty": 1,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": null
+      },
+      {
+        "step": 12,
+        "action": "ACT-L-LES005",
+        "kind": "lesson",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "PREREQUISITE"
+        ],
+        "mastery": 0.7272727272727273,
+        "items": 9,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [
+          0.5,
+          1.0
+        ],
+        "score": null
+      },
+      {
+        "step": 13,
+        "action": "ACT-L-LES006",
+        "kind": "lesson",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "PREREQUISITE"
+        ],
+        "mastery": 0.7272727272727273,
+        "items": 9,
+        "difficulty": 3,
+        "practice_target": 2,
+        "preceding_scores": [
+          0.5,
+          1.0
+        ],
+        "score": null
+      },
+      {
+        "step": 14,
+        "action": "ACT-L-LES007",
+        "kind": "lesson",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6666666666666666,
+        "items": 4,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0
+        ],
+        "score": null
+      },
+      {
+        "step": 15,
+        "action": "ACT-L-LES009",
+        "kind": "lesson",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6666666666666666,
+        "items": 4,
+        "difficulty": 3,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0
+        ],
+        "score": null
+      },
+      {
+        "step": 16,
+        "action": "ACT-E-EX006",
+        "kind": "exercise",
+        "skill": "conditionals",
+        "review": null,
+        "reason": [
+          "PROGRESSION"
+        ],
+        "mastery": 0.7272727272727273,
+        "items": 9,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [
+          0.5,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 17,
+        "action": "ACT-E-EX009",
+        "kind": "exercise",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "GAP",
+          "PROGRESSION"
+        ],
+        "mastery": 0.6666666666666666,
+        "items": 4,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 18,
+        "action": "CH003",
+        "kind": "challenge",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "READY_FOR_CHALLENGE"
+        ],
+        "mastery": 0.75,
+        "items": 6,
+        "difficulty": 3,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 0.5
+      },
+      {
+        "step": 19,
+        "action": "CP003",
+        "kind": "checkpoint",
+        "skill": "loops",
+        "review": null,
+        "reason": [
+          "CHECKPOINT"
+        ],
+        "mastery": 0.7,
+        "items": 8,
+        "difficulty": 2,
+        "practice_target": 2,
+        "preceding_scores": [
+          1.0,
+          0.5
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 20,
+        "action": "ACT-E-EX001",
+        "kind": "exercise",
+        "skill": "variables_types",
+        "review": null,
+        "reason": [
+          "PROGRESSION"
+        ],
+        "mastery": 0.875,
+        "items": 6,
+        "difficulty": 1,
+        "practice_target": 3,
+        "preceding_scores": [
+          1.0,
+          1.0
+        ],
+        "score": 1.0
+      },
+      {
+        "step": 21,
+        "action": "FINAL001",
+        "kind": "final",
+        "skill": null,
+        "review": null,
+        "reason": [
+          "READY_FOR_FINAL"
+        ],
+        "mastery": null,
+        "items": 8,
+        "difficulty": null,
+        "practice_target": null,
+        "preceding_scores": [],
+        "score": 0.8260869565217391
+      }
+    ]
+  }
+]

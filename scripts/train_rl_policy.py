@@ -2,7 +2,7 @@
 
 Usage:
     python scripts/train_rl_policy.py --episodes 3000 --seed 0
-    python scripts/train_rl_policy.py --episodes 1000 --reward-mastery-gain 12
+    python scripts/train_rl_policy.py --episodes 1000 --reward-mastery-gain 12 --output outputs/experimental_policy.json
 """
 from __future__ import annotations
 

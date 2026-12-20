@@ -3,14 +3,18 @@
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
+from src.content.enrichment import extension_index
 from src.assessment.scoring import score_assessment
 from src.content.content_bank import get_questions, get_student_questions
 
 _PRACTICE_ASSESSMENT_RE = re.compile(r"^PRAC(\d{3})$")
 
 
-def get_assessment_questions(assessment_id: str, *, student_view: bool = False) -> list[dict]:
+def get_assessment_questions(
+    assessment_id: str, *, student_view: bool = False
+) -> list[dict]:
     """Return the question records for a contract assessment ID.
 
     DIAG001 contains the diagnostic bank; FINAL001 contains the final bank;
@@ -20,7 +24,10 @@ def get_assessment_questions(assessment_id: str, *, student_view: bool = False) 
     if not isinstance(assessment_id, str):
         raise TypeError("assessment_id must be a string")
 
-    if assessment_id == "DIAG001":
+    if assessment_id in extension_index():
+        form = extension_index()[assessment_id]
+        assessment_type, question_ids = form["activity_type"], set(form["question_ids"])
+    elif assessment_id == "DIAG001":
         assessment_type, question_ids = "diagnostic", None
     elif assessment_id == "FINAL001":
         assessment_type, question_ids = "final", None
@@ -44,9 +51,14 @@ def get_assessment_questions(assessment_id: str, *, student_view: bool = False) 
     return questions
 
 
+@lru_cache(maxsize=64)
+def _scoring_questions(assessment_id):
+    return get_assessment_questions(assessment_id, student_view=False)
+
+
 def score_assessment_by_id(assessment_id: str, student_answers: dict) -> dict:
     """Score a known assessment ID using its internal question records."""
-    questions = get_assessment_questions(assessment_id, student_view=False)
+    questions = _scoring_questions(assessment_id)
     result = score_assessment(questions, student_answers)
     result["assessment_id"] = assessment_id
     return result

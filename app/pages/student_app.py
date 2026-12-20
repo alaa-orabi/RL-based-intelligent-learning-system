@@ -8,6 +8,7 @@ All logic lives in `app/student_flow.py`; this file only renders screens.
 Every submission is persisted through Person 1/2's API, so the results appear
 in the Learner Progress Dashboard immediately.
 """
+
 from __future__ import annotations
 
 import html
@@ -110,13 +111,13 @@ def _show_last_result(learner_id: str) -> None:
     kind = last["kind"]
     if kind == "lesson":
         st.success(f"Lesson completed: {last['title']}.")
-    elif kind == "exercise":
-        st.success(f"Exercise submitted: {last['title']} · score {last['score'] * 100:.0f}%")
+    elif kind in ("exercise", "challenge", "checkpoint"):
+        st.success(
+            f"{kind.title()} submitted: {last['title']} · score {last['score'] * 100:.0f}%"
+        )
         for item in last.get("feedback", []):
             mark = "✅" if item.get("correct") else "❌"
-            st.markdown(f"{mark} **{item['question_id']}** · correct answer: `{item.get('correct_answer')}`")
-            if item.get("explanation"):
-                st.caption(item["explanation"])
+            st.markdown(f"{mark} **{item['question_id']}**")
     elif kind == "diagnostic":
         st.success(f"Diagnostic submitted · overall {last['score'] * 100:.1f}%")
 
@@ -177,7 +178,18 @@ def _render_diagnostic_summary(state: dict) -> None:
     diagnostic = diagnostic_result(state)
     if not diagnostic:
         return
-    gaps = diagnostic_gaps(diagnostic)
+    attempt = next(
+        (a for a in state["attempt_history"] if a.get("assessment_id") == "DIAG001"), {}
+    )
+    snapshot = attempt.get("mastery_after", {})
+    from src.content.settings import curriculum_settings
+
+    threshold = curriculum_settings()["mastery_threshold"]
+    gaps = (
+        [s for s, v in snapshot.items() if v is None or v < threshold]
+        if snapshot
+        else diagnostic_gaps(diagnostic, threshold)
+    )
     gap_text = ", ".join(SKILL_LABELS[g] for g in gaps) if gaps else "none"
     st.markdown(
         f"**Diagnostic:** {diagnostic['score'] * 100:.1f}% overall · "
@@ -193,16 +205,27 @@ def _render_activity_screen(
 ) -> None:
     learner_id = state["learner_id"]
     kind = recommendation["action_type"]
-    form_key = _key(learner_id, f"form::{recommendation['action_id']}::{state['learning_attempt_count']}")
+    form_key = _key(
+        learner_id,
+        f"form::{recommendation['action_id']}::{state['learning_attempt_count']}",
+    )
 
     def run(answers: dict | None) -> None:
         try:
-            result = perform_recommendation(state, recommendation, state_path, answers=answers)
+            result = perform_recommendation(
+                state, recommendation, state_path, answers=answers
+            )
         except (ValueError, DuplicateAttemptError, DuplicateActivityError) as exc:
             st.error(str(exc))
             return
-        _record_recommendation(learner_id, recommendation, policy_label, result["score"])
-        payload = {"kind": result["kind"], "title": recommendation["title"], "score": result["score"]}
+        _record_recommendation(
+            learner_id, recommendation, policy_label, result["score"]
+        )
+        payload = {
+            "kind": result["kind"],
+            "title": recommendation["title"],
+            "score": result["score"],
+        }
         if result["kind"] == "exercise":
             # Per-question feedback from the verified, persisted submissions of this exercise.
             new_state = result["state"]
@@ -212,8 +235,16 @@ def _render_activity_screen(
             for attempt in attempts:
                 for qid in attempt.get("submitted_answers") or {}:
                     try:
-                        feedback.append(get_feedback(learner_id, attempt["assessment_id"],
-                                                     attempt["attempt_id"], qid, new_state))
+                        verified = get_feedback(
+                            learner_id,
+                            attempt["assessment_id"],
+                            attempt["attempt_id"],
+                            qid,
+                            new_state,
+                        )
+                        feedback.append(
+                            {"question_id": qid, "correct": verified["correct"]}
+                        )
                     except (ValueError, KeyError, SubmissionNotVerifiedError):
                         continue  # display only; never block the learning flow
             payload["feedback"] = feedback
@@ -222,14 +253,29 @@ def _render_activity_screen(
 
     if kind == "lesson":
         lesson = get_lesson(recommendation["content_id"])
-        render_section_header(f"Lesson · {lesson['title']}", f"{topic_title(lesson['skill_id'])} · about {lesson['estimated_minutes']} min")
-        st.markdown("**You will learn to:** " + "; ".join(lesson["learning_objectives"]))
+        render_section_header(
+            f"Lesson · {lesson['title']}",
+            f"{topic_title(lesson['skill_id'])} · about {lesson['estimated_minutes']} min",
+        )
+        st.markdown(
+            "**You will learn to:** " + "; ".join(lesson["learning_objectives"])
+        )
         st.write(lesson["content"])
         for example in lesson.get("examples", []):
             st.code(example["code"], language="python")
             st.caption(example.get("explanation", ""))
         if st.button("I finished this lesson", type="primary", key=f"{form_key}::done"):
             run(None)
+    elif kind in ("challenge", "checkpoint"):
+        from src.assessment.assessment_manager import get_assessment_questions
+
+        st.subheader(recommendation["title"])
+        questions = get_assessment_questions(
+            recommendation["content_id"], student_view=True
+        )
+        answers = _answers_form(questions, form_key, f"Submit {kind}")
+        if answers is not None:
+            run(answers)
     elif kind in ("exercise", "practice_question"):
         exercise = get_exercise(recommendation["content_id"])
         retake = exercise["exercise_id"] in state.get("completed_exercises", [])
@@ -237,7 +283,9 @@ def _render_activity_screen(
             f"Exercise · {exercise['title']}" + (" (practice again)" if retake else ""),
             f"{topic_title(exercise['skill_id'])} · {exercise['description']}",
         )
-        answers = _answers_form(exercise_questions(exercise["exercise_id"]), form_key, "Submit exercise")
+        answers = _answers_form(
+            exercise_questions(exercise["exercise_id"]), form_key, "Submit exercise"
+        )
         if answers is not None:
             run(answers)
     elif kind == "final":
@@ -247,9 +295,15 @@ def _render_activity_screen(
             "12 questions (4 per skill). Pass mark 70%. Single attempt; feedback is aggregate only.",
         )
         if exit_mode:
-            st.warning("Learning budget used up before the final unlocked. Passing the exit evaluation "
-                       "does not grant official course completion.")
-        answers = _answers_form(get_safe_student_questions(FINAL_ASSESSMENT_ID), form_key, "Submit final assessment")
+            st.warning(
+                "Learning budget used up before the final unlocked. Passing the exit evaluation "
+                "does not grant official course completion."
+            )
+        answers = _answers_form(
+            get_safe_student_questions(FINAL_ASSESSMENT_ID),
+            form_key,
+            "Submit final assessment",
+        )
         if answers is not None:
             run(answers)
 
@@ -301,25 +355,77 @@ def render_student_app() -> None:
 
     render_page_header(
         "Student Learning App",
-        "Choose a goal, take the diagnostic, then follow the RL recommendations until the final assessment.",
-        eyebrow="Task 19 · Person 6",
+        "Choose a goal and a starting point, then follow your recommendations through the final assessment.",
+        eyebrow="Python Fundamentals",
     )
+    from src.learner.privacy import NOTICE
+
+    st.caption(NOTICE)
     _show_last_result(learner_id)
 
     stage = current_stage(state)
     _render_stepper({"diagnostic": 1, "learning": 2, "finished": 4}[stage])
+    from app.ui.state_manager import commit_learner_state
+    from src.learner.context import begin_default, with_context
+
+    st.session_state.setdefault(
+        _key(learner_id, "goal_default"),
+        [
+            label
+            for label, sid in GOAL_OPTIONS.items()
+            if sid in state.get("goals", list(SKILL_IDS))
+        ],
+    )
     goals, policy_label = _render_goal_screen(learner_id)
+    with st.expander("Learning preferences"):
+        saved = state.get("preferences", {})
+        with st.form(_key(learner_id, "preferences")):
+            paces = ["no preference", "quick", "steady"]
+            formats = ["no preference", "practice", "reading"]
+            pace = st.selectbox(
+                "Preferred pace",
+                paces,
+                index=paces.index(saved.get("pace", "no preference")),
+            )
+            format_preference = st.selectbox(
+                "Preferred activity",
+                formats,
+                index=formats.index(saved.get("format", "no preference")),
+            )
+            if st.form_submit_button("Save goals and preferences"):
+                commit_learner_state(
+                    with_context(state, goals, pace, format_preference), state_path
+                )
+                st.rerun()
+    state = with_context(
+        state,
+        goals,
+        saved.get("pace", "no preference"),
+        saved.get("format", "no preference"),
+    )
 
     if stage == "diagnostic":
+        if st.button(
+            "Begin with a default baseline", key=_key(learner_id, "default_baseline")
+        ):
+            commit_learner_state(begin_default(state), state_path)
+            st.rerun()
         _render_diagnostic_screen(state, state_path)
         _render_history(state)
         return
 
-    _render_diagnostic_summary(state)
+    if state.get("onboarding") == "default":
+        st.caption(
+            "Default baseline selected. Each skill is marked Not yet assessed until scored evidence is available."
+        )
+    else:
+        _render_diagnostic_summary(state)
 
     if stage == "finished":
         _render_finished(state)
-        if st.button("Open Learner Progress Dashboard", type="primary", key="p6_open_dashboard"):
+        if st.button(
+            "Open Learner Progress Dashboard", type="primary", key="p6_open_dashboard"
+        ):
             st.switch_page("pages/progress_dashboard.py")
         _render_history(state)
         return
@@ -329,15 +435,36 @@ def render_student_app() -> None:
         st.error(f"The recommender could not be loaded: {error}")
         return
 
-    render_kpi_grid([
-        {"label": "Attempts used", "value": f"{state['learning_attempt_count']} / {MAX_LEARNING_ACTIVITY_ATTEMPTS}", "sub": "learning budget"},
-        {"label": "Lessons done", "value": str(len(state.get("completed_lessons", []))), "sub": "of 9"},
-        {"label": "Exercises done", "value": str(len(state.get("completed_exercises", []))), "sub": "of 12"},
-        {"label": "Status", "value": state.get("learning_status", "active").title(), "sub": "learner"},
-    ])
+    render_kpi_grid(
+        [
+            {
+                "label": "Attempts used",
+                "value": f"{state['learning_attempt_count']} / {MAX_LEARNING_ACTIVITY_ATTEMPTS}",
+                "sub": "learning budget",
+            },
+            {
+                "label": "Lessons done",
+                "value": str(len(state.get("completed_lessons", []))),
+                "sub": "of 9",
+            },
+            {
+                "label": "Exercises done",
+                "value": str(len(state.get("completed_exercises", []))),
+                "sub": "of 12",
+            },
+            {
+                "label": "Status",
+                "value": state.get("learning_status", "active").title(),
+                "sub": "learner",
+            },
+        ]
+    )
 
     recommendation = next_recommendation(state, policy, goals)
-    render_section_header("3. Recommended next activity", f"Chosen by the {policy_label.lower()} from activities you are allowed to do now.")
+    render_section_header(
+        "3. Recommended next activity",
+        f"Chosen by the {policy_label.lower()} from activities you are allowed to do now.",
+    )
     if recommendation is None:
         st.info("No activity is available right now.")
         _render_history(state)
@@ -347,7 +474,11 @@ def render_student_app() -> None:
         f"**{html.escape(recommendation['title'])}** · {recommendation['action_type']} · {skill} "
         f"(`{recommendation['action_id']}`)"
     )
-    st.caption(recommendation["explanation"])
+    if recommendation.get("recommended_by_educator"):
+        st.info("Recommended by educator")
+    from app.ui.recommendation import show_reason_panels
+
+    show_reason_panels(recommendation, state)
 
     _render_activity_screen(state, state_path, recommendation, policy_label)
     _render_history(state)

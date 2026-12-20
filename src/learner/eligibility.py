@@ -1,7 +1,11 @@
 """Activity eligibility and completion-based final unlock rules."""
+
 from __future__ import annotations
+from src.content.enrichment import extension_index, ready_for_extension
+from src.content.settings import curriculum_settings
 from src.common.constants import LESSON_IDS
 from copy import deepcopy
+from functools import lru_cache
 import re
 
 from src.common.constants import (
@@ -25,7 +29,6 @@ _RL_EXERCISE = re.compile(r"^ACT-E-(EX\d{3})$")
 _RL_PRACTICE = re.compile(r"^ACT-P-(PRAC\d{3})$")
 
 
-
 def _activity_identity(
     activity: dict,
 ) -> tuple[str, str, str | None, str | None, str | None]:
@@ -39,10 +42,7 @@ def _activity_identity(
         or activity.get("id")
     )
 
-    activity_type = (
-        activity.get("activity_type")
-        or activity.get("type")
-    )
+    activity_type = activity.get("activity_type") or activity.get("type")
 
     lesson_id = activity.get("lesson_id")
     exercise_id = activity.get("exercise_id")
@@ -93,9 +93,17 @@ def _activity_identity(
 
         assessment_id = raw_id
 
+    if raw_id in extension_index():
+        form = extension_index()[raw_id]
+        if activity_type not in (None, form["activity_type"]) or assessment_id not in (
+            None,
+            raw_id,
+        ):
+            raise ValueError("Inconsistent extension assessment")
+        return raw_id, form["activity_type"], form["lesson_id"], None, raw_id
+
     # Infer activity type when omitted.
     if activity_type is None:
-
         if raw_id.startswith("LES"):
             activity_type = "lesson"
 
@@ -114,73 +122,48 @@ def _activity_identity(
         "diagnostic",
         "final",
     }:
-        raise ValueError(
-            f"Unknown activity_type: {activity_type}"
-        )
+        raise ValueError(f"Unknown activity_type: {activity_type}")
 
     # Validate lesson identity.
     if activity_type == "lesson":
-
         lesson_id = lesson_id or raw_id
 
         if lesson_id not in LESSON_IDS or raw_id != lesson_id:
-            raise ValueError(
-                f"Unknown or inconsistent lesson ID: {raw_id}"
-            )
+            raise ValueError(f"Unknown or inconsistent lesson ID: {raw_id}")
 
         if assessment_id is not None or exercise_id is not None:
-            raise ValueError(
-                "Lesson cannot include an exercise or assessment ID"
-            )
+            raise ValueError("Lesson cannot include an exercise or assessment ID")
 
     # Validate practice identity.
     elif activity_type == "practice":
-
         if raw_id.startswith("EX"):
-
             if exercise_id is not None and exercise_id != raw_id:
-                raise ValueError(
-                    f"Inconsistent exercise ID: {raw_id}"
-                )
+                raise ValueError(f"Inconsistent exercise ID: {raw_id}")
 
             exercise_id = raw_id
 
         elif raw_id.startswith("PRAC"):
-
             if assessment_id is not None and assessment_id != raw_id:
-                raise ValueError(
-                    f"Inconsistent practice assessment ID: {raw_id}"
-                )
+                raise ValueError(f"Inconsistent practice assessment ID: {raw_id}")
 
             assessment_id = raw_id
 
         else:
-            raise ValueError(
-                f"Unknown practice activity: {raw_id}"
-            )
+            raise ValueError(f"Unknown practice activity: {raw_id}")
 
     # Validate diagnostic identity.
     elif activity_type == "diagnostic":
-
         assessment_id = assessment_id or "DIAG001"
 
         if raw_id != "DIAG001" or assessment_id != "DIAG001":
-            raise ValueError(
-                f"Unknown or inconsistent diagnostic ID: {raw_id}"
-            )
+            raise ValueError(f"Unknown or inconsistent diagnostic ID: {raw_id}")
 
     # Validate final identity.
     elif activity_type == "final":
-
         assessment_id = assessment_id or FINAL_ASSESSMENT_ID
 
-        if (
-            raw_id != FINAL_ASSESSMENT_ID
-            or assessment_id != FINAL_ASSESSMENT_ID
-        ):
-            raise ValueError(
-                f"Unknown or inconsistent final ID: {raw_id}"
-            )
+        if raw_id != FINAL_ASSESSMENT_ID or assessment_id != FINAL_ASSESSMENT_ID:
+            raise ValueError(f"Unknown or inconsistent final ID: {raw_id}")
 
     return (
         raw_id,
@@ -191,9 +174,13 @@ def _activity_identity(
     )
 
 
+# All internal indexes are read-only. The public content API still returns deep copies.
+_default_lessons = lru_cache(maxsize=1)(get_lessons)
+_default_exercises = lru_cache(maxsize=1)(get_exercises)
+
 
 def _exercise_indexes(exercises: list[dict] | None = None):
-    exercises = exercises if exercises is not None else get_exercises()
+    exercises = exercises if exercises is not None else _default_exercises()
     by_id = {item["exercise_id"]: item for item in exercises}
     by_practice = {}
     for item in exercises:
@@ -210,7 +197,7 @@ def final_unlock_requirements_met(
     """Return True when completion-based (or configured) final unlock rules are met."""
     return _final_requirements_met(
         state,
-        exercises if exercises is not None else get_exercises(),
+        exercises if exercises is not None else _default_exercises(),
         unlock_rules or {},
     )
 
@@ -322,33 +309,50 @@ def check_eligibility(
     if not isinstance(learner_state, dict):
         raise TypeError("learner_state must be a dictionary")
     rules = unlock_rules or {}
-    prereqs = prerequisite_map if prerequisite_map is not None else PREREQUISITES
-    lesson_items = lessons if lessons is not None else get_lessons()
+    if prerequisite_map is None or "prerequisite_threshold" not in rules:
+        cfg = curriculum_settings()
+        rules = {"prerequisite_threshold": cfg["mastery_threshold"], **rules}
+        if prerequisite_map is None:
+            prerequisite_map = cfg["prerequisites"]
+    prereqs = prerequisite_map
+    lesson_items = lessons if lessons is not None else _default_lessons()
     raw_id, kind, lesson_id, exercise_id, assessment_id = _activity_identity(activity)
     completed_lessons = set(learner_state.get("completed_lessons", []))
     completed_activities = set(learner_state.get("completed_activities", []))
     assessment_attempts = learner_state.get("assessment_attempts", {})
     terminated = learner_state.get("learning_status") == "terminated"
 
+    if learner_state.get("final_assessment") and kind != "final":
+        return (
+            kind == "lesson" and lesson_id in completed_lessons and ALLOW_LESSON_REVIEWS
+        )
+    if kind in ("challenge", "checkpoint"):
+        return (
+            not terminated
+            and not learner_state.get("final_assessment")
+            and learner_state.get("learning_attempt_count", 0)
+            < MAX_LEARNING_ACTIVITY_ATTEMPTS
+            and ready_for_extension(
+                extension_index()[raw_id],
+                learner_state,
+                prereqs,
+                rules["prerequisite_threshold"],
+            )
+        )
     if kind == "diagnostic":
-        if terminated:
+        if terminated or learner_state.get("onboarding") == "default":
             return False
         if assessment_attempts.get("DIAG001") or "DIAG001" in completed_activities:
             return bool(ALLOW_DIAGNOSTIC_RETAKE)
         return True
 
-
     if kind == "lesson":
-
         # Reject unknown or inconsistent lesson IDs.
         if lesson_id not in LESSON_IDS or raw_id != lesson_id:
             raise ValueError(f"Unknown or inconsistent lesson ID: {raw_id}")
 
         lesson = next(
-            (
-                item for item in lesson_items
-                if item.get("lesson_id") == lesson_id
-            ),
+            (item for item in lesson_items if item.get("lesson_id") == lesson_id),
             None,
         )
 
@@ -358,9 +362,14 @@ def check_eligibility(
         skill_id = lesson.get("skill_id")
         if not skill_id:
             raise ValueError(f"Lesson {lesson_id} has no skill_id")
-        if activity.get("skill_id") is not None and activity.get("skill_id") != skill_id:
+        if (
+            activity.get("skill_id") is not None
+            and activity.get("skill_id") != skill_id
+        ):
             raise ValueError(f"Lesson {lesson_id} has an inconsistent skill_id")
-        if activity.get("topic_id") is not None and activity.get("topic_id") != lesson.get("topic_id"):
+        if activity.get("topic_id") is not None and activity.get(
+            "topic_id"
+        ) != lesson.get("topic_id"):
             raise ValueError(f"Lesson {lesson_id} has an inconsistent topic_id")
 
         if terminated:
@@ -383,93 +392,72 @@ def check_eligibility(
         )
 
         for prerequisite_skill in prereqs.get(skill_id, []):
-
-            state = learner_state.get("skills", {}).get(
-                prerequisite_skill
-            )
+            state = learner_state.get("skills", {}).get(prerequisite_skill)
 
             if not state:
                 raise ValueError(
                     f"Learner state is missing skill: {prerequisite_skill}"
                 )
 
-            if (
-                not state.get("has_evidence")
-                or not mastery_at_least(
-                    float(state.get("mastery", 0.0)),
-                    threshold,
-                )
+            if not state.get("has_evidence") or not mastery_at_least(
+                float(state.get("mastery", 0.0)),
+                threshold,
             ):
                 return False
 
         return True
 
-
-
     if kind == "practice":
-
         by_id, by_practice = _exercise_indexes(exercises)
 
         exercise = None
 
         # Validate the supplied exercise.
         if exercise_id is not None:
-
             exercise = by_id.get(exercise_id)
 
             if exercise is None:
-                raise ValueError(
-                    f"Unknown practice activity: {exercise_id}"
-                )
+                raise ValueError(f"Unknown practice activity: {exercise_id}")
 
         # Validate the supplied practice assessment.
         if assessment_id is not None:
-
-            assessment_exercise = by_practice.get(
-                assessment_id
-            )
+            assessment_exercise = by_practice.get(assessment_id)
 
             if assessment_exercise is None:
-                raise ValueError(
-                    f"Unknown practice assessment: {assessment_id}"
-                )
+                raise ValueError(f"Unknown practice assessment: {assessment_id}")
 
             # Both IDs must identify the same parent exercise.
             if (
                 exercise is not None
-                and exercise["exercise_id"]
-                != assessment_exercise["exercise_id"]
+                and exercise["exercise_id"] != assessment_exercise["exercise_id"]
             ):
                 raise ValueError(
-                    "Practice assessment does not belong "
-                    "to the supplied exercise"
+                    "Practice assessment does not belong to the supplied exercise"
                 )
 
             exercise = assessment_exercise
 
         if exercise is None:
-            raise ValueError(
-                f"Unknown practice activity: {raw_id}"
-            )
+            raise ValueError(f"Unknown practice activity: {raw_id}")
 
+        if lesson_id is not None and lesson_id != exercise["lesson_id"]:
+            raise ValueError("Practice activity has an inconsistent lesson ID")
         if (
-            lesson_id is not None
-            and lesson_id != exercise["lesson_id"]
+            activity.get("skill_id") is not None
+            and activity.get("skill_id") != exercise["skill_id"]
         ):
-            raise ValueError(
-                "Practice activity has an inconsistent lesson ID"
-            )
-        if activity.get("skill_id") is not None and activity.get("skill_id") != exercise["skill_id"]:
             raise ValueError("Practice activity has an inconsistent skill_id")
-        if activity.get("topic_id") is not None and activity.get("topic_id") != exercise["topic_id"]:
+        if (
+            activity.get("topic_id") is not None
+            and activity.get("topic_id") != exercise["topic_id"]
+        ):
             raise ValueError("Practice activity has an inconsistent topic_id")
 
         # Apply learning status and budget restrictions.
         if (
             terminated
-            or int(
-                learner_state.get("learning_attempt_count", 0)
-            ) >= MAX_LEARNING_ACTIVITY_ATTEMPTS
+            or int(learner_state.get("learning_attempt_count", 0))
+            >= MAX_LEARNING_ACTIVITY_ATTEMPTS
         ):
             return False
 
@@ -488,26 +476,17 @@ def check_eligibility(
 
         return True
 
-
-
     if kind == "final":
-
-        mode = activity.get(
-            "assessment_mode",
-            activity.get("mode", "official_final")
-        )
+        mode = activity.get("assessment_mode", activity.get("mode", "official_final"))
 
         if mode not in {
             "official_final",
             "exit_evaluation",
         }:
-            raise ValueError(
-                f"Unknown final assessment mode: {mode}"
-            )
+            raise ValueError(f"Unknown final assessment mode: {mode}")
 
-        if (
-            assessment_attempts.get(FINAL_ASSESSMENT_ID)
-            or learner_state.get("final_assessment")
+        if assessment_attempts.get(FINAL_ASSESSMENT_ID) or learner_state.get(
+            "final_assessment"
         ):
             return bool(ALLOW_FINAL_RETAKE)
 
@@ -517,14 +496,9 @@ def check_eligibility(
         if mode == "exit_evaluation":
             return False
 
-        exercise_items = exercises if exercises is not None else get_exercises()
+        exercise_items = exercises if exercises is not None else _default_exercises()
 
-        return _final_requirements_met(
-            learner_state,
-            exercise_items,
-            rules
-        )
-
+        return _final_requirements_met(learner_state, exercise_items, rules)
 
     return False
 
@@ -540,6 +514,14 @@ def get_eligible_activities(
     """Filter the supplied activity catalogue, preserving IDs and adding a mode label."""
     if not isinstance(activities, list):
         raise TypeError("activities must be a list")
+    cfg = curriculum_settings()
+    prerequisite_map = (
+        cfg["prerequisites"] if prerequisite_map is None else prerequisite_map
+    )
+    unlock_rules = {
+        "prerequisite_threshold": cfg["mastery_threshold"],
+        **(unlock_rules or {}),
+    }
     _, by_practice = _exercise_indexes(exercises)
     completed_lessons = set(learner_state.get("completed_lessons", []))
     completed_exercises = set(learner_state.get("completed_exercises", []))
@@ -555,20 +537,25 @@ def get_eligible_activities(
             exercises=exercises,
         ):
             item = deepcopy(activity)
-            raw_id, kind, lesson_id, exercise_id, assessment_id = _activity_identity(item)
+            raw_id, kind, lesson_id, exercise_id, assessment_id = _activity_identity(
+                item
+            )
             if kind == "lesson" and lesson_id in completed_lessons:
                 item["eligibility_mode"] = "review"
             elif kind == "practice":
                 parent_ex = by_practice.get(assessment_id) if assessment_id else None
-                canonical_ex_id = exercise_id or (parent_ex["exercise_id"] if parent_ex else None)
-                if (
-                    (assessment_id and assessment_attempts.get(assessment_id))
-                    or (canonical_ex_id and canonical_ex_id in completed_exercises)
+                canonical_ex_id = exercise_id or (
+                    parent_ex["exercise_id"] if parent_ex else None
+                )
+                if (assessment_id and assessment_attempts.get(assessment_id)) or (
+                    canonical_ex_id and canonical_ex_id in completed_exercises
                 ):
                     item["eligibility_mode"] = "retake"
                 else:
                     item["eligibility_mode"] = "new"
-            elif kind == "final" and learner_state.get("learning_status") == "terminated":
+            elif (
+                kind == "final" and learner_state.get("learning_status") == "terminated"
+            ):
                 item["eligibility_mode"] = "exit_evaluation"
             else:
                 item["eligibility_mode"] = "new"

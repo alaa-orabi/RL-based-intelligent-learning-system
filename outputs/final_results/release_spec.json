@@ -1,0 +1,58 @@
+{
+  "beta_prior": [
+    1.0,
+    1.0
+  ],
+  "minimum_confident_evidence": 4,
+  "minimum_distinct_ordinary_exercises": {
+    "variables_types": 2,
+    "conditionals": 2,
+    "loops": 2
+  },
+  "skills": [
+    "variables_types",
+    "conditionals",
+    "loops"
+  ],
+  "lessons": 9,
+  "exercises": 12,
+  "question_counts": {
+    "diagnostic": 9,
+    "practice": 18,
+    "final": 12,
+    "challenge": 6,
+    "checkpoint": 6
+  },
+  "learning_budget": 60,
+  "final_pass": 0.7,
+  "extensions": 6,
+  "curriculum": {
+    "objective": "By the end of the learning experience, the learner will be able to identify Python variables and data types, interpret conditional statements, trace loops, and predict the results of small, structured Python programs.",
+    "prerequisites": {
+      "variables_types": [],
+      "conditionals": [
+        "variables_types"
+      ],
+      "loops": [
+        "variables_types",
+        "conditionals"
+      ]
+    },
+    "mastery_threshold": 0.7,
+    "confirmed_by_educator": false
+  },
+  "dynamics": {
+    "enabled": true,
+    "lesson_gain": 0.25,
+    "practice_gain": 0.05,
+    "slip": 0.05,
+    "guess_scale": 1.0
+  },
+  "stress_dynamics": {
+    "enabled": true,
+    "lesson_gain": 0.19,
+    "practice_gain": 0.035,
+    "slip": 0.1,
+    "guess_scale": 0.8
+  }
+}

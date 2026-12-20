@@ -11,6 +11,7 @@ import math
 from typing import Any
 
 from src.common.constants import FINAL_PASS_THRESHOLD, SCHEMA_VERSION
+from src.content.content_bank import get_internal_question
 
 _ALLOWED_ANSWER_TYPES = (str, int, float)
 
@@ -68,33 +69,46 @@ def _as_decimal(value: Any) -> Decimal | None:
     return result if result.is_finite() else None
 
 
-def _compare(question_type: str, expected: Any, supplied: Any) -> tuple[bool, str]:
-    """Return (is_correct, answer_status); never evaluates code."""
+def _trace_output_type(question: dict) -> str:
+    output_type = question.get("output_type")
+    if output_type is None:
+        # Older records from the same bank may have a string key for a numeric result.
+        try:
+            original = get_internal_question(question["question_id"])
+        except ValueError:
+            original = {}
+        if (
+            original.get("code") == question.get("code")
+            and original.get("correct_answer") == question["correct_answer"]
+        ):
+            output_type = original.get("output_type")
+    if output_type is None:
+        return "number" if _as_decimal(question["correct_answer"]) is not None else "text"
+    if output_type not in ("number", "text"):
+        raise ValueError(f"Unsupported code-trace output type: {output_type!r}")
+    return output_type
+
+
+def _compare(question: dict, supplied: Any) -> tuple[bool, str]:
+    """Compare a plain answer using the question's marking rule."""
     if supplied is None or (isinstance(supplied, str) and not supplied.strip()):
         return False, "missing"
 
+    question_type = question["question_type"]
+    expected = question["correct_answer"]
     if question_type == "mcq":
         correct = _normalise_text(supplied) == _normalise_text(expected)
-        return correct, "correct" if correct else "incorrect"
-
-    if question_type == "numeric":
+    elif question_type == "code_trace" and _trace_output_type(question) == "text":
+        # Ignore accidental outer whitespace, preserving case and internal spacing.
+        correct = isinstance(supplied, str) and (supplied == expected or supplied.strip() == expected)
+    else:
         expected_number = _as_decimal(expected)
         supplied_number = _as_decimal(supplied)
         if expected_number is None:
             raise ValueError("Numeric question has an invalid internal correct_answer")
         if supplied_number is None:
-            return False, "invalid"
+            return False, "invalid" if question_type == "numeric" else "incorrect"
         correct = supplied_number == expected_number
-        return correct, "correct" if correct else "incorrect"
-
-    # Code-trace answers are plain outputs. Compare numerically when both
-    # values are numeric; otherwise compare normalized text. No code execution.
-    expected_number = _as_decimal(expected)
-    supplied_number = _as_decimal(supplied)
-    if expected_number is not None and supplied_number is not None:
-        correct = supplied_number == expected_number
-    else:
-        correct = _normalise_text(supplied) == _normalise_text(expected)
     return correct, "correct" if correct else "incorrect"
 
 
@@ -108,9 +122,7 @@ def score_answer(question: dict, student_answer: str | int | float | None) -> di
     _validate_question(question)
     _validate_student_answer(student_answer)
 
-    correct, answer_status = _compare(
-        question["question_type"], question["correct_answer"], student_answer
-    )
+    correct, answer_status = _compare(question, student_answer)
     max_points = float(question["points"])
     earned_points = max_points if correct else 0.0
 

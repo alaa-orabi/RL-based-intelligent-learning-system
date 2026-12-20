@@ -1,0 +1,53 @@
+[
+  {
+    "algorithm": "q_learning",
+    "config_name": "tuned_ql_high_decay",
+    "seed": 1200,
+    "assessor_path": "outputs/phase2/person4/policies/assessor_q_learning_tuned_ql_high_decay_1200.json",
+    "tutor_path": "outputs/phase2/person4/policies/tutor_q_learning_tuned_ql_high_decay_1200.json",
+    "hyperparameters": {
+      "learning_rate": 0.2,
+      "discount_factor": 0.95,
+      "epsilon_start": 0.6,
+      "epsilon_end": 0.05,
+      "epsilon_decay": 0.985
+    }
+  },
+  {
+    "algorithm": "sarsa",
+    "config_name": "tuned_sarsa_low_gamma",
+    "seed": 1200,
+    "assessor_path": "outputs/phase2/person4/policies/assessor_sarsa_tuned_sarsa_low_gamma_1200.json",
+    "tutor_path": "outputs/phase2/person4/policies/tutor_sarsa_tuned_sarsa_low_gamma_1200.json",
+    "hyperparameters": {
+      "learning_rate": 0.15,
+      "discount_factor": 0.95,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_decay": 0.992
+    }
+  },
+  {
+    "algorithm": "dqn",
+    "config_name": "tuned_dqn_lr5e4",
+    "seed": 1200,
+    "assessor_path": "outputs/phase2/person4/policies/assessor_dqn_tuned_dqn_lr5e4_1200.json",
+    "tutor_path": "outputs/phase2/person4/policies/tutor_dqn_tuned_dqn_lr5e4_1200.json",
+    "hyperparameters": {
+      "learning_rate": 0.0005,
+      "discount_factor": 0.98,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_decay": 0.99,
+      "hidden_sizes": [
+        64,
+        64
+      ],
+      "batch_size": 32,
+      "buffer_capacity": 8000,
+      "target_update_steps": 150,
+      "min_replay_size": 128,
+      "double_dqn": true
+    }
+  }
+]

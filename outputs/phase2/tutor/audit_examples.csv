@@ -1,0 +1,37 @@
+fit,kind,decision,tried_values,raised_skill,raised_decision,detail
+baseline_1200,non_monotone,ACT-E-EX002,,loops,ACT-L-LES001,raising loops mastery moved the choice from a exercise to a lesson
+baseline_1200,non_monotone,ACT-E-EX003,,loops,ACT-L-LES001,raising loops mastery moved the choice from a exercise to a lesson
+baseline_1200,non_monotone,ACT-E-EX001,,loops,ACT-L-LES003,raising loops mastery moved the choice from a exercise to a lesson
+baseline_1200,non_monotone,ACT-E-EX007,,conditionals,ACT-L-LES006,raising conditionals mastery moved the choice from a exercise to a lesson
+baseline_21200,non_monotone,ACT-E-EX005,,loops,ACT-L-LES006,raising loops mastery moved the choice from a exercise to a lesson
+baseline_21200,non_monotone,ACT-E-EX011,,conditionals,ACT-L-LES007,raising conditionals mastery moved the choice from a exercise to a lesson
+baseline_21200,non_monotone,ACT-E-EX010,,conditionals,ACT-L-LES009,raising conditionals mastery moved the choice from a exercise to a lesson
+baseline_21200,non_monotone,ACT-E-EX009,,conditionals,ACT-L-LES009,raising conditionals mastery moved the choice from a exercise to a lesson
+baseline_41200,non_monotone,ACT-E-EX011,,conditionals,ACT-L-LES007,raising conditionals mastery moved the choice from a exercise to a lesson
+baseline_41200,non_monotone,ACT-E-EX011,,loops,ACT-L-LES007,raising loops mastery moved the choice from a exercise to a lesson
+baseline_41200,non_monotone,ACT-E-EX001,,conditionals,ACT-L-LES002,raising conditionals mastery moved the choice from a exercise to a lesson
+baseline_41200,non_monotone,ACT-E-EX011,,conditionals,ACT-L-LES007,raising conditionals mastery moved the choice from a exercise to a lesson
+rich_1200,non_monotone,ACT-E-EX006,,variables_types,ACT-L-LES004,raising variables_types mastery moved the choice from a exercise to a lesson
+rich_1200,non_monotone,ACT-E-EX008,,variables_types,ACT-L-LES004,raising variables_types mastery moved the choice from a exercise to a lesson
+rich_1200,non_monotone,ACT-E-EX011,,conditionals,ACT-L-LES009,raising conditionals mastery moved the choice from a exercise to a lesson
+rich_1200,non_monotone,ACT-E-EX010,,conditionals,ACT-L-LES009,raising conditionals mastery moved the choice from a exercise to a lesson
+rich_21200,non_monotone,ACT-E-EX002,,variables_types,ACT-L-LES001,raising variables_types mastery moved the choice from a exercise to a lesson
+rich_21200,untried_default_wins,ACT-E-EX008,"{""ACT-E-EX007"": -0.18024725274725284}",,,the chosen activity has no learned value and every tried activity in this row is negative
+rich_21200,non_monotone,ACT-E-EX010,,variables_types,ACT-L-LES007,raising variables_types mastery moved the choice from a exercise to a lesson
+rich_21200,non_monotone,ACT-E-EX011,,variables_types,ACT-L-LES007,raising variables_types mastery moved the choice from a exercise to a lesson
+rich_41200,non_monotone,ACT-E-EX006,,conditionals,ACT-L-LES004,raising conditionals mastery moved the choice from a exercise to a lesson
+rich_41200,non_monotone,ACT-E-EX005,,variables_types,ACT-L-LES006,raising variables_types mastery moved the choice from a exercise to a lesson
+rich_41200,non_monotone,ACT-E-EX009,,conditionals,ACT-L-LES008,raising conditionals mastery moved the choice from a exercise to a lesson
+rich_41200,non_monotone,ACT-E-EX012,,conditionals,ACT-L-LES008,raising conditionals mastery moved the choice from a exercise to a lesson
+uncertainty_1200,non_monotone,ACT-E-EX002,,loops,ACT-L-LES001,raising loops mastery moved the choice from a exercise to a lesson
+uncertainty_1200,non_monotone,ACT-E-EX003,,loops,ACT-L-LES001,raising loops mastery moved the choice from a exercise to a lesson
+uncertainty_1200,non_monotone,ACT-E-EX001,,loops,ACT-L-LES003,raising loops mastery moved the choice from a exercise to a lesson
+uncertainty_1200,non_monotone,ACT-E-EX007,,conditionals,ACT-L-LES006,raising conditionals mastery moved the choice from a exercise to a lesson
+uncertainty_21200,non_monotone,ACT-E-EX005,,loops,ACT-L-LES006,raising loops mastery moved the choice from a exercise to a lesson
+uncertainty_21200,non_monotone,ACT-E-EX011,,conditionals,ACT-L-LES007,raising conditionals mastery moved the choice from a exercise to a lesson
+uncertainty_21200,non_monotone,ACT-E-EX010,,conditionals,ACT-L-LES009,raising conditionals mastery moved the choice from a exercise to a lesson
+uncertainty_21200,non_monotone,ACT-E-EX009,,conditionals,ACT-L-LES009,raising conditionals mastery moved the choice from a exercise to a lesson
+uncertainty_41200,non_monotone,ACT-E-EX011,,conditionals,ACT-L-LES007,raising conditionals mastery moved the choice from a exercise to a lesson
+uncertainty_41200,non_monotone,ACT-E-EX011,,loops,ACT-L-LES007,raising loops mastery moved the choice from a exercise to a lesson
+uncertainty_41200,non_monotone,ACT-E-EX001,,conditionals,ACT-L-LES002,raising conditionals mastery moved the choice from a exercise to a lesson
+uncertainty_41200,non_monotone,ACT-E-EX011,,conditionals,ACT-L-LES007,raising conditionals mastery moved the choice from a exercise to a lesson

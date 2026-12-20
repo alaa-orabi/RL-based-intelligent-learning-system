@@ -1,0 +1,49 @@
+........................................................................ [ 18%]
+.F...................................................................... [ 37%]
+........................................................................ [ 56%]
+........................................................................ [ 75%]
+........................................................................ [ 93%]
+.......................                                                  [100%]
+=================================== FAILURES ===================================
+_ test_every_published_witness_flips_the_labelled_policy_and_the_text_is_current _
+
+    def test_every_published_witness_flips_the_labelled_policy_and_the_text_is_current():
+        records = json.loads(EXAMPLES.read_text(encoding="utf-8"))
+        assert records == json.loads((V2 / "examples.json").read_text(encoding="utf-8"))
+        policies = example_policies()
+        cases = [r["case"] for r in records]
+        assert len(cases) == len(set(cases))
+        assert {"final_locked", "budget_exhausted_official_final", "required_exit_evaluation",
+                *(f"{p}_{a}" for p in ("beginner", "intermediate", "advanced") for a in (CONTINUE, TAKE_FINAL))} <= set(cases)
+        assert any(c.startswith("boundary_warning") for c in cases)
+        witnesses = 0
+        for record in records:
+            policy, obs, answer = policies[record["policy"]], record["observation"], record["xai"]
+            assert_no_hidden_information(obs)
+            assert_no_hidden_information(answer)
+            assert policy(obs) == record["decision"]
+            for cf in answer["counterfactuals"]:
+                witnesses += 1
+                assert_no_hidden_information(cf["observation"])
+                assert policy(cf["observation"]) == answer["alternative_action"] != record["decision"]
+            if answer["status"] == "no_witness":
+                assert answer["counterfactuals"] == []
+            if record["xai"]["boundary_warning"]:
+                flagged = answer["counterfactuals"][answer["boundary_warning"]["witness_index"]]
+                assert not confident(flagged["observation"]) and policy(flagged["observation"]) == TAKE_FINAL
+                assert any(v == 0 for step in flagged["steps"] for v in step["scores"])
+            # Regenerating the explanation from the stored observation must reproduce the stored one.
+            if answer["status"] != "forced":
+                fresh = explain_assessor_decision(obs, record["decision"], policy)
+>               assert json.loads(json.dumps(fresh)) == answer
+E               AssertionError: assert {'action': 'C...': False, ...} == {'action': 'C...': False, ...}
+E                 
+E                 Omitting 11 identical items, use -vv to show
+E                 Differing items:
+E                 {'counterfactuals': [{'action': 'TAKE_FINAL', 'distance': 0.05791666666666667, 'changed_features': 4, 'changes': [{'fe... 0.016666666666666666}, {'feature': 'attempts_remaining', 'from': 18, 'to': 16, 'scaled': 0.03333333333333333}], ...}]} != {'counterfactuals': [{'action': 'TAKE_FINAL', 'distance': 0.05791666666666666, 'changed_features': 4, 'changes': [{'fe... 0.016666666666666666}, {'feature': 'attempts_remaining', 'from': 18, 'to': 16, 'scaled': 0.03333333333333333}], ...}]}
+E                 Use -v to get more diff
+
+tests/test_assessor_final_stage.py:346: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_assessor_final_stage.py::test_every_published_witness_flips_the_labelled_policy_and_the_text_is_current
+1 failed, 382 passed in 33.89s

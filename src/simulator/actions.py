@@ -12,8 +12,10 @@ the Streamlit layer (`app/ui/state_manager.py`), so the simulator builds its
 own small catalogue from `get_lessons()` / `get_exercises()` instead of
 importing UI code.
 """
+
 from __future__ import annotations
 
+from src.content.enrichment import extension_index
 from src.api import get_exercises, get_lessons
 from src.simulator.config import (
     ACTION_PREFIX_EXERCISE,
@@ -41,6 +43,7 @@ def build_action_table(include_question_actions: bool = False) -> dict:
         table[action_id] = {
             "action_id": action_id,
             "action_type": "lesson",
+            "title": lesson["title"],
             "content_id": lesson["lesson_id"],
             "skill_id": lesson["skill_id"],
             "topic_id": lesson["topic_id"],
@@ -54,12 +57,15 @@ def build_action_table(include_question_actions: bool = False) -> dict:
         table[action_id] = {
             "action_id": action_id,
             "action_type": "exercise",
+            "title": exercise["title"],
             "content_id": exercise["exercise_id"],
             "skill_id": exercise["skill_id"],
             "topic_id": exercise["topic_id"],
             "difficulty": exercise["difficulty"],
             "lesson_id": exercise["lesson_id"],
-            "assessment_ids": [practice_assessment_id(q) for q in exercise["question_ids"]],
+            "assessment_ids": [
+                practice_assessment_id(q) for q in exercise["question_ids"]
+            ],
         }
     if include_question_actions:
         for exercise in exercises:
@@ -77,6 +83,18 @@ def build_action_table(include_question_actions: bool = False) -> dict:
                     "assessment_ids": [assessment_id],
                     "exercise_id": exercise["exercise_id"],
                 }
+    for aid, form in extension_index().items():
+        table[aid] = dict(
+            action_id=aid,
+            action_type=form["activity_type"],
+            content_id=aid,
+            skill_id=form["skill_id"],
+            topic_id=form["topic_id"],
+            difficulty=form["difficulty"],
+            lesson_id=form["lesson_id"],
+            assessment_ids=[aid],
+            title=form["title"],
+        )
     table[FINAL_ACTION_ID] = {
         "action_id": FINAL_ACTION_ID,
         "action_type": "final",
@@ -102,10 +120,24 @@ def build_eligibility_catalog(action_table: dict) -> list:
         kind = meta["action_type"]
         if kind == "lesson":
             catalog.append({"activity_id": action_id, "activity_type": "lesson"})
+        elif kind in ("challenge", "checkpoint"):
+            catalog.append({"activity_id": action_id, "activity_type": kind})
         elif kind in ("exercise", "practice_question"):
             catalog.append({"activity_id": action_id, "activity_type": "practice"})
-    catalog.append({"activity_id": FINAL_ACTION_ID, "assessment_id": FINAL_ACTION_ID,
-                    "activity_type": "final", "assessment_mode": "official_final"})
-    catalog.append({"activity_id": FINAL_ACTION_ID, "assessment_id": FINAL_ACTION_ID,
-                    "activity_type": "final", "assessment_mode": "exit_evaluation"})
+    catalog.append(
+        {
+            "activity_id": FINAL_ACTION_ID,
+            "assessment_id": FINAL_ACTION_ID,
+            "activity_type": "final",
+            "assessment_mode": "official_final",
+        }
+    )
+    catalog.append(
+        {
+            "activity_id": FINAL_ACTION_ID,
+            "assessment_id": FINAL_ACTION_ID,
+            "activity_type": "final",
+            "assessment_mode": "exit_evaluation",
+        }
+    )
     return catalog
