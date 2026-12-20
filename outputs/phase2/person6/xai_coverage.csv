@@ -1,0 +1,10 @@
+technique,training_seed,profile,episodes,passed,assessor_decisions,assessor_forced_share,assessor_voluntary,counterfactual_found_share_of_voluntary,tutor_decisions,tutor_attribution_share,seconds_per_explained_episode
+Q-learning,1200,beginner,20,15,867,0.7947,178,0.236,847,0.3318,1.538
+Q-learning,1200,intermediate,20,18,686,0.7128,197,0.3503,666,0.3589,1.43
+Q-learning,1200,advanced,20,16,499,0.9359,32,0.9062,479,0.4656,0.824
+SARSA,1200,beginner,20,14,822,0.8139,153,0.3137,802,0.3142,1.599
+SARSA,1200,intermediate,20,17,648,0.7948,133,0.5263,628,0.3694,1.299
+SARSA,1200,advanced,20,16,524,0.9027,51,0.7255,504,0.4226,0.965
+Double DQN (extra),1200,beginner,20,14,741,0.8327,124,0.5403,721,0.0,0.683
+Double DQN (extra),1200,intermediate,20,14,553,0.8427,87,0.8966,533,0.0,0.547
+Double DQN (extra),1200,advanced,20,19,496,0.9536,23,0.6957,476,0.0,0.183

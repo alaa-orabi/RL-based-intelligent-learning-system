@@ -154,6 +154,14 @@ def main() -> None:
         if st.button("View My Progress", width="stretch", key="hero_view_progress"):
             st.switch_page("pages/progress_dashboard.py")
 
+    phase2_col0, phase2_col1, _ = st.columns([1.5, 1.4, 3.5])
+    with phase2_col0:
+        if st.button("Phase 2: Two-Agent Demo", width="stretch", key="hero_multiagent_demo"):
+            st.switch_page("pages/multiagent_demo.py")
+    with phase2_col1:
+        if st.button("Phase 2: Results", width="stretch", key="hero_phase2_results"):
+            st.switch_page("pages/phase2_results.py")
+
     # Section 2 — Dynamic Curriculum Statistics
     render_section_header(
         "Curriculum & Assessment Bank",

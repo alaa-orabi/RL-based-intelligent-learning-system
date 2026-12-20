@@ -592,6 +592,8 @@ def render_navigation(current_page):
         ("institution", "pages/institution_view.py", "Institution Indicators"),
         ("privacy", "pages/responsible_use.py", "Responsible Use"),
         ("results", "pages/results_and_demo.py", "Results & Two-Student Demo"),
+        ("multiagent", "pages/multiagent_demo.py", "Phase 2: Two-Agent Demo + XAI"),
+        ("phase2_results", "pages/phase2_results.py", "Phase 2: Results"),
     ]
     for key, target, label in nav_items:
         marker = "▶ " if key == current_page else ""
