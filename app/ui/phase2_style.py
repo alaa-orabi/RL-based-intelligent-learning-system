@@ -29,9 +29,9 @@ TOWARD, AGAINST = "#0D9488", "#EA580C"
 _CSS = f"""
 <style>
 .p2-head{{margin:.1rem 0 1.2rem}}
-.p2-title{{font-size:1.7rem;font-weight:700;letter-spacing:-.018em;line-height:1.2;margin:0 0 .35rem;color:{INK}}}
+.p2-title{{font-size:1.85rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0 0 .35rem;color:{INK}}}
 .p2-subtitle{{margin:0;color:#475569;font-size:.98rem;line-height:1.55;max-width:74ch}}
-.p2-h2{{font-size:1.22rem;font-weight:700;letter-spacing:-.01em;color:{INK};margin:2.2rem 0 .2rem}}
+.p2-h2{{font-size:1.22rem;font-weight:700;letter-spacing:-.01em;color:{INK};margin:2.3rem 0 .25rem}}
 .p2-lead{{color:{MUTED};font-size:.92rem;line-height:1.5;margin:0 0 1rem;max-width:78ch}}
 .p2-card{{background:#fff;border:1px solid {LINE};border-radius:16px;padding:1.35rem 1.5rem}}
 .p2-small{{font-size:.84rem;color:{MUTED};line-height:1.5}}

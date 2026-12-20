@@ -14,6 +14,7 @@ from src.api import identify_gaps
 from src.common.constants import SKILL_IDS
 from src.content.settings import curriculum_settings, save_settings
 from src.learner.oversight import add_override, REASONS
+from app.ui.theme import inject_global_styles, render_page_header, render_section_header
 
 
 def render():
@@ -21,7 +22,11 @@ def render():
 
     with st.sidebar:
         render_navigation("educator")
-    st.title("Educator view")
+    inject_global_styles()
+    render_page_header(
+        "Educator view",
+        "One learner's evidence, the recommender's next step and why, and the controls to pin, block or redirect it.",
+    )
     entries = list_available_learners()
     learner = st.selectbox("Learner code", [row["learner_id"] for row in entries])
     state, path, _ = get_active_learner_state(learner)
@@ -31,13 +36,15 @@ def render():
         return
     gaps = identify_gaps(state)
     low = ", ".join(g["skill_id"].replace("_", " ") for g in gaps)
+    render_section_header("Where the learner stands")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Lessons completed", len(state["completed_lessons"]))
+    c2.metric("Learning attempts used", state["learning_attempt_count"])
+    c3.metric("Skills below target", len(gaps))
     st.write(
         f"Focus on {low}."
         if low
         else "Current evidence meets the target in every skill."
-    )
-    st.write(
-        f"{len(state['completed_lessons'])} lessons completed and {state['learning_attempt_count']} learning attempts used."
     )
     from src.progress.history import mastery_history
 
@@ -71,7 +78,8 @@ def render():
     )
     rec = next_recommendation(state, policy)
     if rec:
-        st.write(rec["title"])
+        render_section_header("Recommended next activity")
+        st.markdown(f"**{rec['title']}**")
         from app.ui.recommendation import show_reason_panels
 
         show_reason_panels(rec, state)
@@ -86,14 +94,14 @@ def render():
             "Response patterns to discuss (no scoring penalty): "
             + ", ".join(a + " " + f.lower() for a, f in flags)
         )
-    st.subheader("Learning path")
+    render_section_header("Learning path", "Every activity the learner has done, in order.")
     st.table(
         [
             {"Step": i, "Activity": r["activity_id"], "Type": r["activity_type"]}
             for i, r in enumerate(state["attempt_history"], 1)
         ]
     )
-    st.subheader("Educator guidance")
+    render_section_header("Educator guidance", "Pin or block an activity, or send the learner back to a skill. Every change is logged.")
     kind = st.selectbox("Intervention", ["pin", "block", "remediate", "clear"])
     target = st.selectbox(
         "Target", list(SKILL_IDS) if kind == "remediate" else list(policy.action_table)

@@ -12,20 +12,34 @@ from app.ui.state_manager import (
     get_demo_state_dir,
     render_navigation,
 )
+from app.ui.theme import inject_global_styles, render_page_header, render_section_header
+import html
 
 
 def render():
     with st.sidebar:
         render_navigation("privacy")
-    st.title("Responsible use")
-    st.write(NOTICE)
-    st.write(
-        "Evaluation results describe simulated learners. An educator should interpret scores in context. Blank sets and uniform multi-item responses are flagged for discussion and retain their normal score."
+    inject_global_styles()
+    render_page_header(
+        "Responsible use",
+        "What this prototype does and does not do, what it stores, and how a learner can take or delete their data.",
     )
-    st.write(
-        "Local records store the learner code, selected goals and preferences, attempts, bounded course answers, scores, progress and any educator interventions. This demonstration is designed for a trusted local operator."
-    )
-    st.subheader("Your learning data")
+    cards = [
+        ("What it is", NOTICE),
+        ("How to read the results",
+         "Evaluation results describe simulated learners. An educator should interpret scores in context. Blank sets "
+         "and uniform multi-item responses are flagged for discussion and retain their normal score."),
+        ("What is stored",
+         "Local records store the learner code, selected goals and preferences, attempts, bounded course answers, "
+         "scores, progress and any educator interventions. This demonstration is designed for a trusted local operator."),
+    ]
+    for col, (title, text) in zip(st.columns(3), cards):
+        col.markdown(
+            f'<div class="pls-card" style="min-height:12.5rem"><div class="pls-card-title">{html.escape(title)}</div>'
+            f'<div class="pls-card-text">{html.escape(text)}</div></div>',
+            unsafe_allow_html=True,
+        )
+    render_section_header("Your learning data", "Export a learner's saved progress, or delete it from this computer.")
     codes = [
         r["learner_id"] for r in list_available_learners() if r["state_path"].is_file()
     ]

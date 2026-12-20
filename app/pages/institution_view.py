@@ -8,6 +8,7 @@ from src.api import load_learner_state
 from src.progress.cohort import summarize_cohort
 from src.simulator import LearningEnv, PROFILE_NAMES
 from src.rl import QLearningPolicy
+from app.ui.theme import inject_global_styles, render_page_header, render_section_header
 
 
 @st.cache_data(show_spinner=False)
@@ -32,11 +33,19 @@ def render():
 
     with st.sidebar:
         render_navigation("institution")
-    st.title("Institution indicators")
-    source = st.radio("Cohort", ["Saved learners", "Simulated demonstration"])
-    k = st.number_input(
-        "Minimum distinct learners", min_value=5, max_value=1000, value=5
+    inject_global_styles()
+    render_page_header(
+        "Institution indicators",
+        "Cohort-level completion, mastery and item quality. Numbers are hidden until enough distinct learners "
+        "contribute, so no single learner can be identified.",
     )
+    left, right = st.columns([1.3, 1])
+    with left:
+        source = st.radio("Cohort", ["Saved learners", "Simulated demonstration"], horizontal=True)
+    with right:
+        k = st.number_input(
+            "Minimum distinct learners", min_value=5, max_value=1000, value=5
+        )
     if source == "Saved learners":
         result = summarize_cohort(
             (
@@ -70,11 +79,11 @@ def render():
         ],
     ):
         col.metric(label, value)
-    st.subheader("Mastery distribution")
+    render_section_header("Mastery distribution", "How many learners sit in each mastery band, per skill.")
     st.table(result["mastery"])
-    st.subheader("Material needing improvement")
+    render_section_header("Material needing improvement", "Lessons and exercises that learners struggle with most.")
     st.table(result["material"])
-    st.subheader("Item analysis")
+    render_section_header("Item analysis")
     st.caption(
         "Difficulty is the first-response error rate. Discrimination correlates first-response correctness with the mean on the other observed items. A blank indicates insufficient variation or contributors."
     )

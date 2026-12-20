@@ -579,29 +579,48 @@ def clear_learner_session_cache(learner_id: str) -> None:
             del st.session_state[key]
 
 
-def render_navigation(current_page):
-    import streamlit as st
-
-    st.markdown("### Navigation")
-    nav_items = [
+NAV_GROUPS = [
+    ("Learner", [
         ("home", "main.py", "Home Overview"),
+        ("student", "pages/student_app.py", "Student Learning App"),
         ("assessment", "pages/assessment_demo.py", "Assessment & Scoring Demo"),
         ("progress", "pages/progress_dashboard.py", "Learner Progress Dashboard"),
-        ("student", "pages/student_app.py", "Student Learning App"),
+    ]),
+    ("Educator and institution", [
         ("educator", "pages/educator_view.py", "Educator View"),
         ("institution", "pages/institution_view.py", "Institution Indicators"),
         ("privacy", "pages/responsible_use.py", "Responsible Use"),
-        ("results", "pages/results_and_demo.py", "Results & Two-Student Demo"),
+    ]),
+    ("Results", [
+        ("results", "pages/results_and_demo.py", "Phase 1: Results & Two-Student Demo"),
         ("multiagent", "pages/multiagent_demo.py", "Phase 2: Two-Agent Demo + XAI"),
         ("phase2_results", "pages/phase2_results.py", "Phase 2: Results"),
-    ]
-    for key, target, label in nav_items:
-        marker = "▶ " if key == current_page else ""
-        if hasattr(st, "page_link"):
-            try:
-                st.page_link(target, label=f"{marker}{label}")
-            except Exception:
-                st.caption(f"{marker}{label}")
+    ]),
+]
+
+
+def render_navigation(current_page):
+    """Grouped page links; the current page is shown highlighted instead of as a link."""
+    import html as _html
+
+    import streamlit as st
+
+    st.markdown(
+        '<div class="pls-brand">Personalized Learning</div>'
+        '<div class="pls-brand-sub">Python fundamentals, adaptive path</div>',
+        unsafe_allow_html=True,
+    )
+    for group, items in NAV_GROUPS:
+        st.markdown(f'<div class="pls-nav-group">{_html.escape(group)}</div>', unsafe_allow_html=True)
+        for key, target, label in items:
+            if key == current_page:
+                st.markdown(f'<div class="pls-nav-active">{_html.escape(label)}</div>', unsafe_allow_html=True)
+                continue
+            if hasattr(st, "page_link"):
+                try:
+                    st.page_link(target, label=label)
+                except Exception:
+                    st.caption(label)
 
 
 def render_shared_sidebar(
@@ -617,7 +636,7 @@ def render_shared_sidebar(
     with st.sidebar:
         render_navigation(current_page)
         st.divider()
-        st.markdown("### Active Learner")
+        st.markdown('<div class="pls-nav-group" style="margin-top:0">Active learner</div>', unsafe_allow_html=True)
         widget_key = f"sidebar_learner_select::{current_page}"
         chosen = st.selectbox(
             "Select learner",

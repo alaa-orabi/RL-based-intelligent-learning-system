@@ -51,220 +51,209 @@ def mastery_color_spec(status_label: str | None) -> dict[str, str]:
 
 
 def inject_global_styles() -> None:
-    """Inject consistent SaaS dashboard CSS cleanly into Streamlit."""
+    """Inject the one visual system shared by every page of the app.
+
+    Native Streamlit elements (titles, tables, metrics, alerts, forms, charts, the sidebar) are styled here,
+    so every page gets the same look without changing its logic.
+    """
     import streamlit as st
 
     if not hasattr(st, "markdown"):
         return
+    P = PALETTE
     st.markdown(
         f"""
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        :root {{
-            color-scheme: light;
-        }}
+        :root {{ color-scheme: light; }}
         html, body, [class*="css"], .stApp {{
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            color: {PALETTE["primary_text"]};
-            background-color: {PALETTE["page_bg"]};
+            color: {P["primary_text"]};
+            background-color: {P["page_bg"]};
         }}
+        .stAppDeployButton, [data-testid="stAppDeployButton"] {{ display: none !important; }}
+        [data-testid="stHeader"] {{ background: transparent; }}
+        [data-testid="stMainBlockContainer"], .block-container {{
+            max-width: 1200px; padding-top: 2.4rem !important; padding-bottom: 4rem !important;
+        }}
+
+        /* Text */
         .stApp h1, .stApp h2, .stApp h3, .stApp h4,
         .stMarkdown, .stMarkdown p, .stMarkdown li,
-        [data-testid="stWidgetLabel"] label,
-        [data-testid="stWidgetLabel"] p,
-        [data-testid="stMetricValue"],
-        [data-testid="stMetricLabel"] {{
-            color: {PALETTE["primary_text"]} !important;
+        [data-testid="stWidgetLabel"] label, [data-testid="stWidgetLabel"] p,
+        [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {{
+            color: {P["primary_text"]} !important;
         }}
-        [data-testid="stCaptionContainer"], .stCaption {{
-            color: {PALETTE["secondary_text"]} !important;
+        .stMarkdown p, .stMarkdown li {{ line-height: 1.6; }}
+        [data-testid="stCaptionContainer"], .stCaption {{ color: {P["secondary_text"]} !important; }}
+        [data-testid="stHeading"] h1 {{
+            font-size: 1.85rem !important; font-weight: 700 !important; letter-spacing: -.02em; padding: 0 0 .3rem;
         }}
+        [data-testid="stHeading"] h2 {{
+            font-size: 1.35rem !important; font-weight: 700 !important; letter-spacing: -.012em;
+            padding: 1.6rem 0 .2rem;
+        }}
+        [data-testid="stHeading"] h3 {{
+            font-size: 1.15rem !important; font-weight: 700 !important; letter-spacing: -.01em;
+            padding: 1.7rem 0 .25rem;
+        }}
+        [data-testid="stHeadingWithActionElements"] a, [data-testid="stHeaderActionElements"] {{ display: none !important; }}
+        hr {{ border-color: {P["border"]} !important; margin: 1.6rem 0 !important; }}
+
+        /* Sidebar */
         [data-testid="stSidebar"] {{
-            background-color: {PALETTE["card_bg"]} !important;
-            border-right: 1px solid {PALETTE["border"]};
+            background-color: {P["card_bg"]} !important; border-right: 1px solid {P["border"]};
         }}
-        [data-testid="stSidebar"] * {{
-            color: {PALETTE["primary_text"]};
-        }}
-        [data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {{
-            color: {PALETTE["secondary_text"]} !important;
-        }}
+        [data-testid="stSidebar"] * {{ color: {P["primary_text"]}; }}
+        [data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {{ color: {P["secondary_text"]} !important; }}
         [data-testid="stSidebar"] a {{
-            color: {PALETTE["primary_text"]} !important;
-            font-weight: 500;
-            border-radius: 8px;
+            color: {P["primary_text"]} !important; font-weight: 500; border-radius: 8px;
         }}
         [data-testid="stSidebar"] a:hover {{
-            background-color: {PALETTE["light_accent"]} !important;
-            color: {PALETTE["accent"]} !important;
+            background-color: {P["light_accent"]} !important; color: {P["accent"]} !important;
         }}
-        [data-baseweb="select"] > div,
-        [data-baseweb="input"] > div,
-        .stTextInput input {{
-            background-color: {PALETTE["card_bg"]} !important;
-            color: {PALETTE["primary_text"]} !important;
-            border-color: {PALETTE["border"]} !important;
+        [data-testid="stSidebar"] [data-testid="stPageLink"] {{ margin: 0 !important; }}
+        [data-testid="stSidebar"] [data-testid="stElementContainer"]:has([data-testid="stPageLink"]),
+        [data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.pls-nav-active) {{ margin-top: -.85rem; }}
+        [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] {{ background: {P["card_bg"]}; border-radius: 14px; }}
+        [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] {{ padding: .3rem .6rem !important; }}
+        .pls-brand {{ font-weight: 700; font-size: 1rem; letter-spacing: -.01em; margin: .1rem 0 .1rem .6rem; }}
+        .pls-brand-sub {{ color: {P["secondary_text"]} !important; font-size: .8rem; margin: 0 0 .6rem .6rem; }}
+        .pls-nav-group {{
+            color: {P["secondary_text"]} !important; font-size: .76rem; font-weight: 600;
+            margin: .9rem 0 .25rem .6rem;
         }}
-        [data-baseweb="popover"] ul,
-        [data-baseweb="menu"] {{
-            background-color: {PALETTE["card_bg"]} !important;
-            color: {PALETTE["primary_text"]} !important;
+        .pls-nav-active {{
+            background: {P["light_accent"]}; color: {P["accent"]} !important; font-weight: 600;
+            border-radius: 8px; padding: .42rem .6rem; font-size: .875rem; margin: 2px 0;
+            box-shadow: inset 3px 0 0 {P["accent"]};
         }}
-        [data-baseweb="tab-list"] button {{
-            color: {PALETTE["secondary_text"]} !important;
-            font-weight: 600 !important;
+
+        /* Inputs and controls */
+        [data-baseweb="select"] > div, [data-baseweb="input"] > div, .stTextInput input, .stTextArea textarea {{
+            background-color: {P["card_bg"]} !important; color: {P["primary_text"]} !important;
+            border-color: {P["border"]} !important; border-radius: 10px !important;
         }}
-        [data-baseweb="tab-list"] button[aria-selected="true"] {{
-            color: {PALETTE["accent"]} !important;
-            border-bottom-color: {PALETTE["accent"]} !important;
+        [data-baseweb="popover"] ul, [data-baseweb="menu"] {{
+            background-color: {P["card_bg"]} !important; color: {P["primary_text"]} !important;
         }}
-        [data-testid="stExpander"] {{
-            background-color: {PALETTE["card_bg"]} !important;
-            border: 1px solid {PALETTE["border"]} !important;
-            border-radius: 10px !important;
+        .stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button {{
+            border-radius: 10px !important; font-weight: 600 !important; min-height: 2.55rem;
         }}
-        [data-testid="stExpander"] summary,
-        [data-testid="stExpander"] summary * {{
-            color: {PALETTE["primary_text"]} !important;
-            font-weight: 600;
+        .stButton button[kind="secondary"], .stDownloadButton button, [data-testid="stFormSubmitButton"] button[kind="secondary"] {{
+            background-color: {P["card_bg"]} !important; color: {P["primary_text"]} !important;
+            border: 1px solid {P["border"]} !important;
         }}
-        .stButton button[kind="secondary"] {{
-            background-color: {PALETTE["card_bg"]} !important;
-            color: {PALETTE["primary_text"]} !important;
-            border: 1px solid {PALETTE["border"]} !important;
+        .stButton button[kind="secondary"]:hover, .stDownloadButton button:hover {{
+            border-color: {P["accent"]} !important; color: {P["accent"]} !important;
         }}
-        .stButton button[kind="primary"] {{
-            background-color: {PALETTE["accent"]} !important;
-            color: #FFFFFF !important;
-            border-color: {PALETTE["accent"]} !important;
+        .stButton button[kind="primary"], [data-testid="stFormSubmitButton"] button[kind="primary"] {{
+            background-color: {P["accent"]} !important; color: #FFFFFF !important; border-color: {P["accent"]} !important;
         }}
+        [data-baseweb="tab-list"] {{ gap: .4rem; border-bottom: 1px solid {P["border"]}; }}
+        [data-baseweb="tab-list"] button {{ color: {P["secondary_text"]} !important; font-weight: 600 !important; }}
+        [data-baseweb="tab-list"] button[aria-selected="true"] {{ color: {P["accent"]} !important; }}
+        [data-baseweb="tab-highlight"] {{ background-color: {P["accent"]} !important; }}
+
+        /* Containers */
+        [data-testid="stExpander"] details, [data-testid="stExpander"] {{
+            background-color: {P["card_bg"]} !important; border-color: {P["border"]} !important; border-radius: 12px !important;
+        }}
+        [data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {{
+            color: {P["primary_text"]} !important; font-weight: 600;
+        }}
+        [data-testid="stForm"] {{
+            background: {P["card_bg"]}; border: 1px solid {P["border"]} !important; border-radius: 14px !important;
+            padding: 1.1rem 1.25rem .5rem !important;
+        }}
+        [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] > div:has(> [data-testid="stVerticalBlock"]) {{
+            border-radius: 14px;
+        }}
+        [data-testid="stMain"] [data-testid="stMetric"] {{
+            background: {P["card_bg"]}; border: 1px solid {P["border"]}; border-radius: 12px; padding: .85rem 1rem;
+        }}
+        [data-testid="stMetricLabel"] p {{ color: {P["secondary_text"]} !important; font-weight: 500; font-size: .82rem; }}
+        [data-testid="stMetricValue"] {{ font-weight: 700; font-size: 1.6rem !important; letter-spacing: -.01em; }}
+        [data-testid="stAlert"], [data-testid="stAlertContainer"] {{ border-radius: 12px !important; }}
+        [data-testid="stDataFrame"], [data-testid="stTable"] {{
+            border: 1px solid {P["border"]}; border-radius: 12px; overflow: hidden; background: {P["card_bg"]};
+        }}
+        [data-testid="stTable"] table {{ border-collapse: collapse; width: 100%; font-size: .88rem; }}
+        [data-testid="stTable"] th {{
+            background: {P["neutral_bg"]} !important; color: {P["secondary_text"]} !important; font-weight: 600 !important;
+            text-align: left !important; border: 0 !important; border-bottom: 1px solid {P["border"]} !important;
+        }}
+        [data-testid="stTable"] td {{ border: 0 !important; border-bottom: 1px solid {P["neutral_bg"]} !important; }}
+        [data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"] {{
+            background: {P["card_bg"]}; border: 1px solid {P["border"]}; border-radius: 12px; padding: .8rem .9rem .4rem;
+        }}
+        [data-testid="stImage"] img {{ border-radius: 12px; border: 1px solid {P["border"]}; background: #fff; }}
         code {{
-            background-color: {PALETTE["light_accent"]} !important;
-            color: #1E40AF !important;
-            padding: 0.12rem 0.35rem;
-            border-radius: 4px;
-            font-size: 0.85em;
+            background-color: {P["light_accent"]} !important; color: #1E40AF !important;
+            padding: 0.12rem 0.35rem; border-radius: 4px; font-size: 0.85em;
         }}
-        .pls-hero {{
-            background: {PALETTE["card_bg"]};
-            border: 1px solid {PALETTE["border"]};
-            border-top: 4px solid {PALETTE["accent"]};
-            border-radius: 12px;
-            padding: 1.75rem 2rem;
-            margin-bottom: 1.25rem;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+
+        /* Page and section headers */
+        .pls-head {{ margin: 0 0 1.6rem; }}
+        .pls-title {{
+            font-size: 1.85rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 .4rem;
+            color: {P["primary"]};
         }}
-        .pls-hero-eyebrow {{
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: {PALETTE["accent"]};
-            background: {PALETTE["light_accent"]};
-            padding: 0.25rem 0.65rem;
-            border-radius: 999px;
-            margin-bottom: 0.75rem;
-        }}
+        .pls-subtitle {{ color: #475569; font-size: 1rem; line-height: 1.55; margin: 0; max-width: 72ch; }}
+        .pls-hero {{ margin: 0 0 1.4rem; }}
+        .pls-hero-eyebrow {{ display: none; }}
         .pls-hero-title {{
-            font-size: 1.85rem;
-            font-weight: 700;
-            line-height: 1.25;
-            color: {PALETTE["primary"]};
-            margin: 0 0 0.5rem 0;
+            font-size: 1.85rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; color: {P["primary"]};
+            margin: 0 0 .4rem 0;
         }}
-        .pls-hero-subtitle {{
-            font-size: 1rem;
-            line-height: 1.55;
-            color: {PALETTE["secondary_text"]};
-            margin: 0;
-        }}
-        .pls-card {{
-            background: {PALETTE["card_bg"]};
-            border: 1px solid {PALETTE["border"]};
-            border-radius: 10px;
-            padding: 1rem 1.2rem;
-            margin-bottom: 0.75rem;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-        }}
-        .pls-kpi-card {{
-            background: {PALETTE["card_bg"]};
-            border: 1px solid {PALETTE["border"]};
-            border-radius: 10px;
-            padding: 0.95rem 1.1rem;
-            height: 100%;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-        }}
-        .pls-kpi-label {{
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: {PALETTE["secondary_text"]};
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            margin-bottom: 0.35rem;
-        }}
-        .pls-kpi-value {{
-            font-size: 1.65rem;
-            font-weight: 700;
-            line-height: 1.2;
-            color: {PALETTE["primary"]};
-            margin-bottom: 0.25rem;
-        }}
-        .pls-kpi-sub {{
-            font-size: 0.82rem;
-            color: {PALETTE["secondary_text"]};
-        }}
-        .pls-badge {{
-            display: inline-block;
-            font-size: 0.76rem;
-            font-weight: 600;
-            padding: 0.2rem 0.6rem;
-            border-radius: 999px;
-            line-height: 1.3;
-        }}
-        .pls-section-head {{
-            margin-top: 1.1rem;
-            margin-bottom: 0.6rem;
-        }}
+        .pls-hero-subtitle {{ font-size: 1rem; line-height: 1.55; color: #475569; margin: 0; max-width: 72ch; }}
+        .pls-section-head {{ margin: 2.3rem 0 .85rem; }}
         .pls-section-title {{
-            font-size: 1.18rem;
-            font-weight: 700;
-            color: {PALETTE["primary"]};
-            margin: 0;
+            font-size: 1.22rem; font-weight: 700; letter-spacing: -.01em; color: {P["primary"]}; margin: 0;
         }}
         .pls-section-desc {{
-            font-size: 0.88rem;
-            color: {PALETTE["secondary_text"]};
-            margin: 0.15rem 0 0 0;
+            font-size: .92rem; line-height: 1.5; color: {P["secondary_text"]}; margin: .25rem 0 0 0; max-width: 78ch;
+        }}
+
+        /* Cards and small parts */
+        .pls-card {{
+            background: {P["card_bg"]}; border: 1px solid {P["border"]}; border-radius: 14px;
+            padding: 1.1rem 1.25rem; margin-bottom: .75rem;
+        }}
+        .pls-card-title {{ font-weight: 700; font-size: 1rem; margin: 0 0 .3rem; color: {P["primary"]}; }}
+        .pls-card-text {{ font-size: .9rem; line-height: 1.55; color: #475569; }}
+        .pls-kpi-card {{
+            background: {P["card_bg"]}; border: 1px solid {P["border"]}; border-radius: 12px;
+            padding: .9rem 1.05rem; height: 100%; min-height: 6.4rem;
+        }}
+        .pls-kpi-label {{ font-size: .8rem; font-weight: 500; color: {P["secondary_text"]}; margin-bottom: .3rem; }}
+        .pls-kpi-value {{
+            font-size: 1.55rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; color: {P["primary"]};
+            margin-bottom: .2rem; font-variant-numeric: tabular-nums;
+        }}
+        .pls-kpi-sub {{ font-size: .8rem; color: {P["secondary_text"]}; line-height: 1.4; }}
+        .pls-badge {{
+            display: inline-block; font-size: .76rem; font-weight: 600; padding: .2rem .6rem;
+            border-radius: 999px; line-height: 1.3;
         }}
         .pls-empty {{
-            background: {PALETTE["card_bg"]};
-            border: 1px dashed {PALETTE["border"]};
-            border-radius: 10px;
-            padding: 1.25rem 1.4rem;
-            color: {PALETTE["secondary_text"]};
+            background: {P["card_bg"]}; border: 1px dashed #CBD5E1; border-radius: 12px; padding: 1.2rem 1.35rem;
+            color: {P["secondary_text"]};
         }}
-        .pls-workflow {{
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.5rem;
-            margin: 0.5rem 0 0.75rem 0;
-        }}
+        .pls-workflow {{ display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0 .75rem 0; }}
         .pls-workflow-step {{
-            background: {PALETTE["card_bg"]};
-            border: 1px solid {PALETTE["border"]};
-            border-left: 3px solid {PALETTE["accent"]};
-            border-radius: 8px;
-            padding: 0.55rem 0.85rem;
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: {PALETTE["primary"]};
+            background: {P["card_bg"]}; border: 1px solid {P["border"]}; border-radius: 999px;
+            padding: .45rem .9rem; font-size: .86rem; font-weight: 600; color: {P["primary"]};
         }}
-        .pls-workflow-arrow {{
-            color: {PALETTE["secondary_text"]};
-            font-weight: 700;
+        .pls-workflow-arrow {{ color: #94A3B8; font-weight: 700; }}
+        .pls-dest {{
+            background: {P["card_bg"]}; border: 1px solid {P["border"]}; border-radius: 14px;
+            padding: 1rem 1.15rem .35rem; min-height: 7.6rem;
         }}
+        .pls-dest.main {{ border-color: {P["accent"]}; box-shadow: inset 0 3px 0 {P["accent"]}; }}
+        .pls-dest-title {{ font-weight: 700; font-size: 1rem; margin: 0 0 .3rem; color: {P["primary"]}; }}
+        .pls-dest-text {{ font-size: .86rem; line-height: 1.5; color: #475569; margin: 0 0 .6rem; min-height: 3.9rem; }}
+        .pls-group-label {{ font-size: .85rem; font-weight: 600; color: {P["secondary_text"]}; margin: 1.1rem 0 .5rem; }}
         </style>
         """,
         unsafe_allow_html=True,
@@ -290,19 +279,14 @@ def mastery_badge_html(status_label: str | None) -> str:
     )
 
 
-def render_page_header(title: str, subtitle: str, eyebrow: str = "Task 19 · Person 1 & 2") -> None:
-    """Render a clean, consistent page header."""
+def render_page_header(title: str, subtitle: str, eyebrow: str = "") -> None:
+    """Render the page title and one-line subtitle used by every page."""
     import streamlit as st
 
     if hasattr(st, "markdown"):
         st.markdown(
-            f"""
-            <div class="pls-hero" style="padding:1.25rem 1.5rem;">
-                <div class="pls-hero-eyebrow">{html.escape(eyebrow)}</div>
-                <h1 class="pls-hero-title" style="font-size:1.55rem;">{html.escape(title)}</h1>
-                <p class="pls-hero-subtitle">{html.escape(subtitle)}</p>
-            </div>
-            """,
+            f'<div class="pls-head"><div class="pls-title">{html.escape(title)}</div>'
+            f'<div class="pls-subtitle">{html.escape(subtitle)}</div></div>',
             unsafe_allow_html=True,
         )
     else:
@@ -311,23 +295,30 @@ def render_page_header(title: str, subtitle: str, eyebrow: str = "Task 19 · Per
 
 
 def render_section_header(title: str, description: str = "") -> None:
-    """Render a consistent section heading with optional supporting caption."""
+    """Render a section title with an optional one-line description."""
     import streamlit as st
 
     if hasattr(st, "markdown"):
-        desc_html = (
-            f'<p class="pls-section-desc">{html.escape(description)}</p>'
-            if description
-            else ""
-        )
+        desc_html = f'<div class="pls-section-desc">{html.escape(description)}</div>' if description else ""
         st.markdown(
-            f'<div class="pls-section-head"><h3 class="pls-section-title">{html.escape(title)}</h3>{desc_html}</div>',
+            f'<div class="pls-section-head"><div class="pls-section-title">{html.escape(title)}</div>{desc_html}</div>',
             unsafe_allow_html=True,
         )
     else:
         st.subheader(title)
         if description:
             st.caption(description)
+
+
+def render_card(title: str, body_html: str) -> None:
+    """Render a white card with a title and pre-escaped HTML body."""
+    import streamlit as st
+
+    st.markdown(
+        f'<div class="pls-card"><div class="pls-card-title">{html.escape(title)}</div>'
+        f'<div class="pls-card-text">{body_html}</div></div>',
+        unsafe_allow_html=True,
+    )
 
 
 def render_kpi_grid(cards: list[dict], columns_per_row: int = 4) -> None:

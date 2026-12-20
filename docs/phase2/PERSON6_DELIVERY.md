@@ -9,16 +9,31 @@ All results come from a simulator, not real students.
 | Two-agent demo with both XAI methods (app page) | `app/pages/multiagent_demo.py` |
 | Phase 2 results page (Person 5's evaluation and the published XAI examples) | `app/pages/phase2_results.py` |
 | Shared look of both Phase 2 pages | `app/ui/phase2_style.py` |
+| One visual system for the whole app | `app/ui/theme.py` (see the table below) |
 | Explained-episode engine used by the page and the script | `src/final_eval/joint_demo.py` |
 | Command-line demo | `scripts/run_phase2_demo.py` |
 | Tests (17) | `tests/test_person6_phase2.py` |
 | Demo outputs and screenshots | `outputs/phase2/person6/` |
 | Implementation Report (the PDF's required sections) | `docs/phase2/Phase2_Implementation_Report.docx` / `.pdf` |
 
-Changed team files: `app/main.py` (two buttons on the home page) and `app/ui/state_manager.py` (two sidebar links).
-No file of Persons 1 to 5 was changed. The code reuses `run_joint_episode` (Person 3), `load_saved_pair` and the
-saved policies (Person 4), `explain_assessor_decision` (Person 1), `explain_tutor_decision` (Person 2) and the
-result files of Person 5.
+### Team files changed (visual only)
+
+The whole application now shares one look: the same page title, section headings and cards on every page, a
+grouped sidebar that highlights the current page, and one stylesheet for Streamlit's own tables, metrics, alerts,
+forms and charts. The pages' logic, labels, widget keys and tests did not change; all 446 tests pass.
+
+| File | Owner | Change |
+|---|---|---|
+| `app/ui/theme.py` | Persons 1-2 | One stylesheet for all pages; page and section headers without the old banner card |
+| `app/ui/state_manager.py` | Persons 1-2 | Sidebar links grouped (Learner / Educator and institution / Results), current page highlighted |
+| `app/main.py` | Persons 1-2 | Home page reorganised: six destination cards, then the selected learner, then the curriculum |
+| `app/pages/educator_view.py` | Phase 1 | Shared header, section headings, three metrics at the top |
+| `app/pages/institution_view.py` | Phase 1 | Shared header and section headings; controls on one row |
+| `app/pages/responsible_use.py` | Phase 1 | Shared header; the three paragraphs shown as three cards |
+
+The code reuses `run_joint_episode` (Person 3), `load_saved_pair` and the saved policies (Person 4),
+`explain_assessor_decision` (Person 1), `explain_tutor_decision` (Person 2) and the result files of Person 5,
+without changing them.
 
 ## 2. How to run (PowerShell, from the `full_project` folder)
 
